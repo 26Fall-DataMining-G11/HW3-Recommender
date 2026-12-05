@@ -1,0 +1,13 @@
+{
+  "als": "ALS f=32 reg=0.01",
+  "C": 1.0,
+  "reranker": "LR",
+  "val_pool_recall": 0.5798631142301859,
+  "train_rows": 1643122,
+  "train_pos_rate": 0.0050270156446082515,
+  "build_secs": {
+    "kg": 0.28699512500315905,
+    "behaviour": 0.10927316703600809,
+    "train_features": 5.464772792009171
+  }
+}

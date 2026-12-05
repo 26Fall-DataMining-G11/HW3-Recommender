@@ -1,0 +1,1275 @@
+{
+  "errors": {
+    "n_targets": 13378,
+    "hit_rate": 0.13559575422335177,
+    "miss_outside_pool": 0.48668280871670705,
+    "miss_in_pool_rank_gt10": 0.513317191283293,
+    "targets_unseen_in_history": 0.011810435042607266,
+    "miss_other_island": 0.0741093047388447,
+    "hit_by_group": {
+      "food": {
+        "mean": 0.082,
+        "size": 2785
+      },
+      "attraction": {
+        "mean": 0.244,
+        "size": 1975
+      },
+      "nature": {
+        "mean": 0.2,
+        "size": 1764
+      },
+      "shopping": {
+        "mean": 0.182,
+        "size": 1629
+      },
+      "cafe_dessert": {
+        "mean": 0.089,
+        "size": 1445
+      },
+      "beach": {
+        "mean": 0.08,
+        "size": 1109
+      },
+      "bar_night": {
+        "mean": 0.093,
+        "size": 1026
+      },
+      "lodging": {
+        "mean": 0.131,
+        "size": 1005
+      }
+    }
+  },
+  "cases": {
+    "helps": {
+      "count": 326,
+      "top": [
+        {
+          "trip": 773,
+          "query": [
+            "Haleakalā National Park [nature; Maui; unknown]",
+            "Kahekili Beach Park [beach; Maui; Lahaina]",
+            "Lava Lava Beach Club [lodging; Hawaii (Big Island); Waikoloa Village]",
+            "Punalu'u Black Sand Beach [beach; Hawaii (Big Island); Naalehu]",
+            "The Modern Honolulu by Diamond Resorts [lodging; Oahu; Honolulu]",
+            "U.S.S. Arizona Historic Marker [attraction; Oahu; Honolulu]",
+            "Hukilau Marketplace [attraction; Oahu; Laie]",
+            "Merriman's Kapalua [food; Maui; Lahaina]",
+            "Ko'olau Forest Reserve [nature; Maui; Kula]"
+          ],
+          "target": [
+            "Waipiʻo Valley Lookout [attraction; Hawaii (Big Island); Waimea]",
+            "Kapalua Bay Beach [beach; Maui; Kapalua]",
+            "Castaway Cafe [cafe_dessert; Maui; Lahaina]",
+            "Launiupoko Beach Park [nature; Maui; Lahaina]",
+            "Ho'okipa Beach Park [beach; Maui; Paia]",
+            "Hāna-Maui Resort [lodging; Maui; Hana]",
+            "Onomea Bay Trail [attraction; Hawaii (Big Island); Papaikou]",
+            "Duke's Waikiki [cafe_dessert; Oahu; Honolulu]"
+          ],
+          "ranks": {
+            "ItemKNN": [
+              38,
+              25,
+              442,
+              235,
+              7,
+              466,
+              311,
+              379
+            ],
+            "ALS-MF": [
+              24,
+              54,
+              720,
+              787,
+              13,
+              528,
+              400,
+              5000
+            ],
+            "LR-noKG": [
+              33,
+              49,
+              353,
+              279,
+              13,
+              353,
+              353,
+              107
+            ],
+            "LR-KG (ours)": [
+              92,
+              6,
+              353,
+              264,
+              16,
+              353,
+              353,
+              44
+            ]
+          },
+          "top3_KG": [
+            "Hawaiʻi Volcanoes National Park",
+            "Whalers Village",
+            "Pearl Harbor National Memorial"
+          ],
+          "top3_noKG": [
+            "Hawaiʻi Volcanoes National Park",
+            "Waiʻānapanapa State Park",
+            "Whalers Village"
+          ],
+          "target_idx": 1,
+          "kg_contrib": {
+            "log_pop_vis": 0.36000001430511475,
+            "log_pop_all": 0.3140000104904175,
+            "log_vis_share": 0.26600000262260437,
+            "cov_sum": 1.1440000534057617,
+            "cov_max": 0.1080000028014183,
+            "log_min_km": 0.8330000042915344,
+            "same_island": -0.21899999678134918,
+            "same_town": 0.10899999737739563,
+            "n_near": 0.009999999776482582,
+            "near_pop": -0.06800000369548798,
+            "cat_jacc_max": 0.20200000703334808,
+            "group_lift": 0.30399999022483826,
+            "cat_cov": -0.019999999552965164,
+            "same_group": -0.03099999949336052,
+            "attr_jacc": 0.014999999664723873,
+            "price_known": -0.020999999716877937,
+            "price_absdiff": 0.003000000026077032
+          }
+        },
+        {
+          "trip": 2329,
+          "query": [
+            "Blaisdell Arena [other; Oahu; Honolulu]",
+            "Royal Lahaina Resort [lodging; Maui; Lahaina]"
+          ],
+          "target": [
+            "Tante's Fishmarket Restaurant & Bar [food; Maui; Wailuku]",
+            "Neal S. Blaisdell Center [other; Oahu; Honolulu]"
+          ],
+          "ranks": {
+            "ItemKNN": [
+              5000,
+              5
+            ],
+            "ALS-MF": [
+              5000,
+              584
+            ],
+            "LR-noKG": [
+              370,
+              45
+            ],
+            "LR-KG (ours)": [
+              370,
+              4
+            ]
+          },
+          "top3_KG": [
+            "Whalers Village",
+            "Maui Ocean Center, The Aquarium of Hawaii",
+            "Hyatt Residence Club Maui, Ka'anapali Beach"
+          ],
+          "top3_noKG": [
+            "Whalers Village",
+            "Maui Ocean Center, The Aquarium of Hawaii",
+            "Haleakalā National Park"
+          ],
+          "target_idx": 1,
+          "kg_contrib": {
+            "log_pop_vis": 0.09300000220537186,
+            "log_pop_all": 0.4959999918937683,
+            "log_vis_share": -0.5839999914169312,
+            "cov_sum": 0.5210000276565552,
+            "cov_max": 0.12700000405311584,
+            "log_min_km": 0.8510000109672546,
+            "same_island": -0.17499999701976776,
+            "same_town": -0.0949999988079071,
+            "n_near": 0.009999999776482582,
+            "near_pop": -0.07800000160932541,
+            "cat_jacc_max": -0.026000000536441803,
+            "group_lift": 1.0099999904632568,
+            "cat_cov": 0.019999999552965164,
+            "same_group": -0.1420000046491623,
+            "attr_jacc": -0.08399999886751175,
+            "price_known": -0.020999999716877937,
+            "price_absdiff": 0.003000000026077032
+          }
+        },
+        {
+          "trip": 1539,
+          "query": [
+            "Kanaloa Octopus Farm [attraction; Hawaii (Big Island); Kailua-Kona]",
+            "Ocean Rider Inc [attraction; Hawaii (Big Island); Kailua-Kona]"
+          ],
+          "target": [
+            "Kahalu’u Beach Park [attraction; Hawaii (Big Island); Kahaluu-Keauhou]"
+          ],
+          "ranks": {
+            "ItemKNN": [
+              139
+            ],
+            "ALS-MF": [
+              11
+            ],
+            "LR-noKG": [
+              40
+            ],
+            "LR-KG (ours)": [
+              4
+            ]
+          },
+          "top3_KG": [
+            "Hawaiʻi Volcanoes National Park",
+            "Pu'uhonua O Hōnaunau National Historical Park",
+            "Kona Farmers Market"
+          ],
+          "top3_noKG": [
+            "Hawaiʻi Volcanoes National Park",
+            "Pu'uhonua O Hōnaunau National Historical Park",
+            "Umekes Fish Market Bar & Grill"
+          ],
+          "target_idx": 0,
+          "kg_contrib": {
+            "log_pop_vis": 0.4449999928474426,
+            "log_pop_all": 0.4699999988079071,
+            "log_vis_share": 0.17900000512599945,
+            "cov_sum": -0.164000004529953,
+            "cov_max": -0.05299999937415123,
+            "log_min_km": -0.05900000035762787,
+            "same_island": 0.21899999678134918,
+            "same_town": 0.10899999737739563,
+            "n_near": -0.004000000189989805,
+            "near_pop": 0.013000000268220901,
+            "cat_jacc_max": 0.08799999952316284,
+            "group_lift": 0.7139999866485596,
+            "cat_cov": 0.019999999552965164,
+            "same_group": -0.3409999907016754,
+            "attr_jacc": -0.017999999225139618,
+            "price_known": -0.020999999716877937,
+            "price_absdiff": 0.003000000026077032
+          }
+        },
+        {
+          "trip": 3178,
+          "query": [
+            "Ono Organic Farms [attraction; Maui; Hana]",
+            "Avis Car Rental [transport; Maui; Kahului]"
+          ],
+          "target": [
+            "Da Kitchen [food; Maui; Kahului]"
+          ],
+          "ranks": {
+            "ItemKNN": [
+              147
+            ],
+            "ALS-MF": [
+              18
+            ],
+            "LR-noKG": [
+              44
+            ],
+            "LR-KG (ours)": [
+              10
+            ]
+          },
+          "top3_KG": [
+            "Haleakalā National Park",
+            "Kahului Airport",
+            "Costco Wholesale"
+          ],
+          "top3_noKG": [
+            "Haleakalā National Park",
+            "Kimo's Maui",
+            "Black Rock Beach"
+          ],
+          "target_idx": 0,
+          "kg_contrib": {
+            "log_pop_vis": 0.6029999852180481,
+            "log_pop_all": 0.6700000166893005,
+            "log_vis_share": 0.17100000381469727,
+            "cov_sum": -0.4320000112056732,
+            "cov_max": -0.04699999839067459,
+            "log_min_km": 0.5950000286102295,
+            "same_island": 0.21899999678134918,
+            "same_town": -0.0949999988079071,
+            "n_near": 0.009999999776482582,
+            "near_pop": -0.035999998450279236,
+            "cat_jacc_max": -0.026000000536441803,
+            "group_lift": -0.1589999943971634,
+            "cat_cov": 0.017000000923871994,
+            "same_group": 0.05700000002980232,
+            "attr_jacc": 0.012000000104308128,
+            "price_known": -0.020999999716877937,
+            "price_absdiff": 0.003000000026077032
+          }
+        },
+        {
+          "trip": 392,
+          "query": [
+            "Island Colony by Hawaii Ocean Club [lodging; Oahu; Honolulu]",
+            "Aqua Skyline Hotel at Island Colony [lodging; Oahu; Honolulu]",
+            "Island of Hawai'i [other; Hawaii (Big Island); unknown]"
+          ],
+          "target": [
+            "P.F. Chang's [bar_night; Oahu; Honolulu]",
+            "Waikiki Beach Walk [shopping; Oahu; Honolulu]",
+            "Hard Rock Cafe [food; Oahu; Honolulu]"
+          ],
+          "ranks": {
+            "ItemKNN": [
+              503,
+              237,
+              576
+            ],
+            "ALS-MF": [
+              660,
+              30,
+              219
+            ],
+            "LR-noKG": [
+              379,
+              38,
+              151
+            ],
+            "LR-KG (ours)": [
+              379,
+              7,
+              62
+            ]
+          },
+          "top3_KG": [
+            "International Market Place",
+            "Outrigger Waikiki Beach Resort",
+            "Waikiki Shopping Plaza"
+          ],
+          "top3_noKG": [
+            "Hawaiʻi Volcanoes National Park",
+            "Dole Plantation",
+            "Waipiʻo Valley Lookout"
+          ],
+          "target_idx": 1,
+          "kg_contrib": {
+            "log_pop_vis": 0.6399999856948853,
+            "log_pop_all": 0.7179999947547913,
+            "log_vis_share": 0.16500000655651093,
+            "cov_sum": -0.23199999332427979,
+            "cov_max": -0.09099999815225601,
+            "log_min_km": 0.7450000047683716,
+            "same_island": -0.04399999976158142,
+            "same_town": -0.164000004529953,
+            "n_near": 0.017999999225139618,
+            "near_pop": -0.06800000369548798,
+            "cat_jacc_max": -0.026000000536441803,
+            "group_lift": 0.006000000052154064,
+            "cat_cov": 0.014999999664723873,
+            "same_group": 0.05700000002980232,
+            "attr_jacc": 0.014999999664723873,
+            "price_known": -0.020999999716877937,
+            "price_absdiff": 0.003000000026077032
+          }
+        },
+        {
+          "trip": 3046,
+          "query": [
+            "Crepes No Ka 'Oi [cafe_dessert; Oahu; Kailua]",
+            "Kahekili Beach Park [beach; Maui; Lahaina]",
+            "La Cucina Ristorante Italiano [food; Oahu; Honolulu]"
+          ],
+          "target": [
+            "Kailua Beach Park [nature; Oahu; Kailua]",
+            "ZIGU [bar_night; Oahu; Honolulu]",
+            "Heavenly Island Lifestyle [food; Oahu; Honolulu]"
+          ],
+          "ranks": {
+            "ItemKNN": [
+              398,
+              5000,
+              905
+            ],
+            "ALS-MF": [
+              1,
+              3922,
+              730
+            ],
+            "LR-noKG": [
+              34,
+              383,
+              383
+            ],
+            "LR-KG (ours)": [
+              5,
+              383,
+              383
+            ]
+          },
+          "top3_KG": [
+            "Whalers Village",
+            "Black Rock Beach",
+            "Kapalua Bay Beach"
+          ],
+          "top3_noKG": [
+            "Whalers Village",
+            "Lāhainā Banyan Court, United States",
+            "Haleakalā National Park"
+          ],
+          "target_idx": 0,
+          "kg_contrib": {
+            "log_pop_vis": 0.6800000071525574,
+            "log_pop_all": 0.7829999923706055,
+            "log_vis_share": 0.1379999965429306,
+            "cov_sum": -0.3799999952316284,
+            "cov_max": -0.03700000047683716,
+            "log_min_km": 0.5770000219345093,
+            "same_island": -0.04399999976158142,
+            "same_town": -0.027000000700354576,
+            "n_near": 0.009999999776482582,
+            "near_pop": -0.03500000014901161,
+            "cat_jacc_max": -0.026000000536441803,
+            "group_lift": -0.03099999949336052,
+            "cat_cov": 0.009999999776482582,
+            "same_group": 0.05700000002980232,
+            "attr_jacc": 0.013000000268220901,
+            "price_known": -0.020999999716877937,
+            "price_absdiff": 0.003000000026077032
+          }
+        }
+      ]
+    },
+    "hurts": {
+      "count": 314,
+      "top": [
+        {
+          "trip": 2889,
+          "query": [
+            "Zippy's Kapahulu [food; Oahu; Honolulu]",
+            "Kono's Northshore - Honolulu [food; Oahu; Honolulu]",
+            "Papohaku Beach Park [beach; Molokai; Maunaloa]"
+          ],
+          "target": [
+            "Paddlers Restaurant and Bar [bar_night; Molokai; Kaunakakai]",
+            "Molokai Pizza Cafe [food; Molokai; Kaunakakai]"
+          ],
+          "ranks": {
+            "ItemKNN": [
+              5,
+              8
+            ],
+            "ALS-MF": [
+              2003,
+              2893
+            ],
+            "LR-noKG": [
+              2,
+              9
+            ],
+            "LR-KG (ours)": [
+              28,
+              69
+            ]
+          },
+          "top3_KG": [
+            "Leonard's Bakery",
+            "Rainbow Drive-In",
+            "Marukame Udon Waikiki"
+          ],
+          "top3_noKG": [
+            "Coffees of Hawaii",
+            "Paddlers Restaurant and Bar",
+            "Kalaupapa Lookout"
+          ],
+          "target_idx": 1,
+          "kg_contrib": {
+            "log_pop_vis": -0.28200000524520874,
+            "log_pop_all": -0.19200000166893005,
+            "log_vis_share": -0.2290000021457672,
+            "cov_sum": 1.2719999551773071,
+            "cov_max": 0.2800000011920929,
+            "log_min_km": -0.15600000321865082,
+            "same_island": -0.3070000112056732,
+            "same_town": 0.10899999737739563,
+            "n_near": -0.004000000189989805,
+            "near_pop": 0.013000000268220901,
+            "cat_jacc_max": -0.026000000536441803,
+            "group_lift": 0.12300000339746475,
+            "cat_cov": -0.009999999776482582,
+            "same_group": -0.20800000429153442,
+            "attr_jacc": -0.057999998331069946,
+            "price_known": 0.041999999433755875,
+            "price_absdiff": -0.004000000189989805
+          }
+        },
+        {
+          "trip": 1424,
+          "query": [
+            "Ho'okipa Lookout [nature; Maui; Paia]",
+            "Kula Botanical Gardens [nature; Maui; Kula]",
+            "O'Reilly Auto Parts [nature; Maui; Kahului]",
+            "Atlantis Submarines Maui [beach; Maui; Lahaina]",
+            "Hawaiʻi Volcanoes National Park [nature; Hawaii (Big Island); Hawaii Volcanoes National Park]",
+            "Hilo Farmers Market [attraction; Hawaii (Big Island); Hilo]",
+            "Waimea Canyon Lookout [attraction; Kauai; Waimea]",
+            "Hilo Hattie [shopping; Kauai; Lihue]",
+            "Anchor Cove Shopping Center [shopping; Kauai; Lihue]"
+          ],
+          "target": [
+            "Williams-Sonoma [shopping; Oahu; Honolulu]",
+            "Ala Moana Center [shopping; Oahu; Honolulu]",
+            "McDonald's [cafe_dessert; Oahu; Honolulu]",
+            "Dole Plantation [attraction; Oahu; Wahiawa]",
+            "Hukilau Marketplace [attraction; Oahu; Laie]",
+            "Pearl Harbor National Memorial [attraction; Oahu; Honolulu]"
+          ],
+          "ranks": {
+            "ItemKNN": [
+              5000,
+              909,
+              3500,
+              965,
+              2254,
+              100
+            ],
+            "ALS-MF": [
+              4439,
+              996,
+              2542,
+              5000,
+              1858,
+              5000
+            ],
+            "LR-noKG": [
+              1565,
+              120,
+              1565,
+              103,
+              1565,
+              8
+            ],
+            "LR-KG (ours)": [
+              1565,
+              161,
+              1565,
+              163,
+              1565,
+              54
+            ]
+          },
+          "top3_KG": [
+            "Waimea Canyon State Park",
+            "Haleakalā National Park",
+            "Wailuku River State Park"
+          ],
+          "top3_noKG": [
+            "Waimea Canyon State Park",
+            "Punalu'u Black Sand Beach",
+            "Akaka Falls State Park"
+          ],
+          "target_idx": 5,
+          "kg_contrib": {
+            "log_pop_vis": 0.8790000081062317,
+            "log_pop_all": 0.9409999847412109,
+            "log_vis_share": 0.2800000011920929,
+            "cov_sum": 0.8650000095367432,
+            "cov_max": 0.12200000137090683,
+            "log_min_km": -0.6899999976158142,
+            "same_island": -0.5699999928474426,
+            "same_town": 0.10899999737739563,
+            "n_near": -0.004000000189989805,
+            "near_pop": 0.013000000268220901,
+            "cat_jacc_max": 0.08799999952316284,
+            "group_lift": 0.19099999964237213,
+            "cat_cov": -0.024000000208616257,
+            "same_group": -0.03099999949336052,
+            "attr_jacc": -0.0010000000474974513,
+            "price_known": -0.020999999716877937,
+            "price_absdiff": 0.003000000026077032
+          }
+        },
+        {
+          "trip": 4341,
+          "query": [
+            "Bar Acuda [bar_night; Kauai; Hanalei]",
+            "Island Taco [food; Kauai; Koloa]",
+            "Japanese Grandma's Cafe [cafe_dessert; Kauai; Hanapepe]"
+          ],
+          "target": [
+            "Hukilau Lanai [food; Kauai; Kapaʻa]",
+            "Wailua Shave Ice [cafe_dessert; Kauai; Kapaʻa]"
+          ],
+          "ranks": {
+            "ItemKNN": [
+              10,
+              145
+            ],
+            "ALS-MF": [
+              136,
+              143
+            ],
+            "LR-noKG": [
+              9,
+              84
+            ],
+            "LR-KG (ours)": [
+              44,
+              87
+            ]
+          },
+          "top3_KG": [
+            "Tahiti Nui",
+            "The Dolphin Restaurant",
+            "Keoki's Paradise"
+          ],
+          "top3_noKG": [
+            "The Dolphin Restaurant",
+            "Tahiti Nui",
+            "Kauai Coffee Company"
+          ],
+          "target_idx": 0,
+          "kg_contrib": {
+            "log_pop_vis": 0.13099999725818634,
+            "log_pop_all": 0.15000000596046448,
+            "log_vis_share": 0.06800000369548798,
+            "cov_sum": 0.7710000276565552,
+            "cov_max": 0.11400000005960464,
+            "log_min_km": -0.1340000033378601,
+            "same_island": 0.21899999678134918,
+            "same_town": 0.10899999737739563,
+            "n_near": -0.004000000189989805,
+            "near_pop": 0.013000000268220901,
+            "cat_jacc_max": -0.026000000536441803,
+            "group_lift": 0.04100000113248825,
+            "cat_cov": 0.007000000216066837,
+            "same_group": -0.07500000298023224,
+            "attr_jacc": -0.041999999433755875,
+            "price_known": 0.041999999433755875,
+            "price_absdiff": -0.010999999940395355
+          }
+        },
+        {
+          "trip": 2101,
+          "query": [
+            "Aiopio Fish Trap [nature; Hawaii (Big Island); Kailua-Kona]",
+            "Kaloko-Honokōhau National Historical Park [beach; Hawaii (Big Island); Kailua-Kona]",
+            "Kona Canoe Club [bar_night; Hawaii (Big Island); Kailua-Kona]",
+            "Countryside Cafe [food; Oahu; Waianae]",
+            "Pearl Harbor Historic Sites Visitor Center [attraction; Oahu; Honolulu]",
+            "Pearl Harbor National Memorial [attraction; Oahu; Honolulu]",
+            "Battleship Missouri Memorial [attraction; Oahu; Honolulu]",
+            "Duke Paoa Kahanamoku Statue [attraction; Oahu; Honolulu]",
+            "Cheeseburger In Paradise [food; Oahu; Honolulu]",
+            "Waimea Falls [attraction; Oahu; Haleiwa]"
+          ],
+          "target": [
+            "Waimea Valley [nature; Oahu; Haleiwa]",
+            "Punalu'u Black Sand Beach [beach; Hawaii (Big Island); Naalehu]",
+            "Kīlauea Visitor Center [attraction; Hawaii (Big Island); Volcano]",
+            "Hawaiʻi Volcanoes National Park [nature; Hawaii (Big Island); Hawaii Volcanoes National Park]",
+            "Keanakako'i Overlook [nature; Hawaii (Big Island); Pāhoa]",
+            "Island Breeze Luau - He 'Ohana Kakou [attraction; Hawaii (Big Island); Kailua-Kona]",
+            "Kahalu’u Beach Park [attraction; Hawaii (Big Island); Kahaluu-Keauhou]",
+            "Kona Dog Beach [beach; Hawaii (Big Island); Kailua-Kona]"
+          ],
+          "ranks": {
+            "ItemKNN": [
+              2,
+              76,
+              241,
+              14,
+              5000,
+              3457,
+              187,
+              5000
+            ],
+            "ALS-MF": [
+              6,
+              33,
+              92,
+              5000,
+              5000,
+              895,
+              81,
+              2566
+            ],
+            "LR-noKG": [
+              3,
+              44,
+              161,
+              5,
+              1689,
+              1689,
+              100,
+              1689
+            ],
+            "LR-KG (ours)": [
+              3,
+              107,
+              212,
+              38,
+              1689,
+              1689,
+              93,
+              1689
+            ]
+          },
+          "top3_KG": [
+            "Pearl Harbor Aviation Museum",
+            "Dole Plantation",
+            "Waimea Valley"
+          ],
+          "top3_noKG": [
+            "Pearl Harbor Aviation Museum",
+            "Dole Plantation",
+            "Waimea Valley"
+          ],
+          "target_idx": 3,
+          "kg_contrib": {
+            "log_pop_vis": 0.8579999804496765,
+            "log_pop_all": 0.9480000138282776,
+            "log_vis_share": 0.22599999606609344,
+            "cov_sum": 1.4229999780654907,
+            "cov_max": 0.1379999965429306,
+            "log_min_km": -0.5009999871253967,
+            "same_island": -0.3330000042915344,
+            "same_town": 0.10899999737739563,
+            "n_near": -0.004000000189989805,
+            "near_pop": 0.013000000268220901,
+            "cat_jacc_max": 0.08799999952316284,
+            "group_lift": 0.10300000011920929,
+            "cat_cov": -0.050999999046325684,
+            "same_group": 0.017999999225139618,
+            "attr_jacc": 0.012000000104308128,
+            "price_known": -0.020999999716877937,
+            "price_absdiff": 0.003000000026077032
+          }
+        },
+        {
+          "trip": 1100,
+          "query": [
+            "Capt Andy's [beach; Kauai; Eleele]",
+            "Pono Market [attraction; Kauai; Kapaʻa]",
+            "Java Kai [cafe_dessert; Kauai; Kapaʻa]",
+            "Kauai Coffee Company [attraction; Kauai; Kalaheo]",
+            "Dole Plantation [attraction; Oahu; Wahiawa]"
+          ],
+          "target": [
+            "Pearl Harbor National Memorial [attraction; Oahu; Honolulu]",
+            "Kailua Beach Park [nature; Oahu; Kailua]",
+            "Hanauma Bay Nature Preserve [nature; Oahu; Honolulu]",
+            "Waimea Canyon State Park [nature; Kauai; Waimea]"
+          ],
+          "ranks": {
+            "ItemKNN": [
+              54,
+              337,
+              106,
+              1
+            ],
+            "ALS-MF": [
+              5000,
+              5000,
+              5000,
+              1
+            ],
+            "LR-noKG": [
+              3,
+              69,
+              9,
+              1
+            ],
+            "LR-KG (ours)": [
+              4,
+              110,
+              40,
+              1
+            ]
+          },
+          "top3_KG": [
+            "Waimea Canyon State Park",
+            "Kīlauea Lighthouse",
+            "Spouting Horn Park"
+          ],
+          "top3_noKG": [
+            "Waimea Canyon State Park",
+            "Pearl Harbor Historic Sites Visitor Center",
+            "Pearl Harbor National Memorial"
+          ],
+          "target_idx": 2,
+          "kg_contrib": {
+            "log_pop_vis": 0.746999979019165,
+            "log_pop_all": 0.7739999890327454,
+            "log_vis_share": 0.28999999165534973,
+            "cov_sum": 0.7570000290870667,
+            "cov_max": 0.16500000655651093,
+            "log_min_km": -0.33500000834465027,
+            "same_island": -0.41200000047683716,
+            "same_town": 0.10899999737739563,
+            "n_near": -0.004000000189989805,
+            "near_pop": 0.013000000268220901,
+            "cat_jacc_max": 0.08799999952316284,
+            "group_lift": 0.07199999690055847,
+            "cat_cov": -0.017000000923871994,
+            "same_group": 0.05700000002980232,
+            "attr_jacc": 0.004999999888241291,
+            "price_known": -0.020999999716877937,
+            "price_absdiff": 0.003000000026077032
+          }
+        },
+        {
+          "trip": 4171,
+          "query": [
+            "Mama's Fish House [food; Maui; Paia]",
+            "表演场地 [other; Maui; unknown]"
+          ],
+          "target": [
+            "Grand Wailea Maui, A Waldorf Astoria Resort [lodging; Maui; Wailea]"
+          ],
+          "ranks": {
+            "ItemKNN": [
+              18
+            ],
+            "ALS-MF": [
+              1
+            ],
+            "LR-noKG": [
+              9
+            ],
+            "LR-KG (ours)": [
+              39
+            ]
+          },
+          "top3_KG": [
+            "Hyatt Residence Club Maui, Ka'anapali Beach",
+            "Hyatt Regency Maui Resort And Spa",
+            "Whalers Village"
+          ],
+          "top3_noKG": [
+            "Hyatt Residence Club Maui, Ka'anapali Beach",
+            "Haleakalā National Park",
+            "Hyatt Regency Maui Resort And Spa"
+          ],
+          "target_idx": 0,
+          "kg_contrib": {
+            "log_pop_vis": 0.5879999995231628,
+            "log_pop_all": 0.7350000143051147,
+            "log_vis_share": 0.029999999329447746,
+            "cov_sum": 0.5600000023841858,
+            "cov_max": 0.1379999965429306,
+            "log_min_km": -0.18700000643730164,
+            "same_island": 0.21899999678134918,
+            "same_town": 0.10899999737739563,
+            "n_near": -0.004000000189989805,
+            "near_pop": 0.013000000268220901,
+            "cat_jacc_max": -0.026000000536441803,
+            "group_lift": -0.18000000715255737,
+            "cat_cov": 0.008999999612569809,
+            "same_group": 0.05700000002980232,
+            "attr_jacc": 0.014999999664723873,
+            "price_known": -0.020999999716877937,
+            "price_absdiff": 0.003000000026077032
+          }
+        }
+      ]
+    },
+    "differs": {
+      "count": 159,
+      "top": [
+        {
+          "trip": 4692,
+          "query": [
+            "Walmart [shopping; Hawaii (Big Island); Hilo]",
+            "Laupāhoehoe Beach Park [nature; Hawaii (Big Island); Laupahoehoe]",
+            "Old Ironside Tattoo [shopping; Oahu; Honolulu]",
+            "Papa Ole's Kitchen [food; Oahu; Hauula]",
+            "Zippy's Kaneohe [food; Oahu; Kaneohe]"
+          ],
+          "target": [
+            "Makapuʻu Lookout [attraction; Oahu; Waimanalo]",
+            "Pearl Harbor National Memorial [attraction; Oahu; Honolulu]",
+            "Hilo Farmers Market [attraction; Hawaii (Big Island); Hilo]",
+            "808 Tattoo LLC [shopping; Oahu; Kaneohe]",
+            "ACE Rent A Car [transport; Oahu; Honolulu]"
+          ],
+          "ranks": {
+            "ItemKNN": [
+              539,
+              494,
+              60,
+              4183,
+              4426
+            ],
+            "ALS-MF": [
+              342,
+              2291,
+              7,
+              3116,
+              5000
+            ],
+            "LR-noKG": [
+              389,
+              17,
+              7,
+              633,
+              633
+            ],
+            "LR-KG (ours)": [
+              389,
+              5,
+              10,
+              633,
+              633
+            ]
+          },
+          "top3_KG": [
+            "Windward Mall",
+            "Dole Plantation",
+            "Hawaiʻi Volcanoes National Park"
+          ],
+          "top3_noKG": [
+            "Hawaiʻi Volcanoes National Park",
+            "Turtle Bay Resort",
+            "Akaka Falls State Park"
+          ],
+          "target_idx": 1,
+          "kg_contrib": {
+            "log_pop_vis": 0.8790000081062317,
+            "log_pop_all": 0.9409999847412109,
+            "log_vis_share": 0.2800000011920929,
+            "cov_sum": -0.10000000149011612,
+            "cov_max": -0.03200000151991844,
+            "log_min_km": 0.12200000137090683,
+            "same_island": -0.09700000286102295,
+            "same_town": 0.027000000700354576,
+            "n_near": -0.004000000189989805,
+            "near_pop": 0.012000000104308128,
+            "cat_jacc_max": 0.08799999952316284,
+            "group_lift": -0.07699999958276749,
+            "cat_cov": -0.032999999821186066,
+            "same_group": 0.05700000002980232,
+            "attr_jacc": 0.008999999612569809,
+            "price_known": -0.020999999716877937,
+            "price_absdiff": 0.003000000026077032
+          }
+        },
+        {
+          "trip": 3046,
+          "query": [
+            "Crepes No Ka 'Oi [cafe_dessert; Oahu; Kailua]",
+            "Kahekili Beach Park [beach; Maui; Lahaina]",
+            "La Cucina Ristorante Italiano [food; Oahu; Honolulu]"
+          ],
+          "target": [
+            "Kailua Beach Park [nature; Oahu; Kailua]",
+            "ZIGU [bar_night; Oahu; Honolulu]",
+            "Heavenly Island Lifestyle [food; Oahu; Honolulu]"
+          ],
+          "ranks": {
+            "ItemKNN": [
+              398,
+              5000,
+              905
+            ],
+            "ALS-MF": [
+              1,
+              3922,
+              730
+            ],
+            "LR-noKG": [
+              34,
+              383,
+              383
+            ],
+            "LR-KG (ours)": [
+              5,
+              383,
+              383
+            ]
+          },
+          "top3_KG": [
+            "Whalers Village",
+            "Black Rock Beach",
+            "Kapalua Bay Beach"
+          ],
+          "top3_noKG": [
+            "Whalers Village",
+            "Lāhainā Banyan Court, United States",
+            "Haleakalā National Park"
+          ],
+          "target_idx": 0,
+          "kg_contrib": {
+            "log_pop_vis": 0.6800000071525574,
+            "log_pop_all": 0.7829999923706055,
+            "log_vis_share": 0.1379999965429306,
+            "cov_sum": -0.3799999952316284,
+            "cov_max": -0.03700000047683716,
+            "log_min_km": 0.5770000219345093,
+            "same_island": -0.04399999976158142,
+            "same_town": -0.027000000700354576,
+            "n_near": 0.009999999776482582,
+            "near_pop": -0.03500000014901161,
+            "cat_jacc_max": -0.026000000536441803,
+            "group_lift": -0.03099999949336052,
+            "cat_cov": 0.009999999776482582,
+            "same_group": 0.05700000002980232,
+            "attr_jacc": 0.013000000268220901,
+            "price_known": -0.020999999716877937,
+            "price_absdiff": 0.003000000026077032
+          }
+        },
+        {
+          "trip": 3367,
+          "query": [
+            "Crouching Lion Hike [nature; Oahu; Kaaawa]",
+            "Waimea Bay Beach [beach; Oahu; North Shore]",
+            "North Shore Tacos in Pupukea [food; Oahu; Haleiwa]"
+          ],
+          "target": [
+            "IHOP [food; Oahu; Honolulu]",
+            "Duke's Waikiki [cafe_dessert; Oahu; Honolulu]",
+            "Pearl Harbor Historic Sites Visitor Center [attraction; Oahu; Honolulu]"
+          ],
+          "ranks": {
+            "ItemKNN": [
+              853,
+              363,
+              277
+            ],
+            "ALS-MF": [
+              483,
+              25,
+              14
+            ],
+            "LR-noKG": [
+              390,
+              26,
+              10
+            ],
+            "LR-KG (ours)": [
+              390,
+              28,
+              10
+            ]
+          },
+          "top3_KG": [
+            "Shark’s Cove",
+            "Waimea Bay Beach Park",
+            "Waimea Valley"
+          ],
+          "top3_noKG": [
+            "Waimea Bay Beach Park",
+            "Turtle Bay Resort",
+            "Giovanni's Shrimp Truck"
+          ],
+          "target_idx": 2,
+          "kg_contrib": {
+            "log_pop_vis": 0.8619999885559082,
+            "log_pop_all": 0.9139999747276306,
+            "log_vis_share": 0.29100000858306885,
+            "cov_sum": -0.20100000500679016,
+            "cov_max": -0.08500000089406967,
+            "log_min_km": -0.11999999731779099,
+            "same_island": 0.21899999678134918,
+            "same_town": 0.10899999737739563,
+            "n_near": -0.004000000189989805,
+            "near_pop": 0.013000000268220901,
+            "cat_jacc_max": -0.026000000536441803,
+            "group_lift": -0.007000000216066837,
+            "cat_cov": 0.017000000923871994,
+            "same_group": 0.05700000002980232,
+            "attr_jacc": 0.004999999888241291,
+            "price_known": -0.020999999716877937,
+            "price_absdiff": 0.003000000026077032
+          }
+        },
+        {
+          "trip": 271,
+          "query": [
+            "The LEGO® Store Ala Moana Center [shopping; Oahu; Honolulu]",
+            "The Pig and The Lady [food; Oahu; Honolulu]",
+            "Fatboy's Waipio [food; Oahu; Waipahu]",
+            "The Byodo-In Temple [nature; Oahu; Kaneohe]"
+          ],
+          "target": [
+            "Waikele Premium Outlets [shopping; Oahu; Waipahu]",
+            "Barnes & Noble [cafe_dessert; Oahu; Honolulu]",
+            "The Cheesecake Factory [cafe_dessert; Oahu; Honolulu]"
+          ],
+          "ranks": {
+            "ItemKNN": [
+              272,
+              2473,
+              194
+            ],
+            "ALS-MF": [
+              639,
+              651,
+              48
+            ],
+            "LR-noKG": [
+              23,
+              514,
+              24
+            ],
+            "LR-KG (ours)": [
+              10,
+              514,
+              18
+            ]
+          },
+          "top3_KG": [
+            "Ala Moana Center",
+            "Dole Plantation",
+            "Leonard's Bakery"
+          ],
+          "top3_noKG": [
+            "Leonard's Bakery",
+            "Dole Plantation",
+            "Marukame Udon Waikiki"
+          ],
+          "target_idx": 0,
+          "kg_contrib": {
+            "log_pop_vis": 0.7120000123977661,
+            "log_pop_all": 0.8059999942779541,
+            "log_vis_share": 0.16699999570846558,
+            "cov_sum": -0.017000000923871994,
+            "cov_max": -0.0430000014603138,
+            "log_min_km": 0.4659999907016754,
+            "same_island": 0.21899999678134918,
+            "same_town": 0.007000000216066837,
+            "n_near": -0.004000000189989805,
+            "near_pop": -0.014999999664723873,
+            "cat_jacc_max": -0.026000000536441803,
+            "group_lift": 0.17499999701976776,
+            "cat_cov": 0.012000000104308128,
+            "same_group": -0.041999999433755875,
+            "attr_jacc": 0.010999999940395355,
+            "price_known": -0.020999999716877937,
+            "price_absdiff": 0.003000000026077032
+          }
+        },
+        {
+          "trip": 3301,
+          "query": [
+            "Noi Thai Cuisine - Hawaii [food; Oahu; Honolulu]",
+            "Daniel K. Inouye International Airport Cultural Gardens [nature; Oahu; Honolulu]"
+          ],
+          "target": [
+            "Duke's Waikiki [cafe_dessert; Oahu; Honolulu]",
+            "Kualoa Ranch [nature; Oahu; Kaneohe]"
+          ],
+          "ranks": {
+            "ItemKNN": [
+              372,
+              262
+            ],
+            "ALS-MF": [
+              1,
+              11
+            ],
+            "LR-noKG": [
+              185,
+              18
+            ],
+            "LR-KG (ours)": [
+              19,
+              8
+            ]
+          },
+          "top3_KG": [
+            "Honolulu Zoo",
+            "Ala Moana Center",
+            "Waikele Premium Outlets"
+          ],
+          "top3_noKG": [
+            "Ala Moana Center",
+            "Honolulu Zoo",
+            "Waikele Premium Outlets"
+          ],
+          "target_idx": 1,
+          "kg_contrib": {
+            "log_pop_vis": 0.7789999842643738,
+            "log_pop_all": 0.8370000123977661,
+            "log_vis_share": 0.24899999797344208,
+            "cov_sum": -0.5080000162124634,
+            "cov_max": -0.12200000137090683,
+            "log_min_km": -0.12099999934434891,
+            "same_island": 0.21899999678134918,
+            "same_town": 0.10899999737739563,
+            "n_near": -0.004000000189989805,
+            "near_pop": 0.013000000268220901,
+            "cat_jacc_max": -0.007000000216066837,
+            "group_lift": 0.37700000405311584,
+            "cat_cov": 0.01600000075995922,
+            "same_group": -0.1420000046491623,
+            "attr_jacc": 0.00800000037997961,
+            "price_known": -0.020999999716877937,
+            "price_absdiff": 0.003000000026077032
+          }
+        },
+        {
+          "trip": 2894,
+          "query": [
+            "Mānoa Falls Trail [nature; Oahu; Honolulu]",
+            "Banán - University Store [cafe_dessert; Oahu; Honolulu]",
+            "The Counter Custom Burgers Honolulu [food; Oahu; Honolulu]"
+          ],
+          "target": [
+            "Kailua Beach Park [nature; Oahu; Kailua]",
+            "Honolulu Watershed Forest Reserve [nature; Oahu; Honolulu]"
+          ],
+          "ranks": {
+            "ItemKNN": [
+              251,
+              54
+            ],
+            "ALS-MF": [
+              36,
+              45
+            ],
+            "LR-noKG": [
+              14,
+              4
+            ],
+            "LR-KG (ours)": [
+              8,
+              3
+            ]
+          },
+          "top3_KG": [
+            "Leonard's Bakery",
+            "Kualoa Ranch",
+            "Honolulu Watershed Forest Reserve"
+          ],
+          "top3_noKG": [
+            "Kualoa Ranch",
+            "Hanauma Bay Nature Preserve",
+            "Leonard's Bakery"
+          ],
+          "target_idx": 0,
+          "kg_contrib": {
+            "log_pop_vis": 0.6800000071525574,
+            "log_pop_all": 0.7829999923706055,
+            "log_vis_share": 0.1379999965429306,
+            "cov_sum": -0.2590000033378601,
+            "cov_max": -0.05400000140070915,
+            "log_min_km": 0.10999999940395355,
+            "same_island": 0.21899999678134918,
+            "same_town": 0.10899999737739563,
+            "n_near": -0.004000000189989805,
+            "near_pop": 0.012000000104308128,
+            "cat_jacc_max": 0.03099999949336052,
+            "group_lift": 0.2150000035762787,
+            "cat_cov": -0.006000000052154064,
+            "same_group": -0.07500000298023224,
+            "attr_jacc": 0.014000000432133675,
+            "price_known": -0.020999999716877937,
+            "price_absdiff": 0.003000000026077032
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "rec_pop": {
+    "ItemKNN": {
+      "median_pop": 613.0,
+      "mid_share": 0.23136,
+      "same_island": 0.93608
+    },
+    "ALS-MF": {
+      "median_pop": 1851.0,
+      "mid_share": 0.00014,
+      "same_island": 0.94426
+    },
+    "LR-noKG": {
+      "median_pop": 1994.0,
+      "mid_share": 0.01968,
+      "same_island": 0.9536
+    },
+    "LR-KG (ours)": {
+      "median_pop": 1955.0,
+      "mid_share": 0.00952,
+      "same_island": 0.96152
+    }
+  },
+  "reason_stats": {
+    "n": 10000,
+    "kg_in_reason": 5896,
+    "no_reason": 0,
+    "skipped": 177
+  },
+  "example": {
+    "place": "Kahalu’u Beach Park",
+    "reason": [
+      [
+        "group_lift",
+        "trips with attraction places often add attraction places"
+      ],
+      [
+        "log_pop_all",
+        "popular with visitors (295 trips before 2019)"
+      ]
+    ]
+  }
+}

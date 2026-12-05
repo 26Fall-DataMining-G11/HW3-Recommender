@@ -1,0 +1,12 @@
+{
+  "sampled-noKG": 0.059358589871715356,
+  "sampled-KG": 0.03916139977575244,
+  "sampled-KG_coef_log_min_km": -0.5580459237098694,
+  "sampled-noKG+geo": 0.038544888451320876,
+  "spearman_cov_vs_logdist_in_pool": -0.46391220617304474,
+  "itemknn_top10_share_on_query_majority_island": 0.9334000000000001,
+  "geo_pool_recall_val": 0.6339650678321395,
+  "cf_pool_recall_val": 0.5798631142301859,
+  "geopool-noKG": 0.08915002465311439,
+  "geopool-KG": 0.09127381925562839
+}

@@ -1,0 +1,19 @@
+# Google Local Reviews: academic-use dataset; the repo ships download commands, not reviews.
+data/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+# LaTeX build files
+paper/*.aux
+paper/*.log
+paper/*.bbl
+paper/*.blg
+paper/*.out
+# course material, private links, LLM Judge drafts and the Overleaf upload bundle
+*.pptx
+*.pptx.pdf
+reference.md
+submit/
+# logs
+results/*.log

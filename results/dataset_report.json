@@ -1,0 +1,44 @@
+{
+  "raw_reviews": 3074310,
+  "reviews_in_meta": 3070315,
+  "reviews_dedup": 3033333,
+  "meta_places_raw": 21507,
+  "places": 21328,
+  "users": 830793,
+  "hist_reviews": 1392327,
+  "hist_users": 437902,
+  "hist_sparsity": 0.9998509217849264,
+  "rating_share": {
+    "1": 0.0422,
+    "2": 0.0266,
+    "3": 0.0829,
+    "4": 0.2119,
+    "5": 0.6364
+  },
+  "users_ge3": 229266,
+  "visitor_users": 97614,
+  "visitor_share_of_ge3": 0.42576744916385334,
+  "trips_crossing_boundary_dropped": 1460,
+  "trips_by_period": {
+    "feat": 30475,
+    "test": 18459,
+    "val": 16780,
+    "after": 16611,
+    "train": 13829
+  },
+  "split_sizes": {
+    "": 83154,
+    "train": 6000,
+    "test": 5000,
+    "val": 2000
+  },
+  "eval_trip_len_median": 5.0,
+  "eval_query_len_mean": 3.5205714285714285,
+  "eval_targets_mean": 2.645714285714286,
+  "top5pct_places_share_of_hist_reviews": 0.5466725848166415,
+  "places_lt5_hist_reviews": 0.35933983495873967,
+  "places_zero_hist_reviews": 0.14473930982745686,
+  "eval_targets_lt20_hist_reviews": 0.053833693304535635,
+  "median_gap_minutes_visitors": 1.963025,
+  "share_gaps_under_10min": 0.6529144694742128
+}

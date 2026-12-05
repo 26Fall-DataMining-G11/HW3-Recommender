@@ -1,0 +1,532 @@
+{
+  "audit": {
+    "n_recs": 200,
+    "n_facts": 400,
+    "fact_status": {
+      "true": 387,
+      "false": 13
+    },
+    "rec_all_true": 0.935,
+    "rec_any_false": 0.065,
+    "rec_states_top2": 0.71,
+    "rec_has_kg": 0.595,
+    "by_feat": {
+      "attr_jacc": {
+        "false": 0,
+        "true": 1
+      },
+      "cov_sum": {
+        "false": 0,
+        "true": 139
+      },
+      "group_lift": {
+        "false": 13,
+        "true": 8
+      },
+      "log_min_km": {
+        "false": 0,
+        "true": 93
+      },
+      "log_pop_all": {
+        "false": 0,
+        "true": 123
+      },
+      "log_pop_vis": {
+        "false": 0,
+        "true": 17
+      },
+      "same_island": {
+        "false": 0,
+        "true": 6
+      }
+    },
+    "false_examples": [
+      [
+        "group_lift",
+        "trips with nature places often add nature places",
+        "false"
+      ],
+      [
+        "group_lift",
+        "trips with nature places often add nature places",
+        "false"
+      ],
+      [
+        "group_lift",
+        "trips with attraction places often add attraction places",
+        "false"
+      ],
+      [
+        "group_lift",
+        "trips with cafe places often add cafe places",
+        "false"
+      ],
+      [
+        "group_lift",
+        "trips with attraction places often add attraction places",
+        "false"
+      ],
+      [
+        "group_lift",
+        "trips with food places often add food places",
+        "false"
+      ],
+      [
+        "group_lift",
+        "trips with nature places often add nature places",
+        "false"
+      ],
+      [
+        "group_lift",
+        "trips with nature places often add nature places",
+        "false"
+      ],
+      [
+        "group_lift",
+        "trips with nature places often add nature places",
+        "false"
+      ],
+      [
+        "group_lift",
+        "trips with nature places often add nature places",
+        "false"
+      ],
+      [
+        "group_lift",
+        "trips with nature places often add nature places",
+        "false"
+      ],
+      [
+        "group_lift",
+        "trips with attraction places often add attraction places",
+        "false"
+      ],
+      [
+        "group_lift",
+        "trips with attraction places often add attraction places",
+        "false"
+      ]
+    ],
+    "examples": [
+      {
+        "trip": 365,
+        "place": "Kualoa Ranch",
+        "reason": [
+          [
+            "log_pop_all",
+            "popular with visitors (1131 trips before 2019)",
+            "true"
+          ],
+          [
+            "cov_sum",
+            "visitors to Paradise Cove Luau also went here",
+            "true"
+          ]
+        ]
+      },
+      {
+        "trip": 502,
+        "place": "Olympic Cafe",
+        "reason": [
+          [
+            "log_min_km",
+            "2.5 km from Hukilau Lanai",
+            "true"
+          ],
+          [
+            "cov_sum",
+            "visitors to Hukilau Lanai also went here",
+            "true"
+          ]
+        ]
+      },
+      {
+        "trip": 445,
+        "place": "Kīlauea Visitor Center",
+        "reason": [
+          [
+            "cov_sum",
+            "visitors to Hawaiʻi Volcanoes National Park also went here",
+            "true"
+          ],
+          [
+            "log_min_km",
+            "2.6 km from Volcano's Lava Rock Cafe",
+            "true"
+          ]
+        ]
+      },
+      {
+        "trip": 89,
+        "place": "Ala Moana Center",
+        "reason": [
+          [
+            "log_pop_all",
+            "popular with visitors (1405 trips before 2019)",
+            "true"
+          ],
+          [
+            "group_lift",
+            "trips with shopping places often add shopping places",
+            "true"
+          ]
+        ]
+      },
+      {
+        "trip": 89,
+        "place": "Nu‘uanu Pali Lookout",
+        "reason": [
+          [
+            "log_pop_all",
+            "popular with visitors (482 trips before 2019)",
+            "true"
+          ],
+          [
+            "cov_sum",
+            "visitors to Pearl Harbor Historic Sites Visitor Center also went here",
+            "true"
+          ]
+        ]
+      },
+      {
+        "trip": 348,
+        "place": "Duke's Waikiki",
+        "reason": [
+          [
+            "log_pop_all",
+            "popular with visitors (996 trips before 2019)",
+            "true"
+          ],
+          [
+            "log_min_km",
+            "0.4 km from Surf N Turf Tacos",
+            "true"
+          ]
+        ]
+      },
+      {
+        "trip": 503,
+        "place": "South Shore Tiki Lounge",
+        "reason": [
+          [
+            "log_min_km",
+            "1.6 km from Da Kitchen",
+            "true"
+          ],
+          [
+            "cov_sum",
+            "visitors to Da Kitchen also went here",
+            "true"
+          ]
+        ]
+      },
+      {
+        "trip": 649,
+        "place": "Royal Hawaiian Center",
+        "reason": [
+          [
+            "log_pop_all",
+            "popular with visitors (1047 trips before 2019)",
+            "true"
+          ],
+          [
+            "log_min_km",
+            "1.3 km from Denny's",
+            "true"
+          ]
+        ]
+      },
+      {
+        "trip": 232,
+        "place": "Kailua Beach Park",
+        "reason": [
+          [
+            "cov_sum",
+            "visitors to T Galleria By DFS, Hawaii also went here",
+            "true"
+          ],
+          [
+            "log_pop_all",
+            "popular with visitors (760 trips before 2019)",
+            "true"
+          ]
+        ]
+      },
+      {
+        "trip": 599,
+        "place": "Marukame Udon Waikiki",
+        "reason": [
+          [
+            "log_pop_all",
+            "popular with visitors (1101 trips before 2019)",
+            "true"
+          ],
+          [
+            "log_min_km",
+            "0.5 km from Ramen Nakamura",
+            "true"
+          ]
+        ]
+      },
+      {
+        "trip": 561,
+        "place": "Hanauma Bay Nature Preserve",
+        "reason": [
+          [
+            "cov_sum",
+            "visitors to Koko Head District Park also went here",
+            "true"
+          ],
+          [
+            "log_pop_all",
+            "popular with visitors (996 trips before 2019)",
+            "true"
+          ]
+        ]
+      },
+      {
+        "trip": 913,
+        "place": "Cheeseburger In Paradise, Maui",
+        "reason": [
+          [
+            "cov_sum",
+            "visitors to Kimo's Maui also went here",
+            "true"
+          ],
+          [
+            "log_min_km",
+            "0.1 km from Kimo's Maui",
+            "true"
+          ]
+        ]
+      }
+    ]
+  },
+  "pattern": {
+    "in": {
+      "n": 326,
+      "on_majority_island": 0.9631901840490797,
+      "zero_covisit": 0.003067484662576687,
+      "multi_island_query": 0.12576687116564417,
+      "median_pop": 1456.0
+    },
+    "out": {
+      "n": 314,
+      "on_majority_island": 0.9140127388535032,
+      "zero_covisit": 0.0,
+      "multi_island_query": 0.15286624203821655,
+      "median_pop": 1853.0
+    }
+  },
+  "r3_count": 43,
+  "r3": [
+    {
+      "trip": 3575,
+      "query": [
+        "Sack N Save [shopping; Hawaii (Big Island); Hilo]",
+        "Kawamoto Store [food; Hawaii (Big Island); Hilo]",
+        "Big Island Brewhaus [bar_night; Hawaii (Big Island); Waimea]"
+      ],
+      "target": "Steve's Honda Sales & Services [shopping; Hawaii (Big Island); Hilo; pop_all=25]",
+      "ranks": {
+        "ItemKNN": 5,
+        "ALS-MF": 524,
+        "LR-noKG": 135,
+        "LR-KG (ours)": 169
+      },
+      "top3_KG": [
+        "Ken's House of Pancakes (pop 1798)",
+        "Hawaiʻi Volcanoes National Park (pop 4943)",
+        "Puainako Center (pop 553)"
+      ],
+      "kg_contrib": {
+        "log_pop_vis": -0.800000011920929,
+        "log_pop_all": -0.6430000066757202,
+        "log_vis_share": -0.6439999938011169,
+        "cov_sum": 1.1239999532699585,
+        "cov_max": 0.25099998712539673,
+        "log_min_km": 0.5569999814033508,
+        "same_island": 0.21899999678134918,
+        "same_town": -0.164000004529953,
+        "n_near": 0.017999999225139618,
+        "near_pop": -0.004999999888241291,
+        "cat_jacc_max": -0.026000000536441803,
+        "group_lift": 0.17800000309944153,
+        "cat_cov": 0.019999999552965164,
+        "same_group": -0.07500000298023224,
+        "attr_jacc": 0.013000000268220901,
+        "price_known": -0.020999999716877937,
+        "price_absdiff": 0.003000000026077032
+      }
+    },
+    {
+      "trip": 501,
+      "query": [
+        "Round Table Pizza [food; Oahu; Honolulu]",
+        "Sea Life Park Hawaii [attraction; Oahu; Waimanalo]",
+        "Wai'anae Small Boat Harbor [attraction; Oahu; Waianae]"
+      ],
+      "target": "Dolphins and You: Swim with Dolphins in Oahu [beach; Oahu; Honolulu; pop_all=68]",
+      "ranks": {
+        "ItemKNN": 6,
+        "ALS-MF": 3155,
+        "LR-noKG": 110,
+        "LR-KG (ours)": 136
+      },
+      "top3_KG": [
+        "Dole Plantation (pop 4953)",
+        "Honolulu Zoo (pop 3311)",
+        "Ala Moana Center (pop 5801)"
+      ],
+      "kg_contrib": {
+        "log_pop_vis": -0.45500001311302185,
+        "log_pop_all": -0.34700000286102295,
+        "log_vis_share": -0.34599998593330383,
+        "cov_sum": 0.8289999961853027,
+        "cov_max": 0.19499999284744263,
+        "log_min_km": 0.6890000104904175,
+        "same_island": 0.21899999678134918,
+        "same_town": -0.027000000700354576,
+        "n_near": 0.009999999776482582,
+        "near_pop": -0.02500000037252903,
+        "cat_jacc_max": -0.026000000536441803,
+        "group_lift": -0.01899999938905239,
+        "cat_cov": 0.010999999940395355,
+        "same_group": 0.05700000002980232,
+        "attr_jacc": 0.009999999776482582,
+        "price_known": -0.020999999716877937,
+        "price_absdiff": 0.003000000026077032
+      }
+    },
+    {
+      "trip": 126,
+      "query": [
+        "Lāʻie Shopping Center [shopping; Oahu; Laie]",
+        "Seven Brothers [food; Oahu; Laie]",
+        "Hanauma Bay [nature; Oahu; Honolulu]",
+        "Seven Brothers \"At the Mill\" [food; Oahu; Kahuku]",
+        "Laie Hawaii Temple [attraction; Oahu; Laie]",
+        "Foodland Laie [shopping; Oahu; Laie]",
+        "Aloha Stadium Swap Meet [shopping; Oahu; Honolulu]",
+        "Fort DeRussy Beach Park [nature; Oahu; Honolulu]",
+        "Hard Rock Cafe [food; Oahu; Honolulu]",
+        "Pearl Harbor Historic Sites Visitor Center [attraction; Oahu; Honolulu]"
+      ],
+      "target": "BYUH Store [shopping; Oahu; Laie; pop_all=51]",
+      "ranks": {
+        "ItemKNN": 8,
+        "ALS-MF": 1083,
+        "LR-noKG": 94,
+        "LR-KG (ours)": 138
+      },
+      "top3_KG": [
+        "Pearl Harbor National Memorial (pop 4825)",
+        "Battleship Missouri Memorial (pop 4365)",
+        "Dole Plantation (pop 4953)"
+      ],
+      "kg_contrib": {
+        "log_pop_vis": -0.42500001192092896,
+        "log_pop_all": -0.43299999833106995,
+        "log_vis_share": -0.1599999964237213,
+        "cov_sum": 1.6720000505447388,
+        "cov_max": 0.24199999868869781,
+        "log_min_km": 0.734000027179718,
+        "same_island": 0.21899999678134918,
+        "same_town": -0.054999999701976776,
+        "n_near": 0.02800000086426735,
+        "near_pop": -0.027000000700354576,
+        "cat_jacc_max": -0.026000000536441803,
+        "group_lift": 0.23899999260902405,
+        "cat_cov": 0.0020000000949949026,
+        "same_group": -0.06199999898672104,
+        "attr_jacc": 0.007000000216066837,
+        "price_known": -0.020999999716877937,
+        "price_absdiff": 0.003000000026077032
+      }
+    },
+    {
+      "trip": 4414,
+      "query": [
+        "Captain Jack's Island Grill [bar_night; Maui; Lahaina]",
+        "Costco Wholesale [shopping; Maui; Kahului]"
+      ],
+      "target": "Costco Gasoline [transport; Maui; Kahului; pop_all=122]",
+      "ranks": {
+        "ItemKNN": 5,
+        "ALS-MF": 86,
+        "LR-noKG": 95,
+        "LR-KG (ours)": 84
+      },
+      "top3_KG": [
+        "Cheeseburger In Paradise, Maui (pop 1628)",
+        "Whalers Village (pop 2044)",
+        "Walmart (pop 1338)"
+      ],
+      "kg_contrib": {
+        "log_pop_vis": -0.23899999260902405,
+        "log_pop_all": -0.17100000381469727,
+        "log_vis_share": -0.17299999296665192,
+        "cov_sum": 0.6809999942779541,
+        "cov_max": 0.13899999856948853,
+        "log_min_km": 0.8069999814033508,
+        "same_island": 0.21899999678134918,
+        "same_town": -0.0949999988079071,
+        "n_near": 0.009999999776482582,
+        "near_pop": -0.04500000178813934,
+        "cat_jacc_max": -0.026000000536441803,
+        "group_lift": 0.041999999433755875,
+        "cat_cov": 0.014999999664723873,
+        "same_group": 0.05700000002980232,
+        "attr_jacc": 0.013000000268220901,
+        "price_known": 0.041999999433755875,
+        "price_absdiff": 0.003000000026077032
+      }
+    },
+    {
+      "trip": 2751,
+      "query": [
+        "Kaiona Beach Park [nature; Oahu; Waimanalo]",
+        "Morning Brew [cafe_dessert; Oahu; Honolulu]",
+        "ARS Cafe and Gelato [cafe_dessert; Oahu; Honolulu]",
+        "SALT At Our Kaka'ako [shopping; Oahu; Honolulu]",
+        "Cromwell's Beach [beach; Oahu; Honolulu]",
+        "Kuleana Fitness [fitness_spa; Oahu; Honolulu]",
+        "Waimea Bay Beach Park [nature; Oahu; Haleiwa]",
+        "Hanauma Bay Ridge Hike [nature; Oahu; Honolulu]",
+        "Surfers Coffee [cafe_dessert; Oahu; Wahiawa]",
+        "Tonkatsu Tamafuji [food; Oahu; Honolulu]"
+      ],
+      "target": "9Bar HNL [cafe_dessert; Oahu; Honolulu; pop_all=58]",
+      "ranks": {
+        "ItemKNN": 3,
+        "ALS-MF": 1729,
+        "LR-noKG": 78,
+        "LR-KG (ours)": 111
+      },
+      "top3_KG": [
+        "Hanauma Bay Nature Preserve (pop 2783)",
+        "Waimea Valley (pop 1469)",
+        "Dole Plantation (pop 4953)"
+      ],
+      "kg_contrib": {
+        "log_pop_vis": -0.5720000267028809,
+        "log_pop_all": -0.39399999380111694,
+        "log_vis_share": -0.5149999856948853,
+        "cov_sum": 1.4229999780654907,
+        "cov_max": 0.21899999678134918,
+        "log_min_km": 0.8769999742507935,
+        "same_island": 0.21899999678134918,
+        "same_town": -0.1770000010728836,
+        "n_near": 0.017999999225139618,
+        "near_pop": -0.041999999433755875,
+        "cat_jacc_max": 0.12600000202655792,
+        "group_lift": 0.16699999570846558,
+        "cat_cov": -0.02199999988079071,
+        "same_group": -0.06199999898672104,
+        "attr_jacc": -0.03400000184774399,
+        "price_known": -0.020999999716877937,
+        "price_absdiff": 0.003000000026077032
+      }
+    }
+  ]
+}
