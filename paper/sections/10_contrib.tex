@@ -1,4 +1,13 @@
 \section*{Contributions of Each Member}
-{\small Member A--C (IDs): listed with concrete tasks in the named E3 version.}
+\ifdefined\anonymous
+{\small Seven members (IDs omitted in this anonymized version): two were responsible for the core pipeline, data processing, models and both test runs; one for the validation experiments; one for the analyses; two for the paper; one for the talk.}
+\else
+{\small \textbf{\mbox{蔡語宸} (112550150) and \mbox{歐佳俞} (112705021):} responsible for the core pipeline: cleaning and trip split, place KG and features, EASE and the two-stage rerankers, leakage controls and both test runs.
+\textbf{\mbox{吳孟庭} (112705065):} responsible for the validation experiments: hyper-parameter and pool sweeps, SKNN/RP3$\beta$/EASE comparison, bootstrap tests.
+\textbf{\mbox{張紘誌} (112705019):} responsible for the exposure analysis, case selection, reason audits and error analysis.
+\textbf{\mbox{黃翊婷} (113705007):} responsible for \S1--\S3 and for checking the references.
+\textbf{\mbox{左承臻} (113700058):} responsible for \S4--\S7 and \S9, the pipeline figure, result tables and slice figure.
+\textbf{\mbox{蔡侑呈} (113705056):} responsible for the slides, speaker notes and the talk.}
+\fi
 
-\textbf{AI Usage Statement.} Claude (Anthropic, Claude Code) wrote the code, ran the experiments and coordinated the writing; OpenAI Codex agents reviewed the run-2 code for leakage before it was run, verified the new references and drafted sections and the pipeline figure, all under the team's direction. The team chose the topic and the no-LLM design, decided to run and disclose the second test pass, and checked the numbers against the result files; every reference was verified on Crossref.
+\textbf{AI Usage Statement.} Claude (Anthropic, Claude Code) implemented the code, ran the experiments and drafted text under the members' review; OpenAI Codex agents checked the run-2 code for leakage before it ran, verified references and drafted sections and the pipeline figure. The team chose the topic and design, decided to run and disclose the second test pass, and checked all numbers; every reference was verified on Crossref.
