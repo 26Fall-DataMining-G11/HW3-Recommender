@@ -1,0 +1,709 @@
+{
+  "exposure": {
+    "ItemKNN": {
+      "by_tier": {
+        "<20": 0.15602504303147824,
+        "20-200": 0.2234170928298305,
+        ">200": 0.6205578641386913
+      },
+      "half": 189
+    },
+    "LR-noKG": {
+      "by_tier": {
+        "<20": 0.0020522722351312105,
+        "20-200": 0.01746691903134758,
+        ">200": 0.9804808087335215
+      },
+      "half": 22
+    },
+    "LR-KG (ours)": {
+      "by_tier": {
+        "<20": 0.00012090157007882498,
+        "20-200": 0.007703996424942093,
+        ">200": 0.9921751020049789
+      },
+      "half": 27
+    },
+    "EASE-visitor": {
+      "by_tier": {
+        "<20": 0.0006940429624336463,
+        "20-200": 0.015573083570903873,
+        ">200": 0.9837328734666627
+      },
+      "half": 36
+    },
+    "EASE-all (ours)": {
+      "by_tier": {
+        "<20": 0.00037724671102832435,
+        "20-200": 0.03036863972464646,
+        ">200": 0.9692541135643252
+      },
+      "half": 74
+    },
+    "LR-KG+EASE": {
+      "by_tier": {
+        "<20": 0.00016094850163002097,
+        "20-200": 0.016107698157727522,
+        ">200": 0.9837313533406424
+      },
+      "half": 51
+    }
+  },
+  "tail_ci": {
+    "diff": 0.022920988440653888,
+    "ci": [
+      0.02118012634529442,
+      0.024744633008488903
+    ]
+  },
+  "demand": {
+    "<20": 0.058902676035281806,
+    "20-200": 0.24958887726117507,
+    ">200": 0.6915084467035432
+  },
+  "audit": {
+    "n": 200,
+    "has_reason": 1.0,
+    "true": 1.0,
+    "median_coreviews": 79.5
+  },
+  "cases": {
+    "helps": {
+      "count": 496,
+      "top": [
+        {
+          "trip": 4994,
+          "query": [
+            "Kuhio Grille - Home Of The Famous 1lb Laulau [food; Hawaii (Big Island); pop 299]",
+            "Wailoa River State Park [nature; Hawaii (Big Island); pop 511]",
+            "Blane's Drive Inn - Industrial [food; Hawaii (Big Island); pop 127]",
+            "HouseMart Ben Franklin Crafts [shopping; Hawaii (Big Island); pop 103]",
+            "K's Drive In [food; Hawaii (Big Island); pop 96]",
+            "McDonald's [cafe_dessert; Hawaii (Big Island); pop 324]",
+            "Sangha Hall [other; Hawaii (Big Island); pop 9]"
+          ],
+          "target": "Cafe 100 [food; Hawaii (Big Island); pop 758]",
+          "ranks": {
+            "ItemKNN": 426,
+            "LR-noKG": 493,
+            "LR-KG (ours)": 493,
+            "EASE-visitor": 570,
+            "EASE-all (ours)": 4,
+            "LR-noKG+EASE": 35,
+            "LR-KG+EASE": 16
+          },
+          "ease_reason": "K's Drive In",
+          "ease_w": 0.0336,
+          "coreviews": 22,
+          "target_pop": 758,
+          "query_pop": [
+            299,
+            511,
+            127,
+            103,
+            96,
+            324,
+            9
+          ],
+          "coreviews_visitor_trips": 0.0
+        },
+        {
+          "trip": 4803,
+          "query": [
+            "Stadium Phở [food; Oahu; pop 123]",
+            "Cream N' Roll [cafe_dessert; Oahu; pop 161]",
+            "Big Kahuna's Pizza [food; Oahu; pop 445]"
+          ],
+          "target": "Restaurant 604 [bar_night; Oahu; pop 1258]",
+          "ranks": {
+            "ItemKNN": 344,
+            "LR-noKG": 383,
+            "LR-KG (ours)": 383,
+            "EASE-visitor": 357,
+            "EASE-all (ours)": 2,
+            "LR-noKG+EASE": 6,
+            "LR-KG+EASE": 3
+          },
+          "ease_reason": "Big Kahuna's Pizza",
+          "ease_w": 0.0175,
+          "coreviews": 32,
+          "target_pop": 1258,
+          "query_pop": [
+            123,
+            161,
+            445
+          ],
+          "coreviews_visitor_trips": 0.009615384973585606
+        },
+        {
+          "trip": 29,
+          "query": [
+            "Pakshak Car Care and Detailing Supplies [shopping; Oahu; pop 6]",
+            "Kaneohe Farm Supplies [shopping; Oahu; pop 34]",
+            "Koolau Pets Plants & Ponds [shopping; Oahu; pop 23]",
+            "Zippy's Ewa [food; Oahu; pop 551]",
+            "INFINITI of Honolulu [other; Oahu; pop 54]",
+            "L&L Hawaiian Barbecue [food; Oahu; pop 66]",
+            "Islander Drive Inn [food; Oahu; pop 15]"
+          ],
+          "target": "Wendy's [food; Oahu; pop 853]",
+          "ranks": {
+            "ItemKNN": 1240,
+            "LR-noKG": 384,
+            "LR-KG (ours)": 384,
+            "EASE-visitor": 5000,
+            "EASE-all (ours)": 4,
+            "LR-noKG+EASE": 49,
+            "LR-KG+EASE": 51
+          },
+          "ease_reason": "L&L Hawaiian Barbecue",
+          "ease_w": 0.0269,
+          "coreviews": 14,
+          "target_pop": 853,
+          "query_pop": [
+            6,
+            34,
+            23,
+            551,
+            54,
+            66,
+            15
+          ],
+          "coreviews_visitor_trips": 0.0
+        },
+        {
+          "trip": 1259,
+          "query": [
+            "McDonald's [cafe_dessert; Oahu; pop 449]",
+            "McDonald's [cafe_dessert; Oahu; pop 209]",
+            "Kahanamoku Beach [beach; Oahu; pop 513]",
+            "Velzyland Beach [beach; Oahu; pop 48]",
+            "McDonald's [cafe_dessert; Oahu; pop 527]"
+          ],
+          "target": "McDonald's [cafe_dessert; Oahu; pop 715]",
+          "ranks": {
+            "ItemKNN": 360,
+            "LR-noKG": 373,
+            "LR-KG (ours)": 373,
+            "EASE-visitor": 114,
+            "EASE-all (ours)": 2,
+            "LR-noKG+EASE": 7,
+            "LR-KG+EASE": 7
+          },
+          "ease_reason": "McDonald's",
+          "ease_w": 0.0331,
+          "coreviews": 19,
+          "target_pop": 715,
+          "query_pop": [
+            449,
+            209,
+            513,
+            48,
+            527
+          ],
+          "coreviews_visitor_trips": 0.0
+        },
+        {
+          "trip": 993,
+          "query": [
+            "Anna Miller's Restaurant [food; Oahu; pop 832]",
+            "Zippy's Dillingham [food; Oahu; pop 240]",
+            "Leonard's Pearlridge Malasada Mobile [cafe_dessert; Oahu; pop 27]",
+            "Huialoha Church [attraction; Maui; pop 12]",
+            "Kamaole Beach Park III [beach; Maui; pop 724]",
+            "Da Kitchen [food; Maui; pop 1972]",
+            "Charles Lindbergh's Grave [nature; Maui; pop 48]",
+            "IHOP [food; Maui; pop 379]",
+            "Zippy's Kahului [food; Maui; pop 820]",
+            "Zippy's Vineyard [food; Oahu; pop 705]",
+            "Hawaii United Okinawa Association [attraction; Oahu; pop 78]",
+            "United Airlines Reservations [other; Oahu; pop 23]"
+          ],
+          "target": "Kamehameha Shopping Center [shopping; Oahu; pop 872]",
+          "ranks": {
+            "ItemKNN": 405,
+            "LR-noKG": 372,
+            "LR-KG (ours)": 372,
+            "EASE-visitor": 222,
+            "EASE-all (ours)": 10,
+            "LR-noKG+EASE": 45,
+            "LR-KG+EASE": 65
+          },
+          "ease_reason": "Zippy's Dillingham",
+          "ease_w": 0.0341,
+          "coreviews": 44,
+          "target_pop": 872,
+          "query_pop": [
+            832,
+            240,
+            27,
+            12,
+            724,
+            1972,
+            48,
+            379,
+            820,
+            705,
+            78,
+            23
+          ],
+          "coreviews_visitor_trips": 0.0
+        },
+        {
+          "trip": 1300,
+          "query": [
+            "Kona Coffee Purveyors | b patisserie [cafe_dessert; Oahu; pop 431]",
+            "Giovanni Pastrami [food; Oahu; pop 532]"
+          ],
+          "target": "Fort DeRussy Beach Park [nature; Oahu; pop 1073]",
+          "ranks": {
+            "ItemKNN": 491,
+            "LR-noKG": 368,
+            "LR-KG (ours)": 368,
+            "EASE-visitor": 781,
+            "EASE-all (ours)": 9,
+            "LR-noKG+EASE": 29,
+            "LR-KG+EASE": 23
+          },
+          "ease_reason": "Giovanni Pastrami",
+          "ease_w": 0.0137,
+          "coreviews": 28,
+          "target_pop": 1073,
+          "query_pop": [
+            431,
+            532
+          ],
+          "coreviews_visitor_trips": 0.010156341828405857
+        }
+      ]
+    },
+    "hurts": {
+      "count": 504,
+      "top": [
+        {
+          "trip": 4751,
+          "query": [
+            "Puʻuloa Beach Park [beach; Oahu; pop 261]",
+            "Northshore Oahu Hawaii [shopping; Oahu; pop 128]",
+            "Shangri La Museum of Islamic Art, Culture & Design [attraction; Oahu; pop 137]"
+          ],
+          "target": "Pearl Harbor National Memorial [attraction; Oahu; pop 4825]",
+          "ranks": {
+            "ItemKNN": 185,
+            "LR-noKG": 4,
+            "LR-KG (ours)": 1,
+            "EASE-visitor": 7,
+            "EASE-all (ours)": 5000,
+            "LR-noKG+EASE": 38,
+            "LR-KG+EASE": 22
+          },
+          "ease_reason": "Northshore Oahu Hawaii",
+          "ease_w": 0.0033,
+          "coreviews": 10,
+          "target_pop": 4825,
+          "query_pop": [
+            261,
+            128,
+            137
+          ],
+          "coreviews_visitor_trips": 0.015198497101664543
+        },
+        {
+          "trip": 4566,
+          "query": [
+            "Foster’s Kitchen Waikoloa [food; Hawaii (Big Island); pop 0]",
+            "コテージ2105 [lodging; Hawaii (Big Island); pop 4]"
+          ],
+          "target": "Hilton Waikoloa Village [lodging; Hawaii (Big Island); pop 3322]",
+          "ranks": {
+            "ItemKNN": 27,
+            "LR-noKG": 28,
+            "LR-KG (ours)": 2,
+            "EASE-visitor": 5000,
+            "EASE-all (ours)": 5000,
+            "LR-noKG+EASE": 142,
+            "LR-KG+EASE": 11
+          },
+          "ease_reason": null,
+          "ease_w": 0.0,
+          "coreviews": 0,
+          "target_pop": 3322,
+          "query_pop": [
+            0,
+            4
+          ],
+          "coreviews_visitor_trips": 0.0
+        },
+        {
+          "trip": 3022,
+          "query": [
+            "Mauna Lani Beach Club [beach; Hawaii (Big Island); pop 106]",
+            "Kuleana Rum Shack [food; Hawaii (Big Island); pop 0]"
+          ],
+          "target": "Queens' MarketPlace [shopping; Hawaii (Big Island); pop 1299]",
+          "ranks": {
+            "ItemKNN": 30,
+            "LR-noKG": 3,
+            "LR-KG (ours)": 2,
+            "EASE-visitor": 5,
+            "EASE-all (ours)": 5000,
+            "LR-noKG+EASE": 35,
+            "LR-KG+EASE": 15
+          },
+          "ease_reason": null,
+          "ease_w": 0.0,
+          "coreviews": 0,
+          "target_pop": 1299,
+          "query_pop": [
+            106,
+            0
+          ],
+          "coreviews_visitor_trips": 0.0
+        },
+        {
+          "trip": 2717,
+          "query": [
+            "Sweet Home Cafe [food; Oahu; pop 162]",
+            "Hanauma Bay [other; Oahu; pop 122]"
+          ],
+          "target": "Marukame Udon Waikiki [food; Oahu; pop 3717]",
+          "ranks": {
+            "ItemKNN": 214,
+            "LR-noKG": 5,
+            "LR-KG (ours)": 2,
+            "EASE-visitor": 8,
+            "EASE-all (ours)": 5000,
+            "LR-noKG+EASE": 46,
+            "LR-KG+EASE": 25
+          },
+          "ease_reason": "Hanauma Bay",
+          "ease_w": 0.0023,
+          "coreviews": 7,
+          "target_pop": 3717,
+          "query_pop": [
+            162,
+            122
+          ],
+          "coreviews_visitor_trips": 0.009409083053469658
+        },
+        {
+          "trip": 763,
+          "query": [
+            "UNIQLO Hawaii [shopping; Oahu; pop 9]",
+            "MANAOLA [shopping; Oahu; pop 13]",
+            "Discount Smoke Shop Hawaii [shopping; Oahu; pop 10]",
+            "Sushi Murayama [food; Oahu; pop 117]"
+          ],
+          "target": "Walmart [shopping; Oahu; pop 4075]",
+          "ranks": {
+            "ItemKNN": 60,
+            "LR-noKG": 26,
+            "LR-KG (ours)": 2,
+            "EASE-visitor": 92,
+            "EASE-all (ours)": 5000,
+            "LR-noKG+EASE": 34,
+            "LR-KG+EASE": 9
+          },
+          "ease_reason": "Discount Smoke Shop Hawaii",
+          "ease_w": 0.0013,
+          "coreviews": 1,
+          "target_pop": 4075,
+          "query_pop": [
+            9,
+            13,
+            10,
+            117
+          ],
+          "coreviews_visitor_trips": 0.02561577595770359
+        },
+        {
+          "trip": 2269,
+          "query": [
+            "Boots & Kimo's Homestyle Kitchen [food; Oahu; pop 1080]",
+            "Mahaloha Burger Kailua [food; Oahu; pop 143]",
+            "Uahi Island Grill [bar_night; Oahu; pop 445]",
+            "Moke's Bread & Breakfast [food; Oahu; pop 415]",
+            "K and K Bar B-Que Inn [food; Oahu; pop 37]"
+          ],
+          "target": "Marukame Udon Waikiki [food; Oahu; pop 3717]",
+          "ranks": {
+            "ItemKNN": 80,
+            "LR-noKG": 8,
+            "LR-KG (ours)": 3,
+            "EASE-visitor": 8,
+            "EASE-all (ours)": 5000,
+            "LR-noKG+EASE": 50,
+            "LR-KG+EASE": 46
+          },
+          "ease_reason": "Boots & Kimo's Homestyle Kitchen",
+          "ease_w": 0.0039,
+          "coreviews": 55,
+          "target_pop": 3717,
+          "query_pop": [
+            1080,
+            143,
+            445,
+            415,
+            37
+          ],
+          "coreviews_visitor_trips": 0.039819154888391495
+        }
+      ]
+    },
+    "scope": {
+      "count": 454,
+      "top": [
+        {
+          "trip": 3301,
+          "query": [
+            "Noi Thai Cuisine - Hawaii [food; Oahu; pop 182]",
+            "Daniel K. Inouye International Airport Cultural Gardens [nature; Oahu; pop 48]"
+          ],
+          "target": "Duke's Waikiki [cafe_dessert; Oahu; pop 3237]",
+          "ranks": {
+            "ItemKNN": 372,
+            "LR-noKG": 185,
+            "LR-KG (ours)": 19,
+            "EASE-visitor": 5000,
+            "EASE-all (ours)": 2,
+            "LR-noKG+EASE": 7,
+            "LR-KG+EASE": 2
+          },
+          "ease_reason": "Noi Thai Cuisine - Hawaii",
+          "ease_w": 0.0154,
+          "coreviews": 13,
+          "target_pop": 3237,
+          "query_pop": [
+            182,
+            48
+          ],
+          "coreviews_visitor_trips": 0.004774480126798153
+        },
+        {
+          "trip": 3197,
+          "query": [
+            "Navy Gateway Inn and Suites (NGIS) [lodging; Oahu; pop 16]",
+            "Hangar 79 [attraction; Oahu; pop 0]",
+            "USS Utah [attraction; Oahu; pop 135]"
+          ],
+          "target": "Pearl Harbor Aviation Museum [attraction; Oahu; pop 1687]",
+          "ranks": {
+            "ItemKNN": 163,
+            "LR-noKG": 162,
+            "LR-KG (ours)": 24,
+            "EASE-visitor": 5000,
+            "EASE-all (ours)": 3,
+            "LR-noKG+EASE": 18,
+            "LR-KG+EASE": 4
+          },
+          "ease_reason": "USS Utah",
+          "ease_w": 0.0221,
+          "coreviews": 19,
+          "target_pop": 1687,
+          "query_pop": [
+            16,
+            0,
+            135
+          ],
+          "coreviews_visitor_trips": 0.0
+        },
+        {
+          "trip": 29,
+          "query": [
+            "Pakshak Car Care and Detailing Supplies [shopping; Oahu; pop 6]",
+            "Kaneohe Farm Supplies [shopping; Oahu; pop 34]",
+            "Koolau Pets Plants & Ponds [shopping; Oahu; pop 23]",
+            "Zippy's Ewa [food; Oahu; pop 551]",
+            "INFINITI of Honolulu [other; Oahu; pop 54]",
+            "L&L Hawaiian Barbecue [food; Oahu; pop 66]",
+            "Islander Drive Inn [food; Oahu; pop 15]"
+          ],
+          "target": "Wendy's [food; Oahu; pop 853]",
+          "ranks": {
+            "ItemKNN": 1240,
+            "LR-noKG": 384,
+            "LR-KG (ours)": 384,
+            "EASE-visitor": 5000,
+            "EASE-all (ours)": 4,
+            "LR-noKG+EASE": 49,
+            "LR-KG+EASE": 51
+          },
+          "ease_reason": "L&L Hawaiian Barbecue",
+          "ease_w": 0.0269,
+          "coreviews": 14,
+          "target_pop": 853,
+          "query_pop": [
+            6,
+            34,
+            23,
+            551,
+            54,
+            66,
+            15
+          ],
+          "coreviews_visitor_trips": 0.0
+        },
+        {
+          "trip": 3998,
+          "query": [
+            "Starbucks Reserve [cafe_dessert; Oahu; pop 193]",
+            "REAL gastropub / Bent Tail Brewing Company [bar_night; Oahu; pop 89]"
+          ],
+          "target": "Village Bottle Shop & Tasting Room [nature; Oahu; pop 163]",
+          "ranks": {
+            "ItemKNN": 3954,
+            "LR-noKG": 324,
+            "LR-KG (ours)": 324,
+            "EASE-visitor": 5000,
+            "EASE-all (ours)": 5,
+            "LR-noKG+EASE": 92,
+            "LR-KG+EASE": 161
+          },
+          "ease_reason": "REAL gastropub / Bent Tail Brewing Company",
+          "ease_w": 0.0292,
+          "coreviews": 12,
+          "target_pop": 163,
+          "query_pop": [
+            193,
+            89
+          ],
+          "coreviews_visitor_trips": 0.0
+        },
+        {
+          "trip": 1166,
+          "query": [
+            "Jack in the Box [food; Oahu; pop 84]",
+            "Petco Dog Training [shopping; Oahu; pop 97]"
+          ],
+          "target": "Walmart [shopping; Oahu; pop 1253]",
+          "ranks": {
+            "ItemKNN": 403,
+            "LR-noKG": 301,
+            "LR-KG (ours)": 301,
+            "EASE-visitor": 5000,
+            "EASE-all (ours)": 5,
+            "LR-noKG+EASE": 29,
+            "LR-KG+EASE": 12
+          },
+          "ease_reason": "Jack in the Box",
+          "ease_w": 0.0283,
+          "coreviews": 27,
+          "target_pop": 1253,
+          "query_pop": [
+            84,
+            97
+          ],
+          "coreviews_visitor_trips": 0.0
+        },
+        {
+          "trip": 8,
+          "query": [
+            "Keneke's [food; Oahu; pop 175]",
+            "Schofield Waikane Trail [nature; Oahu; pop 13]"
+          ],
+          "target": "McDonald's [cafe_dessert; Oahu; pop 243]",
+          "ranks": {
+            "ItemKNN": 1344,
+            "LR-noKG": 301,
+            "LR-KG (ours)": 301,
+            "EASE-visitor": 5000,
+            "EASE-all (ours)": 6,
+            "LR-noKG+EASE": 42,
+            "LR-KG+EASE": 28
+          },
+          "ease_reason": "Keneke's",
+          "ease_w": 0.0158,
+          "coreviews": 10,
+          "target_pop": 243,
+          "query_pop": [
+            175,
+            13
+          ],
+          "coreviews_visitor_trips": 0.0
+        }
+      ]
+    }
+  },
+  "paper_cases": {
+    "ROne": {
+      "trip": 971,
+      "query": [
+        "808 Grindz Cafe [cafe_dessert; Maui; pop 405]",
+        "The Gazebo [food; Maui; pop 830]",
+        "Baked On Maui [cafe_dessert; Maui; pop 158]"
+      ],
+      "target": "Leoda's Kitchen and Pie Shop [food; Maui; pop 1299]",
+      "ranks": {
+        "ItemKNN": 19,
+        "LR-noKG": 10,
+        "LR-KG (ours)": 24,
+        "EASE-visitor": 11,
+        "EASE-all (ours)": 4,
+        "LR-noKG+EASE": 4,
+        "LR-KG+EASE": 7
+      },
+      "ease_reason": "The Gazebo",
+      "ease_w": 0.0148,
+      "coreviews": 44,
+      "target_pop": 1299,
+      "query_pop": [
+        405,
+        830,
+        158
+      ],
+      "coreviews_visitor_trips": 0.04972068592905998
+    },
+    "RTwo": {
+      "trip": 4566,
+      "query": [
+        "Foster’s Kitchen Waikoloa [food; Hawaii (Big Island); pop 0]",
+        "コテージ2105 [lodging; Hawaii (Big Island); pop 4]"
+      ],
+      "target": "Hilton Waikoloa Village [lodging; Hawaii (Big Island); pop 3322]",
+      "ranks": {
+        "ItemKNN": 27,
+        "LR-noKG": 28,
+        "LR-KG (ours)": 2,
+        "EASE-visitor": 5000,
+        "EASE-all (ours)": 5000,
+        "LR-noKG+EASE": 142,
+        "LR-KG+EASE": 11
+      },
+      "ease_reason": null,
+      "ease_w": 0.0,
+      "coreviews": 0,
+      "target_pop": 3322,
+      "query_pop": [
+        0,
+        4
+      ],
+      "coreviews_visitor_trips": 0.0
+    },
+    "RThree": {
+      "trip": 3998,
+      "query": [
+        "Starbucks Reserve [cafe_dessert; Oahu; pop 193]",
+        "REAL gastropub / Bent Tail Brewing Company [bar_night; Oahu; pop 89]"
+      ],
+      "target": "Village Bottle Shop & Tasting Room [nature; Oahu; pop 163]",
+      "ranks": {
+        "ItemKNN": 3954,
+        "LR-noKG": 324,
+        "LR-KG (ours)": 324,
+        "EASE-visitor": 5000,
+        "EASE-all (ours)": 5,
+        "LR-noKG+EASE": 92,
+        "LR-KG+EASE": 161
+      },
+      "ease_reason": "REAL gastropub / Bent Tail Brewing Company",
+      "ease_w": 0.0292,
+      "coreviews": 12,
+      "target_pop": 163,
+      "query_pop": [
+        193,
+        89
+      ],
+      "coreviews_visitor_trips": 0.0
+    }
+  }
+}

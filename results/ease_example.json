@@ -1,0 +1,21 @@
+{
+  "place": "Sea Life Park Hawaii",
+  "iid": 20458,
+  "top": [
+    {
+      "place": "Honolulu Zoo",
+      "iid": 14365,
+      "weight": 0.05184156075119972
+    },
+    {
+      "place": "Kualoa Ranch",
+      "iid": 21292,
+      "weight": 0.03622649610042572
+    },
+    {
+      "place": "Dole Plantation",
+      "iid": 16950,
+      "weight": 0.031986650079488754
+    }
+  ]
+}
