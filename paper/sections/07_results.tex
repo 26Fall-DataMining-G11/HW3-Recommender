@@ -1,0 +1,44 @@
+\section{Results}
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Method & NDCG@10 & Recall@10 & HR@10 & Cov. \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Baselines}} \\
+MostPop & \nvPopNdcg{} & \nvPopRec{} & \nvPopHr{} & \nvPopCov{} \\
+ALS-MF & \nvAlsNdcg{}$\pm$\nvAlsNdcgSd{} & \nvAlsRec{} & \nvAlsHr{} & \nvAlsCov{} \\
+ItemKNN & \nvKnnNdcg{} & \nvKnnRec{} & \nvKnnHr{} & \textbf{\nvKnnCov{}} \\
+LR-noKG & \nvNoKGNdcg{}$\pm$\nvNoKGNdcgSd{} & \nvNoKGRec{} & \nvNoKGHr{} & \nvNoKGCov{} \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Place knowledge}} \\
+LR-KG & \nvKgNdcg{}$\pm$\nvKgNdcgSd{} & \nvKgRec{} & \nvKgHr{} & \nvKgCov{} \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Behaviour-data scope}} \\
+EASE-visitor & \nvEVisNdcg{} & \nvEVisRec{} & \nvEVisHr{} & \nvEVisCov{} \\
+EASE-all & \nvEAllNdcg{} & \nvEAllRec{} & \nvEAllHr{} & \nvEAllCov{} \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Combined}} \\
+LR-noKG+E & \nvNoKGENdcg{}$\pm$\nvNoKGENdcgSd{} & \nvNoKGERec{} & \textbf{\nvNoKGEHr{}} & \nvNoKGECov{} \\
+LR-KG+E & \textbf{\nvKgENdcg{}}$\pm$\nvKgENdcgSd{} & \textbf{\nvKgERec{}} & \nvKgEHr{} & \nvKgECov{} \\
+\bottomrule
+\end{tabular}
+\caption{Full-catalogue test results on \nnTest{} trips. $\pm$: rounded seed std, absent for deterministic methods; +E denotes +EASE. Bold: numerical best. The second pass reuses the holdout (\S6).}
+\label{tab:main}
+\end{table}
+
+\textbf{Accuracy.} The EASE and two-stage methods cluster between \nvEVisNdcg{} and \nvKgENdcg{} NDCG@10 (Table~\ref{tab:main}). Neither place knowledge nor wider data establishes an accuracy gain over its strongest controlled alternative. In the first pass, LR-KG minus LR-noKG was \nvsNoKGNdcgDiff{} [\nvsNoKGNdcgLo{}, \nvsNoKGNdcgHi{}]. Removing geo, category or attribute features gave \nNoGeoNdcg{}, \nNoCatNdcg{} and \nNoAttrNdcg{} respectively.
+
+\textbf{Pre-registered second-pass comparisons.} NDCG@10 differences with paired 95\% bootstrap CIs are: EASE-all minus LR-KG, \ntOldNdcgDiff{} [\ntOldNdcgLo{}, \ntOldNdcgHi{}]; EASE-all minus EASE-visitor, \ntScopeNdcgDiff{} [\ntScopeNdcgLo{}, \ntScopeNdcgHi{}]; EASE-all minus ItemKNN, \ntKnnNdcgDiff{} [\ntKnnNdcgLo{}, \ntKnnNdcgHi{}]; LR-KG+EASE minus LR-noKG+EASE, \ntKgOnENdcgDiff{} [\ntKgOnENdcgLo{}, \ntKgOnENdcgHi{}]; LR-noKG+EASE minus EASE-all, \ntRerankOnENdcgDiff{} [\ntRerankOnENdcgLo{}, \ntRerankOnENdcgHi{}]. Thus EASE-all improves on ItemKNN (\ntKnnNdcgRel{}), while adding a reranker to EASE gives a smaller gain; the scope and KG intervals include zero. These are exploratory comparisons on a reused test set, not independent confirmation.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{slices_v2.pdf}
+\caption{Test NDCG@10 by pre-specified slice: query-popularity tertiles, query length (places), and main query island. Bars average seeds per trip; error bars are marginal 95\% bootstrap CIs over trips, not CIs of paired differences. $n$ = trips per slice.}
+\label{fig:slicesv}
+\end{figure}
+
+\textbf{Where each wins.} Figure~\ref{fig:slicesv} shows complementary directions: LR-KG leads EASE-all for off-path queries and neighbour islands (paired difference CIs [\nsQLowVLo{}, \nsQLowVHi{}] and [\nsNbrVLo{}, \nsNbrVHi{}], EASE-all minus LR-KG). EASE-all leans higher on popular-query trips and Oahu, with paired CIs including zero. The uncorrected slice tests do not establish subgroup effects; overlapping bar intervals alone do not test paired differences.
+
+\textbf{Why (cases in \S8).} \textbf{R1: Wider evidence.} All-user co-reviews can strengthen weak query--target links or add evidence missing from visitor co-visitation. \textbf{R2: Metadata transfer.} The KG's metadata features can support candidates when co-review evidence is weak. \textbf{R3: Popularity concentration.} Reranker lists favour popular places and can bury retrieved mid-tail candidates; EASE-all spreads exposure more broadly. The cases illustrate these possible explanations for different lists despite similar aggregate accuracy.

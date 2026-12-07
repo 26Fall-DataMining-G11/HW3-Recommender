@@ -1,0 +1,73 @@
+\begin{figure*}[!t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\sffamily\small,
+box/.style={draw, rounded corners=2pt, align=center,
+minimum height=16mm, inner sep=2pt, text width=#1},
+box/.default=18mm,
+arr/.style={-{Latex[length=2mm]}, thick},
+kgpath/.style={dashed}]
+\node[anchor=west] (adv) at (0,13mm)
+{\bfseries Built in advance (data $<$ cutoff)};
+\node[box=18mm, anchor=west, fill=orange!15] (all) at (0,0)
+{All users'\\reviews\\(residents included)};
+\node[box=22mm, right=2.5mm of all] (weights)
+{EASE weights\\item--item $B$\\closed form;\\$\lambda$: validation};
+\node[box=14mm, right=4mm of weights] (trips)
+{Visitor\\trips};
+\node[box=21mm, right=2.5mm of trips] (beh)
+{Co-visitation,\\popularity\\(behaviour)};
+\node[box=17mm, right=4mm of beh] (meta)
+{Metadata\\(2021 summary\\fields removed)};
+\node[box=10mm, right=2.5mm of meta, kgpath] (kg)
+{Place\\KG};
+\node[box=12mm, right=2.5mm of kg, kgpath] (kgfeat)
+{KG\\features\\(+KG only)};
+\draw[arr] (all) -- (weights);
+\draw[arr] (trips) -- (beh);
+\draw[arr, kgpath] (meta) -- (kg);
+\draw[arr, kgpath] (kg) -- (kgfeat);
+\node[anchor=west] (each) at (0,-14mm)
+{\bfseries At each recommendation};
+\node[box=22mm, minimum height=11mm, anchor=west] (q) at (0,-23mm)
+{Query places\\of the trip};
+\node[box=30mm, minimum height=11mm, right=4mm of q] (scores)
+{EASE scores\\sum of $B$ rows};
+\node[box=65mm, minimum height=11mm, right=4mm of scores] (main)
+{\textbf{Main: EASE-all top-10}\\+ ``because you visited $X$'' reasons};
+\draw[arr] (q) -- (scores);
+\draw[arr] (scores) -- (main);
+\draw[arr] (weights.south) -- ++(0,-3mm) -| (scores.north east);
+\node[box=33mm, minimum height=12mm, anchor=west] (pool) at (0,-38mm)
+{Stage-1 pool:\\300 top EASE\\+ 100 popular};
+\node[box=48mm, minimum height=12mm, right=4mm of pool] (features)
+{19 features:\\5 behaviour + 2 EASE\\+ \textit{12 KG (only +KG)}};
+\node[box=36mm, minimum height=12mm, right=4mm of features] (lr)
+{Variant: logistic\\reranker $\rightarrow$ top-10};
+\draw[arr] (scores.south west) -- (pool.north east);
+\draw[arr] (pool) -- (features);
+\draw[arr] (features) -- (lr);
+\draw[arr] (beh.south) -- ++(0,-3mm)
+-| ([xshift=3mm,yshift=-1mm]main.south east)
+-| ([xshift=14mm]features.north);
+\draw[arr, kgpath] (kgfeat.south) -- ++(0,-3mm)
+-- ++(10mm,0)
+|- ([yshift=-3mm]lr.south)
+-| ([xshift=14mm]features.south);
+\end{tikzpicture}}
+\caption{EASE-all is the main method. The paired rerankers differ only by the dashed +KG features.}
+\label{fig:pipeline}
+\end{figure*}
+\section{Method}
+
+\textbf{EASE-all (main).} EASE \citep{steck2019ease} takes $X$ from \S4, restricting the inverse to active places:
+\[
+\begin{gathered}
+P=(X^\top X+\lambda I)^{-1},\\
+B_{ij}=-P_{ij}/P_{jj}\ (i\ne j),\quad B_{jj}=0.
+\end{gathered}
+\]
+For query $Q$, sum its $B$ rows, mask query places and return the top-10; inactive places score zero and visitor popularity breaks ties. Validation selects $\lambda=\nlamAll{}$ (all reviews) and $\nlamVis{}$ (visitor trips).
+\textbf{Rerankers.} Original LR-noKG/KG use 300 co-visited + 100 popular places; the +EASE variants use 300 top EASE + 100 popular (Figure~\ref{fig:pipeline}). Pools are unions excluding $Q$. For +EASE, each pool place becomes a feature row: 5 behaviour + 2 EASE features (raw score, log pool rank), optionally 12 KG features (19 total; Table~\ref{tab:feats}). Logistic regression standardises inputs ($C=\nC{}$), labels held-out liked places positive, and trains on every candidate of each retained training pool (pools without positives are dropped). Pool places rank first; the rest retain retrieval-score order. All outputs are catalogue IDs.
+\textbf{Reasons.} EASE names the query place $q$ with largest positive $B_{qj}$: ``because you visited $q$''. LR's positive contributions $w_k\tilde{x}_k$ support fact templates; the run-1 generator takes the two largest, skipping unsupported facts. Both audits are in \S8.
+\textbf{Validation decisions.} Full-pool training avoids the sampling shift of hard negatives (KG: \nvdSampledKg{} versus \nvalKg{} NDCG@10); LR beat LightGBM (\nvalLgbKg{}) and supplies additive reasons. EASE-all reached \nvalEAll{} versus \nvalEVis{} for visitor-only EASE. With 100 popular places, a post-run-1 validation sweep of the original co-visit pool kept KG NDCG within \npsAHKg{}--\npsCHKg{}; KG--noKG gaps across all tested pools stayed within \npsGapMin{}--\npsGapMax{}.

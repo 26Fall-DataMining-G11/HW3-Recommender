@@ -1,0 +1,35 @@
+\section{Data Processing}
+\subsection{Place knowledge graph}
+Metadata becomes island (coordinate boxes), town (address), category, coarse category group (keyword rules), MISC attribute, price and \emph{near} relations (haversine distance below 2\,km). Categories need three places and attributes ten; the retained vocabularies have \nnCats{} categories and \nnAttrs{} attributes. For Kahalu'u Beach Park (K.):
+{\small\begin{verbatim}
+(K., located_on, Hawaii (Big Island))
+(K., in_town, Kahaluu-Keauhou)
+(K., has_category, tourist attraction)
+(tourist attraction, subtype_of, attraction)
+(K., has_attr, Amenities:Good for kids)
+(K., near, Kona Surf Company)
+\end{verbatim}}
+Coarse groups connect different category strings; trip co-visitation lifted to group/category nodes supplies evidence even without item co-visits. Table~\ref{tab:feats} summarises the query--candidate features; heavy-tailed counts are log-transformed.
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\columnwidth}{@{}lX@{}}
+\toprule
+Group & Features for query $Q$, candidate $j$ \\
+\midrule
+Behaviour (5) & Log visitor-trip/review counts, log smoothed visitor share; log sum/max item co-visitation cosine with $Q$ \\
+KG geo (5) & Log nearest km, same-island/town shares of $Q$, log count within 2\,km; log review count $\times e^{-\mathrm{min\_km}/2}$ \\
+KG category (4) & Max category Jaccard, mean log group lift, category-node co-visitation cosine, same-group share \\
+KG attr (3) & Attribute Jaccard, price-known indicator, absolute gap to mean known query price \\
+EASE (2) & Raw score; log rank within the pool \\
+\bottomrule
+\end{tabularx}
+\caption{LR-noKG/KG use 5/17 features; their +EASE variants use 7/19. Only KG features differ within each pair.}
+\label{tab:feats}
+\end{table}
+\subsection{Behaviour-data scope}
+We construct sparse binary matrices with the same place columns: $X_{ri}=1$ if row $r$ reviewed place $i$, else zero. EASE-visitor has one row per visitor trip ending before the cutoff (\nnVisTrips{} trips). EASE-all has one row per user, including residents, joining only reviews timestamped before the cutoff: \nnAllRev{} reviews by \nnAllUsers{} users cover \nnActiveAll{} active places. Ratings are ignored in these inputs. Thus the matrix changes the source of item--item evidence, while the EASE learner stays fixed.
+The pre-2019 matrix includes training-trip users, but no validation/test users; the pre-2018-07-01 matrix for reranker-training features excludes training users.
+An actual processed EASE-all row for Sea Life Park Hawaii has its largest weights at Honolulu Zoo (\nexWOne{}), Kualoa Ranch (\nexWTwo{}) and Dole Plantation (\nexWThree{}); these are fitted weights, not co-review counts.
+\subsection{Baselines' processing}
+MostPop counts visitor trips; ItemKNN cosine-normalises visitor-trip co-visitation. ALS factorises the all-user review matrix. LR-noKG uses the same behaviour features as LR-KG, including all-review popularity and visitor-trip co-visitation.

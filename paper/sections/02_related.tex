@@ -1,0 +1,5 @@
+\section{Related Work}
+\textbf{Behaviour.} EASE learns closed-form item--item weights \citep{steck2019ease}; ItemKNN \citep{sarwar2001item} and ALS \citep{hu2008implicit} are baselines. We vary EASE's reviewer population to isolate data scope.
+\textbf{Tourists.} Traveller--local differences \citep{sanchez2022travelers} and hometown transfer \citep{ding2019hometown} motivate auxiliary data; we pool Hawaii reviews without hometown histories.
+\textbf{Place knowledge.} Geography \citep{ye2011geo,liu2017poi} and KG propagation \citep{wang2019kgat,wang2018ripplenet} inform recommendation; we isolate KG features within paired retrieve-then-rank models \citep{covington2016youtube}, including atop EASE, and compare them with broader behaviour data.
+\textbf{Evaluation.} Sampled metrics can distort method rankings \citep{krichene2020sampled}; we rank the full catalogue.

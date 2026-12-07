@@ -1,0 +1,15 @@
+\section{Introduction}
+\textbf{Scenario and decision.}
+A Hawaii vacation is short and spread out: a visitor trip lasts at most two weeks and \nmultiIsland{} of trips cover more than one island. A visitor who has been to a snorkelling beach and an octopus farm in Kona must decide which places to add to the days that remain; a bad choice costs a drive or a ferry.
+A travel app sees the places already visited (here: reviewed), on average only \nqueryLen{}, and nothing else about this new user.
+We recommend a \emph{top-10 list}, one phone screen, for the rest of the trip.
+A \emph{good recommendation} is a place the visitor also visits and rates $\geq 4$: it should be accurate, show more than only famous places, and have a checkable reason.
+Review batches make the held-out half a proxy for remaining visits (\S3).
+
+\textbf{Research question.} \emph{For completing a visitor's trip from its first half, does place knowledge or adding residents' reviews help more beyond visitor co-visitation? How do accuracy, the places recommended and cost change?}
+A KG is cheap to build from place metadata; resident reviews offer free extra behaviour data.
+
+\textbf{Contributions.}
+(1) A trip-completion comparison of KG features, visitor-only and all-review EASE, and their combinations under a shared time split (\S7).
+(2) Paired accuracy comparisons separating data scope and KG effects, finding no significant difference between EASE-all and LR-KG (\S7).
+(3) An exposure analysis, cases, CPU costs and raw-data reason audits that explain the trade-offs (\S8).
