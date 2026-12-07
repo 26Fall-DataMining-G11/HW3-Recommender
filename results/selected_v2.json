@@ -1,0 +1,50 @@
+{
+  "frozen_at": "2026-12-07 22:55:17",
+  "main": "EASE-all",
+  "lam_all": 200,
+  "lam_visitor": 1000,
+  "C": 1.0,
+  "pool": "ease",
+  "methods": {
+    "EASE-visitor": "EASE on visitor trips < 2019-01-01 (same data as run-1 co-visitation)",
+    "EASE-all (ours)": "EASE on all users' reviews < 2019-01-01 (residents included)",
+    "LR-noKG+EASE": "two-stage, EASE pool (300 EASE + 100 popular), 5 behaviour + 2 EASE features",
+    "LR-KG+EASE": "same + 12 KG features"
+  },
+  "reused_from_run1": [
+    "MostPop",
+    "ItemKNN",
+    "ALS-MF",
+    "LR-noKG",
+    "LR-KG (ours)"
+  ],
+  "preregistered_comparisons": [
+    [
+      "EASE-all (ours)",
+      "LR-KG (ours)"
+    ],
+    [
+      "EASE-all (ours)",
+      "EASE-visitor"
+    ],
+    [
+      "EASE-all (ours)",
+      "ItemKNN"
+    ],
+    [
+      "LR-KG+EASE",
+      "LR-noKG+EASE"
+    ],
+    [
+      "LR-noKG+EASE",
+      "EASE-all (ours)"
+    ]
+  ],
+  "val_ndcg10": {
+    "EASE users l=200": 0.09901134587782304,
+    "EASE trips l=1000": 0.08948311515245727,
+    "LR-KG (run 1)": 0.0919484674066315,
+    "LR-noKG+EASE pool=ease": 0.09901921213944986,
+    "LR-KG+EASE pool=ease": 0.09761902054398096
+  }
+}
