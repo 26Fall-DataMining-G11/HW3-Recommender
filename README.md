@@ -1,4 +1,4 @@
-# HW3: Finishing the trip — does a place knowledge graph help complete Hawaii visitors' trips beyond co-visitation?
+# HW3: Finishing the trip — place knowledge or wider behaviour data for completing Hawaii visitors' trips?
 
 Data Mining HW3 (recommender systems). Team G11
 
@@ -9,19 +9,30 @@ gaps < 10 min), so review order is not visit order: the held-out half is a proxy
 not a record of later visits. Data: Google Local Reviews, Hawaii subset (Li et al., ACL 2022; Yan et al.,
 SIGIR 2023), <https://mcauleylab.ucsd.edu/public_datasets/gdrive/googlelocal/>.
 
-**Methods and test results** (5,000 test trips, Jul–Dec 2019; full ranking, same candidates and metrics):
+**Question.** Over visitor co-visitation, which helps more: structuring place metadata into a knowledge
+graph (KG), or widening the behaviour data from visitor trips to all users' reviews (residents included),
+in accuracy and in which places get exposure?
 
-| Method | Uses | NDCG@10 | Recall@10 | Coverage@10 |
+**Test results** (5,000 test trips, Jul–Dec 2019; full ranking, same candidates and metrics). Runs 1 and 2
+are two passes over the same test set (see *Two test passes* below).
+
+| Method | Run | Uses | NDCG@10 | Coverage@10 |
 |---|---|---|---|---|
-| MostPop | visitor popularity before 2019 | 0.0390 | 0.061 | 0.1% |
-| ALS-MF | implicit MF on all pre-2019 reviews, query folded in | 0.0657 | 0.092 | 1.2% |
-| ItemKNN | trip co-visitation (cosine) | 0.0757 | 0.104 | 34.2% |
-| LR-noKG | two-stage: co-visitation pool → logistic reranker on 5 behaviour features | 0.0993 | 0.138 | 7.7% |
-| **LR-KG (ours)** | same pool and model + 12 KG features (geo, category, attributes) | **0.1010** | **0.141** | 5.0% |
+| MostPop | 1 | visitor popularity before 2019 | 0.0390 | 0.1% |
+| ALS-MF | 1 | implicit MF on all pre-2019 reviews | 0.0657 | 1.2% |
+| ItemKNN | 1 | visitor co-visitation (cosine) | 0.0757 | 34.2% |
+| LR-noKG | 1 | co-visitation pool → logistic reranker, 5 behaviour features | 0.0993 | 7.7% |
+| LR-KG | 1 | same + 12 KG features (geo, category, attributes) | 0.1010 | 5.0% |
+| EASE-visitor | 2 | EASE (Steck 2019) on visitor trips | 0.0967 | 7.8% |
+| EASE-all | 2 | EASE on all users' reviews, residents included | 0.0995 | 10.1% |
+| LR-noKG+EASE | 2 | EASE pool → reranker, behaviour + EASE features | 0.1013 | 9.2% |
+| LR-KG+EASE | 2 | same + 12 KG features | 0.1021 | 7.3% |
 
-Rerankers: mean over 5 seeds (std ≤ 0.0002). The KG's gain over LR-noKG is +0.0017 NDCG@10, 95% paired
-bootstrap CI [−0.0009, 0.0042], i.e. not significant. Full results, slices, cases, the pool sweep and the
-reason audit are in `paper/main.tex` (`paper/main.pdf`).
+Accuracy saturates near 0.10: neither the KG (+0.0017 over LR-noKG, 95% CI [−0.0009, 0.0042]) nor wider data
+(EASE-all vs EASE-visitor +0.0027, CI [−0.0004, 0.0058]; vs LR-KG −0.0016, CI [−0.0051, 0.0018]) is a
+significant gain. Wider data changes who is recommended: EASE-all gives 3.1% of exposure to places with
+≤ 200 prior reviews versus 0.8% for LR-KG (+2.3 points, CI [2.1, 2.5]) and doubles coverage. Details in
+`paper/main.tex` (`paper/main.pdf`).
 
 ## Setup
 
@@ -42,18 +53,25 @@ Run from `src/`, in this order. All settings (split dates, seeds, thresholds) li
 ```bash
 cd src
 ../.venv/bin/python 01_build_data.py        # 1. cleaning, visitor trips, time split, data statistics
-../.venv/bin/python 02_validate.py          # 2. every design choice on validation trips only
-../.venv/bin/python 02b_val_diagnostics.py  # 3. validation diagnostics behind design decisions (a) and R2
-../.venv/bin/python 03_test.py              # 4. frozen design, test scored ONCE (writes results/final_test.lock)
+../.venv/bin/python 02_validate.py          # 2. run-1 design choices on validation trips only
+../.venv/bin/python 02b_val_diagnostics.py  # 3. validation diagnostics behind run-1 design decisions
+../.venv/bin/python 03_test.py              # 4. run 1: frozen KG design, test scored ONCE (results/final_test.lock)
 ../.venv/bin/python 02c_val_sensitivity.py  # 5. post-test, validation only: pool-size and near-radius sweep
-../.venv/bin/python 05_audit.py             # 6. post-test, saved outputs only: reason audit vs raw data, win/loss pattern, R3 case
-../.venv/bin/python 04_analysis.py          # 7. slices with CIs, errors, cases, paper/tables/numbers.tex
+../.venv/bin/python 05_audit.py             # 6. post-test, saved outputs only: KG reason audit, win/loss pattern
+../.venv/bin/python 04_analysis.py          # 7. run-1 slices, errors, cases, paper/tables/numbers.tex
+../.venv/bin/python 06_exposure.py          # 8. post-test, saved outputs only: exposure of run-1 methods
+../.venv/bin/python 07_val_explore.py       # 9. run-2 design on validation only -> results/selected_v2.json
+../.venv/bin/python 03b_test_v2.py          # 10. run 2: frozen data-scope design, test scored ONCE (final_test_v2.lock)
+../.venv/bin/python 08_analysis_v2.py       # 11. run-2 exposure, cases, EASE reason audit, paper/tables/numbers_v2.tex
 cd ../paper && tectonic main.tex
 ```
 
-The test set was scored once on 2026-12-03. `03_test.py` refuses to run while `results/final_test.lock`
-exists, and its outputs (`results/test_results.json`, `results/test_per_trip.pkl`, the seed-0 rankers
-`results/ranker_*_seed0.pkl`) are committed, so steps 5–7 run without re-scoring the test set.
+**Two test passes.** Run 1 was scored once on 2026-12-03. Its result (the KG gain is not significant)
+motivated a new question, so run 2 is a disclosed second, exploratory pass on a reused test set: its design
+was chosen on validation only and frozen, with its comparisons pre-registered, in `results/selected_v2.json`
+before the test was scored on 2026-12-07; run-1 per-trip outputs were reused, not rescored (an identity check
+in `03b_test_v2.py` rebuilds them from the saved lists). Both test scripts refuse to run while their lock file
+exists, and their outputs are committed, so the analysis steps run without re-scoring the test set.
 Every step needs `data/processed/`, which step 1 builds from the raw files (see Setup).
 
 ## Leakage controls
@@ -64,8 +82,10 @@ Every step needs `data/processed/`, which step 1 builds from the raw files (see 
   training features use only data before 2018-07-01, so its training trips are unseen by its own features.
 - Metadata fields scraped in 2021 that summarise later behaviour (`avg_rating`, `num_of_reviews`,
   `relative_results`, `state`) are removed before anything else.
-- All tuning uses validation trips only. Changes after the test run (pool sweep, reason audit) are
-  validation-only or read saved outputs, and are reported as post-test in the paper.
+- All tuning uses validation trips only. Changes after run 1 (pool sweep, reason audit, exposure, the run-2
+  design) are validation-only or read saved outputs, and are reported as post-test in the paper.
+- EASE-all's all-review matrix contains no review by a train, validation or test user (none has a review
+  before its cutoff). Visitor eligibility is decided from a user's whole timeline (a retrospective cohort).
 
 ## Repository layout
 
@@ -75,10 +95,12 @@ Every step needs `data/processed/`, which step 1 builds from the raw files (see 
 | `src/kg.py` | place KG (islands, towns, categories, coarse groups, MISC attributes, price, distance) and behaviour statistics |
 | `src/models.py` | 17 features, recommenders (MostPop, ItemKNN, ALS, two-stage LR reranker), metrics |
 | `src/reasons.py` | recommendation reasons from the reranker's per-feature contributions |
-| `src/01_*.py` … `src/05_*.py` | one script per step (see Reproduce) |
+| `src/ease.py` | EASE, the all-review / visitor-trip matrices and the EASE-based reranker (run 2) |
+| `src/01_*.py` … `src/08_*.py` | one script per step (see Reproduce) |
 | `results/*.json` | every number reported in the paper |
 | `results/*.pkl` | frozen test outputs and seed-0 rankers, used by the analysis scripts |
-| `paper/` | ACL-format report (`main.tex`, `references.bib`, `figures/`); `tables/numbers.tex` is generated by `04_analysis.py`, never typed by hand |
+| `paper/` | ACL-format report (`main.tex` + `sections/*.tex`, `references.bib`, `figures/`); `tables/numbers.tex` and `tables/numbers_v2.tex` are generated by `04_analysis.py` and `08_analysis_v2.py`, never typed by hand |
+| `slides/` | 8-minute talk: `HW3_G11_presentation.html` (deck), `.pdf` (export), `speaker_notes.md` |
 | `VERIFY.md` | checklist the team completes before submission |
 
 ## Data and license
