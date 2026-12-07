@@ -17,3 +17,11 @@ reference.md
 submit/
 # logs
 results/*.log
+.work/
+# course lecture slides (not ours to publish)
+DM115-*.pdf
+# EASE-all weight matrix from test run 2 (1.3 GB, above GitHub's limit); 08_analysis_v2.py rebuilds it deterministically
+results/ease_all.pkl
+# agent drafts (already merged into paper/sections) and the anonymized Judge build (uploaded separately)
+paper/drafts/
+paper/judge.pdf
