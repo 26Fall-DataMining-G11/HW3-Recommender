@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Finishing the Trip · HW3 G11</title>
+<!-- Fonts: Archivo (display, numbers) + Nunito (body). Swiss grid deck. -->
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===========================================
+   THEME (change the whole look here)
+   Black on white, one red accent, visible grid.
+   EASE-all (ours) is always red; LR-KG is always black; other methods grey.
+   =========================================== */
+:root {
+    --stage-bg: #e9e9e6;
+    --slide-bg: #ffffff;
+    --ink: #0b0b0b;
+    --ink-2: #444441;
+    --muted: #8a8a85;
+    --rule: #dcdcd7;
+    --red: #ff3300;
+    --grey-bar: #b9b9b3;
+    --font-display: 'Archivo', sans-serif;
+    --font-body: 'Nunito', sans-serif;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* ===========================================
+   FIXED 16:9 STAGE: MANDATORY BASE STYLES (viewport-base.css, verbatim)
+   =========================================== */
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: var(--stage-bg, #000); }
+.deck-viewport { position: fixed; inset: 0; overflow: hidden; background: var(--stage-bg, #000); }
+.deck-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; transform-origin: 0 0; background: var(--slide-bg, #fff); }
+.slide { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; display: block; visibility: hidden; opacity: 0; pointer-events: none; background: var(--slide-bg, #fff); }
+.slide.active, .slide.visible { visibility: visible; opacity: 1; pointer-events: auto; z-index: 1; }
+img, video, canvas, svg { max-width: 100%; max-height: 100%; }
+.deck-controls { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 1000; }
+@media print {
+    html, body { width: 1920px; height: auto; overflow: visible; background: #fff; }
+    .deck-viewport { position: static; overflow: visible; background: #fff; }
+    .deck-stage { position: static; width: auto; height: auto; transform: none !important; background: none; }
+    .slide { position: relative; display: block !important; visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; width: 1920px; height: 1080px; break-after: page; page-break-after: always; }
+    .slide:last-child { break-after: auto; page-break-after: auto; }
+    .deck-controls { display: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.2s !important; }
+}
+
+/* ===========================================
+   SHARED SLIDE GRAMMAR
+   grid: faint 160px columns; chrome: section number + deck title; h2: headline
+   =========================================== */
+.grid { position: absolute; inset: 0; background-image: linear-gradient(to right, var(--rule) 1px, transparent 1px); background-size: 160px 100%; opacity: .5; pointer-events: none; }
+.chrome { position: absolute; left: 120px; right: 120px; top: 64px; display: flex; justify-content: space-between; font: 700 24px var(--font-display); letter-spacing: .06em; text-transform: uppercase; color: var(--ink); }
+.chrome .sec b { color: var(--red); margin-right: 18px; }
+.chrome .deck { color: var(--muted); }
+.pageno { position: absolute; right: 120px; bottom: 56px; font: 700 24px var(--font-display); color: var(--muted); }
+h2 { position: absolute; left: 120px; top: 150px; width: 1680px; font: 800 76px/1.02 var(--font-display); color: var(--ink); letter-spacing: -.02em; }
+h2 em { font-style: normal; color: var(--red); }
+.lead { font: 400 34px/1.4 var(--font-body); color: var(--ink-2); }
+.body { font: 400 30px/1.42 var(--font-body); color: var(--ink); }
+.label { font: 700 22px var(--font-display); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.note { font: 400 24px/1.4 var(--font-body); color: var(--muted); }
+.redtxt { color: var(--red); }
+.mono { font-family: 'Archivo', sans-serif; font-weight: 500; }
+
+/* ===========================================
+   ANIMATION: staggered reveal on the visible slide only
+   =========================================== */
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+.visible .reveal { opacity: 1; transform: none; }
+.d1 { transition-delay: .12s; } .d2 { transition-delay: .24s; } .d3 { transition-delay: .36s; } .d4 { transition-delay: .48s; } .d5 { transition-delay: .6s; }
+.grow { transform: scaleX(0); transform-origin: left; transition: transform 1s var(--ease) .3s; }
+.visible .grow { transform: scaleX(1); }
+
+/* ===========================================
+   SLIDE 1: TITLE (red block + big title + three stats)
+   =========================================== */
+.redblock { position: absolute; left: 0; top: 0; width: 640px; height: 1080px; background: var(--red); transform: scaleY(0); transform-origin: top; transition: transform .9s var(--ease); }
+.visible .redblock { transform: scaleY(1); }
+.t-kicker { position: absolute; left: 72px; top: 72px; font: 800 34px var(--font-display); color: #fff; letter-spacing: .04em; }
+.t-meta { position: absolute; left: 72px; bottom: 72px; width: 500px; font: 600 26px/1.5 var(--font-body); color: #fff; }
+.t-title { position: absolute; left: 720px; top: 150px; width: 1120px; font: 900 150px/.92 var(--font-display); color: var(--ink); letter-spacing: -.03em; }
+.t-sub { position: absolute; left: 720px; top: 470px; width: 1000px; font: 400 40px/1.35 var(--font-body); color: var(--ink); }
+.stats { position: absolute; left: 720px; bottom: 110px; display: flex; }
+.stat { width: 320px; border-top: 6px solid var(--ink); padding-top: 20px; }
+.stat b { display: block; font: 800 72px var(--font-display); color: var(--ink); }
+.stat span { font: 600 24px var(--font-body); color: #555; }
+.stat.hot b { color: var(--red); }
+
+/* ===========================================
+   GENERIC LAYOUT HELPERS (absolute boxes on the 1920x1080 canvas)
+   =========================================== */
+.box { position: absolute; }
+.col-rule { border-top: 6px solid var(--ink); padding-top: 22px; }
+.col-rule.red { border-top-color: var(--red); }
+.bignum { font: 800 96px/1 var(--font-display); color: var(--ink); letter-spacing: -.02em; }
+.bignum.red { color: var(--red); }
+.kv { display: grid; grid-template-columns: 300px 1fr; row-gap: 18px; font: 400 30px/1.35 var(--font-body); }
+.kv dt { font: 700 24px var(--font-display); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding-top: 6px; }
+ul.ticks { list-style: none; }
+ul.ticks li { position: relative; padding-left: 40px; margin-bottom: 20px; font: 400 30px/1.4 var(--font-body); }
+ul.ticks li::before { content: ""; position: absolute; left: 0; top: 18px; width: 22px; height: 6px; background: var(--red); }
+.triple { font: 500 25px/1.6 var(--font-display); color: var(--ink-2); }
+.triple b { color: var(--ink); font-weight: 700; }
+
+/* timeline (task slide) */
+.tl { position: absolute; left: 120px; top: 760px; width: 1680px; height: 90px; display: flex; gap: 6px; }
+.tl div { height: 90px; padding: 14px 20px; font: 700 24px/1.25 var(--font-display); color: #fff; }
+.tl small { display: block; font: 600 20px var(--font-body); opacity: .9; }
+
+/* pipeline (method slide) */
+.pipe { position: absolute; display: flex; align-items: center; gap: 0; }
+.node { border: 3px solid var(--ink); padding: 18px 22px; font: 700 26px/1.25 var(--font-display); background: #fff; }
+.node small { display: block; font: 600 21px/1.3 var(--font-body); color: var(--ink-2); margin-top: 4px; }
+.node.hot { border-color: var(--red); background: var(--red); color: #fff; }
+.node.hot small { color: #fff; }
+.node.dash { border-style: dashed; color: var(--ink-2); }
+.arrow { width: 56px; height: 3px; background: var(--ink); position: relative; flex: none; }
+.arrow::after { content: ""; position: absolute; right: -2px; top: -7px; border-left: 14px solid var(--ink); border-top: 8px solid transparent; border-bottom: 8px solid transparent; }
+
+/* bar chart rows (results + exposure) */
+.bars { position: absolute; }
+.brow { display: grid; grid-template-columns: 330px 1fr 150px; align-items: center; height: 54px; }
+.brow .nm { font: 600 26px var(--font-body); color: var(--ink); }
+.brow .track { position: relative; height: 30px; }
+.brow .bar { position: absolute; left: 0; top: 0; height: 30px; background: var(--grey-bar); border-radius: 0 4px 4px 0; }
+.brow .val { font: 700 26px var(--font-display); text-align: right; color: var(--ink); }
+.brow.kg .bar { background: var(--ink); } .brow.ease .bar { background: var(--red); }
+.brow.ease .nm, .brow.ease .val { color: var(--red); }
+.bgroup { font: 700 20px var(--font-display); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); height: 40px; padding-top: 12px; }
+
+/* forest plot (comparisons) */
+.forest { position: absolute; }
+.frow { display: grid; grid-template-columns: 520px 980px; align-items: center; height: 104px; border-bottom: 1px solid var(--rule); }
+.frow .q { font: 600 26px/1.25 var(--font-body); }
+.frow .q small { display: block; font: 600 20px var(--font-body); color: var(--muted); }
+.fplot { position: relative; height: 104px; }
+.fci { position: absolute; height: 4px; }
+.fpt { position: absolute; width: 18px; height: 18px; border-radius: 50%; transform: translate(-9px, -7px); }
+.fval { position: absolute; font: 700 20px var(--font-display); white-space: nowrap; }
+.zero { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--ink); }
+
+/* case cards */
+.case { position: absolute; top: 330px; width: 520px; height: 600px; border-top: 6px solid var(--ink); padding-top: 22px; }
+.case .tag { font: 800 30px var(--font-display); color: var(--red); }
+.case .who { font: 400 24px/1.4 var(--font-body); color: var(--ink-2); margin: 12px 0 8px; height: 100px; }
+.case .tgt { font: 800 32px/1.15 var(--font-display); height: 80px; }
+.case table { border-collapse: collapse; margin: 14px 0 16px; }
+.case td { font: 700 26px var(--font-display); padding: 6px 26px 6px 0; }
+.case td.k { font: 600 22px var(--font-body); color: var(--muted); }
+.case td.hit { color: var(--red); }
+.case .why { font: 400 23px/1.4 var(--font-body); color: var(--ink); }
+
+/* ===========================================
+   INLINE EDITING (press E or hover the top-left corner)
+   =========================================== */
+.edit-hotzone { position: fixed; top: 0; left: 0; width: 80px; height: 80px; z-index: 10000; cursor: pointer; }
+.edit-toggle { position: fixed; top: 16px; left: 16px; z-index: 10001; font: 700 16px var(--font-display); padding: 10px 14px; border: 2px solid var(--ink); background: #fff; opacity: 0; pointer-events: none; transition: opacity .3s ease; }
+.edit-toggle.show, .edit-toggle.active { opacity: 1; pointer-events: auto; }
+@media print { .edit-toggle, .edit-hotzone, .progress { display: none !important; } }
+/* === STATIC + PRINT: every element in its final state (PDF export, screenshots) === */
+@page { size: 1920px 1080px; margin: 0; }
+@media print {
+    .reveal, .grow, .redblock { opacity: 1 !important; transform: none !important; transition: none !important; }
+    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+html.static *, html.static *::before, html.static *::after { transition: none !important; animation: none !important; }
+html.static .reveal, html.static .grow, html.static .redblock { opacity: 1 !important; transform: none !important; }
+html.static .edit-toggle, html.static .edit-hotzone { display: none !important; }
+.edit-toggle.active { background: var(--red); color: #fff; border-color: var(--red); }
+[contenteditable="true"] { outline: 2px dashed rgba(255, 51, 0, .5); outline-offset: 4px; }
+.progress { position: fixed; left: 0; bottom: 0; height: 4px; background: var(--red); z-index: 999; transition: width .3s ease; }
+</style>
+</head>
+<body>
+<div class="edit-hotzone"></div>
+<button class="edit-toggle" id="editToggle" title="Edit mode (E)">EDIT</button>
+<div class="progress" id="progress"></div>
+
+<div class="deck-viewport">
+<main class="deck-stage" id="deckStage">
+
+<!-- =========================================================
+     01 TITLE
+     ========================================================= -->
+<section class="slide active" data-title="Title">
+    <div class="grid"></div><div class="redblock"></div>
+    <div class="t-kicker reveal">DATA MINING · HW3 · G11</div>
+    <div class="t-meta reveal d2">Team G11 · 7 members<br>Google Local Reviews, Hawaii<br>Tue 15 Dec 2026</div>
+    <h1 class="t-title reveal d1">Finishing<br>the Trip</h1>
+    <p class="t-sub reveal d2">Place knowledge or wider behaviour data for completing Hawaii visitors' trips?</p>
+    <div class="stats reveal d3">
+        <div class="stat"><b>21,328</b><span>places ranked per trip</span></div>
+        <div class="stat"><b>≈0.10</b><span>NDCG@10 for every strong method</span></div>
+        <div class="stat hot"><b>0.8→3.1%</b><span>exposure to small places</span></div>
+    </div>
+</section>
+
+<!-- =========================================================
+     02 MOTIVATION: the in-trip decision
+     ========================================================= -->
+<section class="slide" data-title="Motivation">
+    <div class="grid"></div>
+    <div class="chrome"><span class="sec"><b>01</b>Motivation</span><span class="deck">Finishing the Trip · G11</span></div>
+    <h2 class="reveal">Halfway through a Hawaii trip:<br><em>where next?</em></h2>
+    <div class="box col-rule reveal d1" style="left:120px; top:470px; width:480px;">
+        <div class="bignum">3.5</div>
+        <p class="body" style="margin-top:14px;">places an app has seen from a new visitor, on average. Nothing else.</p>
+    </div>
+    <div class="box col-rule reveal d2" style="left:720px; top:470px; width:480px;">
+        <div class="bignum">21,328</div>
+        <p class="body" style="margin-top:14px;">places to choose from; a wrong pick costs a drive or a ferry.</p>
+    </div>
+    <div class="box col-rule red reveal d3" style="left:1320px; top:470px; width:480px;">
+        <div class="bignum red">Top-10</div>
+        <p class="body" style="margin-top:14px;">one phone screen. A good list is <b>accurate</b>, not <b>only famous</b>, and <b>explainable</b>.</p>
+    </div>
+    <p class="lead reveal d4" style="position:absolute; left:120px; top:860px; width:1500px;">Users: visitors with no history beyond this trip. Decision: which places to add to the days that remain.</p>
+    <div class="pageno">02</div>
+</section>
+
+<!-- =========================================================
+     03 TASK DEFINITION
+     ========================================================= -->
+<section class="slide" data-title="Task">
+    <div class="grid"></div>
+    <div class="chrome"><span class="sec"><b>02</b>Task &amp; data</span><span class="deck">Finishing the Trip · G11</span></div>
+    <h2 class="reveal">Complete a trip from its <em>first half</em></h2>
+    <dl class="box kv reveal d1" style="left:120px; top:330px; width:1080px;">
+        <dt>User</dt><dd>a visitor trip: all Hawaii reviews within 14 days, 3–50 reviews (97,614 trips)</dd>
+        <dt>Input</dt><dd>the first ⌈n/2⌉ places the visitor reviewed</dd>
+        <dt>Positive</dt><dd>a held-out place of the same trip rated ≥ 4</dd>
+        <dt>Output</dt><dd>a ranking of all 21,328 places; top-10 shown</dd>
+    </dl>
+    <div class="box col-rule red reveal d2" style="left:1320px; top:330px; width:480px;">
+        <div class="bignum red">65%</div>
+        <p class="body" style="margin-top:14px;">of review gaps are under 10 minutes: visitors review in batches, so the held-out half is a <b>proxy</b> for the rest of the trip, not a replay.</p>
+    </div>
+    <div class="tl reveal d3">
+        <div style="flex:5; background:var(--ink-2);">History (all statistics)<small>reviews before 2019-01-01</small></div>
+        <div style="flex:1.4; background:var(--ink);">Train<small>Jul–Dec 2018 · 6,000</small></div>
+        <div style="flex:1.4; background:var(--muted);">Validation<small>Jan–Jun 2019 · 2,000</small></div>
+        <div style="flex:1.4; background:var(--red);">Test<small>Jul–Dec 2019 · 5,000</small></div>
+    </div>
+    <p class="note reveal d4" style="position:absolute; left:120px; top:880px; width:1600px;">Split by trip start. Metadata fields scraped in 2021 that summarise later behaviour are deleted. Data: Google Local Reviews, Hawaii subset (Li et al., 2022; Yan et al., 2023).</p>
+    <div class="pageno">03</div>
+</section>
+
+<!-- =========================================================
+     04 RELATED WORK
+     ========================================================= -->
+<section class="slide" data-title="Related work">
+    <div class="grid"></div>
+    <div class="chrome"><span class="sec"><b>03</b>Related work</span><span class="deck">Finishing the Trip · G11</span></div>
+    <h2 class="reveal">Two ways to add information,<br>one <em>controlled</em> comparison</h2>
+    <div class="box col-rule reveal d1" style="left:120px; top:450px; width:500px;">
+        <div class="label">Item–item CF</div>
+        <p class="body" style="margin-top:16px;">ItemKNN (Sarwar et al., 2001), ALS (Hu et al., 2008), EASE (Steck, 2019).</p>
+        <p class="body redtxt" style="margin-top:22px;">Ours: same EASE, only its training population changes.</p>
+    </div>
+    <div class="box col-rule reveal d2" style="left:710px; top:450px; width:500px;">
+        <div class="label">Travellers vs. locals</div>
+        <p class="body" style="margin-top:16px;">Population differences (Sánchez &amp; Dietz, 2022); hometown transfer (Ding et al., 2019).</p>
+        <p class="body redtxt" style="margin-top:22px;">Ours: pool residents' Hawaii reviews, no hometown data.</p>
+    </div>
+    <div class="box col-rule reveal d3" style="left:1300px; top:450px; width:500px;">
+        <div class="label">Place knowledge</div>
+        <p class="body" style="margin-top:16px;">Geographic POI models (Ye et al., 2011); KG propagation (KGAT, RippleNet).</p>
+        <p class="body redtxt" style="margin-top:22px;">Ours: KG features in paired rerankers, nothing else changes.</p>
+    </div>
+    <p class="note reveal d4" style="position:absolute; left:120px; top:900px; width:1600px;">Full-catalogue ranking, not sampled metrics (Krichene &amp; Rendle, 2020).</p>
+    <div class="pageno">04</div>
+</section>
+
+<!-- =========================================================
+     05 DATA PROCESSING: the two options, with real processed examples
+     ========================================================= -->
+<section class="slide" data-title="Data processing">
+    <div class="grid"></div>
+    <div class="chrome"><span class="sec"><b>04</b>Data processing</span><span class="deck">Finishing the Trip · G11</span></div>
+    <h2 class="reveal">Option A: <span style="color:var(--ink)">place knowledge</span> · Option B: <em>wider behaviour</em></h2>
+    <div class="box col-rule reveal d1" style="left:120px; top:330px; width:780px;">
+        <div class="label">A · Place knowledge graph (metadata → triples)</div>
+        <p class="triple" style="margin-top:18px;">
+            (<b>Kahalu'u Beach Park</b>, located_on, Big Island)<br>
+            (<b>Kahalu'u Beach Park</b>, in_town, Kahaluu-Keauhou)<br>
+            (<b>Kahalu'u Beach Park</b>, has_category, tourist attraction)<br>
+            (tourist attraction, subtype_of, attraction)<br>
+            (<b>Kahalu'u Beach Park</b>, has_attr, Good for kids)<br>
+            (<b>Kahalu'u Beach Park</b>, near, Kona Surf Company)
+        </p>
+        <p class="body" style="margin-top:18px;">→ 12 KG features: distance, island, town, category, attributes.</p>
+    </div>
+    <div class="box col-rule red reveal d2" style="left:1020px; top:330px; width:780px;">
+        <div class="label">B · Behaviour-data scope (reviews → 0/1 matrices)</div>
+        <div style="display:flex; gap:40px; margin-top:20px;">
+            <div><div class="bignum" style="font-size:72px;">44,304</div><p class="body">visitor trips<br><span class="note">EASE-visitor</span></p></div>
+            <div><div class="bignum red" style="font-size:72px;">1.39M</div><p class="body">reviews by 437,902 users,<br><span class="note">residents included · EASE-all</span></p></div>
+        </div>
+        <p class="body" style="margin-top:26px;">Processed example: EASE-all weights from <b>Sea Life Park</b> → Honolulu Zoo 0.052, Kualoa Ranch 0.036, Dole Plantation 0.032.</p>
+    </div>
+    <p class="note reveal d3" style="position:absolute; left:120px; top:930px; width:1600px;">All data before 2019-01-01. No validation or test user has a review in either matrix.</p>
+    <div class="pageno">05</div>
+</section>
+
+<!-- =========================================================
+     06 METHOD: pipeline + EASE
+     ========================================================= -->
+<section class="slide" data-title="Method">
+    <div class="grid"></div>
+    <div class="chrome"><span class="sec"><b>05</b>Method</span><span class="deck">Finishing the Trip · G11</span></div>
+    <h2 class="reveal">One linear model, one matrix inverse</h2>
+    <div class="label reveal d1" style="position:absolute; left:120px; top:330px;">Main · EASE-all</div>
+    <div class="pipe reveal d1" style="left:120px; top:380px;">
+        <div class="node">Query places<small>first half of the trip</small></div><div class="arrow"></div>
+        <div class="node hot">EASE weights B<small>all reviews, λ = 200</small></div><div class="arrow"></div>
+        <div class="node">Score s<sub>j</sub> = Σ<sub>q∈Q</sub> B<sub>qj</sub><small>21,328 places</small></div><div class="arrow"></div>
+        <div class="node">Top-10 + reason<small>“because you visited X”</small></div>
+    </div>
+    <div class="label reveal d2" style="position:absolute; left:120px; top:590px;">Variants · two-stage reranker</div>
+    <div class="pipe reveal d2" style="left:120px; top:640px;">
+        <div class="node">Stage 1 pool<small>300 top EASE + 100 popular</small></div><div class="arrow"></div>
+        <div class="node">Features<small>5 behaviour + 2 EASE</small></div><div class="arrow"></div>
+        <div class="node dash">+ 12 KG features<small>only in “+KG”</small></div><div class="arrow"></div>
+        <div class="node">Logistic reranker<small>top-10</small></div>
+    </div>
+    <div class="box reveal d3" style="left:120px; top:850px; width:1680px;">
+        <p class="body">B = −P / diag(P), P = (XᵀX + λI)<sup>−1</sup>, diag(B) = 0. <span class="redtxt">21.2 s to build on one CPU · 0.24 ms per trip · no GPU, no KG.</span></p>
+    </div>
+    <div class="pageno">06</div>
+</section>
+
+<!-- =========================================================
+     07 SETUP: baselines, metrics, two test passes (disclosure)
+     ========================================================= -->
+<section class="slide" data-title="Setup">
+    <div class="grid"></div>
+    <div class="chrome"><span class="sec"><b>06</b>Setup</span><span class="deck">Finishing the Trip · G11</span></div>
+    <h2 class="reveal">Same trips, same candidates, <em>two test passes</em></h2>
+    <div class="box col-rule reveal d1" style="left:120px; top:330px; width:760px;">
+        <div class="label">Baselines and why</div>
+        <ul class="ticks" style="margin-top:20px;">
+            <li>MostPop, ALS, ItemKNN: popularity, latent factors, co-visitation</li>
+            <li>EASE-visitor vs EASE-all: isolates <b>data scope</b></li>
+            <li>LR-noKG vs LR-KG (and +EASE): isolates <b>the KG</b></li>
+        </ul>
+        <p class="note">NDCG@10, Recall@10, HR@10, Coverage@10, exposure. 5 seeds; paired bootstrap CIs.</p>
+    </div>
+    <div class="box col-rule red reveal d2" style="left:1020px; top:330px; width:780px;">
+        <div class="label" style="color:var(--red);">Disclosure</div>
+        <p class="body" style="margin-top:20px;"><b>Run 1</b> (3 Dec): KG design, test scored once. Its null result motivated a new question.</p>
+        <p class="body" style="margin-top:18px;"><b>Run 2</b> (7 Dec): data-scope design chosen on validation only, frozen and pre-registered, test scored once more for 4 new methods.</p>
+        <p class="body" style="margin-top:18px;">Run 2 is an <b>exploratory second pass on a reused test set</b>; an untouched period is needed to confirm it.</p>
+    </div>
+    <div class="pageno">07</div>
+</section>
+
+<!-- =========================================================
+     08 RESULTS 1: accuracy saturates near 0.10
+     bars scaled: 0.11 NDCG = 1100px
+     ========================================================= -->
+<section class="slide" data-title="Results">
+    <div class="grid"></div>
+    <div class="chrome"><span class="sec"><b>07</b>Results</span><span class="deck">Finishing the Trip · G11</span></div>
+    <h2 class="reveal">Accuracy <em>saturates</em> near 0.10</h2>
+    <div class="bars reveal d1" style="left:120px; top:300px; width:1580px;">
+        <div class="bgroup">Baselines</div>
+        <div class="brow"><span class="nm">MostPop</span><div class="track"><div class="bar grow" style="width:390px"></div></div><span class="val">0.0390</span></div>
+        <div class="brow"><span class="nm">ALS-MF</span><div class="track"><div class="bar grow" style="width:657px"></div></div><span class="val">0.0657</span></div>
+        <div class="brow"><span class="nm">ItemKNN</span><div class="track"><div class="bar grow" style="width:757px"></div></div><span class="val">0.0757</span></div>
+        <div class="brow"><span class="nm">LR-noKG</span><div class="track"><div class="bar grow" style="width:993px"></div></div><span class="val">0.0993</span></div>
+        <div class="bgroup">Place knowledge · data scope · combined</div>
+        <div class="brow kg"><span class="nm">LR-KG</span><div class="track"><div class="bar grow" style="width:1010px"></div></div><span class="val">0.1010</span></div>
+        <div class="brow"><span class="nm">EASE-visitor</span><div class="track"><div class="bar grow" style="width:967px"></div></div><span class="val">0.0967</span></div>
+        <div class="brow ease"><span class="nm">EASE-all</span><div class="track"><div class="bar grow" style="width:995px"></div></div><span class="val">0.0995</span></div>
+        <div class="brow"><span class="nm">LR-noKG+EASE</span><div class="track"><div class="bar grow" style="width:1013px"></div></div><span class="val">0.1013</span></div>
+        <div class="brow"><span class="nm">LR-KG+EASE</span><div class="track"><div class="bar grow" style="width:1021px"></div></div><span class="val">0.1021</span></div>
+    </div>
+    <p class="note reveal d2" style="position:absolute; left:120px; top:950px; width:1600px;">Test NDCG@10 on 5,000 trips, full ranking of 21,328 places. Every two-stage or EASE method lands in 0.0967–0.1021; all beat ItemKNN by 28–35%.</p>
+    <div class="pageno">08</div>
+</section>
+
+<!-- =========================================================
+     09 RESULTS 2: pre-registered comparisons, validation vs test
+     x-axis: -0.006 .. +0.016 over 980px -> 44.545 px per 0.001; zero at x=267
+     ========================================================= -->
+<section class="slide" data-title="Comparisons">
+    <div class="grid"></div>
+    <div class="chrome"><span class="sec"><b>07</b>Results</span><span class="deck">Finishing the Trip · G11</span></div>
+    <h2 class="reveal">Validation gains <em>did not hold</em> on test</h2>
+    <div class="forest reveal d1" style="left:120px; top:300px;" id="forest"></div>
+    <div class="reveal d2" style="position:absolute; left:640px; top:870px; display:flex; gap:48px; font:600 24px var(--font-body);">
+        <span><span style="display:inline-block;width:18px;height:18px;border-radius:50%;background:var(--grey-bar);vertical-align:middle;margin-right:10px;"></span>validation</span>
+        <span><span style="display:inline-block;width:18px;height:18px;border-radius:50%;background:var(--red);vertical-align:middle;margin-right:10px;"></span>test</span>
+        <span class="note">ΔNDCG@10, 95% paired bootstrap CI</span>
+    </div>
+    <p class="note reveal d3" style="position:absolute; left:120px; top:940px; width:1650px;">Only the reranker on top of EASE is a significant (small) gain on test. Same validation trips chose λ, and the test period is 6 months further from the data cutoff.</p>
+    <div class="pageno">09</div>
+</section>
+
+<!-- =========================================================
+     10 ANALYSIS 1: who gets recommended (exposure)
+     ========================================================= -->
+<section class="slide" data-title="Exposure">
+    <div class="grid"></div>
+    <div class="chrome"><span class="sec"><b>08</b>Analysis</span><span class="deck">Finishing the Trip · G11</span></div>
+    <h2 class="reveal">Similar accuracy, <em>different places</em> on screen</h2>
+    <div class="box col-rule reveal d1" style="left:120px; top:330px; width:460px;">
+        <div class="bignum">31%</div>
+        <p class="body" style="margin-top:14px;">of the places visitors liked have ≤ 200 prior reviews</p>
+    </div>
+    <div class="box col-rule reveal d2" style="left:700px; top:330px; width:460px;">
+        <div class="bignum">0.8%</div>
+        <p class="body" style="margin-top:14px;">of LR-KG's screen exposure goes to them</p>
+    </div>
+    <div class="box col-rule red reveal d3" style="left:1280px; top:330px; width:520px;">
+        <div class="bignum red">3.1%</div>
+        <p class="body" style="margin-top:14px;">for EASE-all: +2.3 points, CI [+2.1, +2.5]</p>
+    </div>
+    <div class="bars reveal d4" style="left:120px; top:680px; width:1580px;">
+        <div class="brow kg"><span class="nm">LR-KG</span><div class="track"><div class="bar grow" style="width:135px"></div></div><span class="val">27</span></div>
+        <div class="brow ease"><span class="nm">EASE-all</span><div class="track"><div class="bar grow" style="width:370px"></div></div><span class="val">74</span></div>
+        <div class="brow"><span class="nm">ItemKNN</span><div class="track"><div class="bar grow" style="width:945px"></div></div><span class="val">189</span></div>
+    </div>
+    <p class="note reveal d4" style="position:absolute; left:120px; top:860px; width:1650px;">Bars: places that receive half of all top-10 exposure (position-weighted). Coverage@10: LR-KG 5.0% → EASE-all 10.1%. ItemKNN spreads widest but is a third less accurate. The KG concentrates lists further.</p>
+    <div class="pageno">10</div>
+</section>
+
+<!-- =========================================================
+     11 ANALYSIS 2: three cases + where each method wins
+     ========================================================= -->
+<section class="slide" data-title="Cases">
+    <div class="grid"></div>
+    <div class="chrome"><span class="sec"><b>08</b>Analysis</span><span class="deck">Finishing the Trip · G11</span></div>
+    <h2 class="reveal">Three trips, three reasons</h2>
+    <div class="case reveal d1" style="left:120px;">
+        <div class="tag">R1 · wider evidence</div>
+        <p class="who">Maui: 808 Grindz Cafe, The Gazebo, Baked On Maui</p>
+        <div class="tgt">Leoda's Kitchen &amp; Pie Shop</div>
+        <table><tr><td class="k">LR-KG</td><td>24</td><td class="k">EASE-vis</td><td>11</td><td class="k">EASE-all</td><td class="hit">4</td></tr></table>
+        <p class="why">44 users reviewed both The Gazebo and Leoda's: residents add the link.</p>
+    </div>
+    <div class="case reveal d2" style="left:700px;">
+        <div class="tag">R2 · KG transfers</div>
+        <p class="who">Big Island: a new restaurant and a cottage listing (0 and 4 prior reviews)</p>
+        <div class="tgt">Hilton Waikoloa Village</div>
+        <table><tr><td class="k">LR-KG</td><td class="hit">2</td><td class="k">EASE-all</td><td>none</td></tr></table>
+        <p class="why">No co-reviews at all; only place and location knowledge can help. Off-path trips favour the KG.</p>
+    </div>
+    <div class="case reveal d3" style="left:1280px;">
+        <div class="tag">R3 · popularity</div>
+        <p class="who">Oahu: Starbucks Reserve, REAL gastropub</p>
+        <div class="tgt">Village Bottle Shop (163 reviews)</div>
+        <table><tr><td class="k">LR-KG</td><td>324</td><td class="k">EASE-all</td><td class="hit">5</td><td class="k">KG+E</td><td>161</td></tr></table>
+        <p class="why">12 co-reviewers, none a visitor. Rerankers push mid-tail places off the screen.</p>
+    </div>
+    <p class="note reveal d4" style="position:absolute; left:120px; top:950px; width:1650px;">Slices: LR-KG is better on off-path trips and neighbour islands (CIs exclude 0); EASE-all leans better on popular routes and Oahu.</p>
+    <div class="pageno">11</div>
+</section>
+
+<!-- =========================================================
+     12 CONCLUSION, ADVICE, LIMITATIONS, ROLES
+     ========================================================= -->
+<section class="slide" data-title="Conclusion">
+    <div class="grid"></div>
+    <div class="chrome"><span class="sec"><b>09</b>Conclusion</span><span class="deck">Finishing the Trip · G11</span></div>
+    <h2 class="reveal">Neither adds accuracy.<br><em>Wider data</em> changes who is seen.</h2>
+    <div class="box col-rule red reveal d1" style="left:120px; top:420px; width:760px;">
+        <div class="label" style="color:var(--red);">Advice for a travel app</div>
+        <ul class="ticks" style="margin-top:20px;">
+            <li>Prototype EASE-all: no significant accuracy gap, 2× coverage, 4× small-place exposure, simple true reasons, 21 s on a CPU</li>
+            <li>Keep KG signals for sparse, off-path and island-hopping trips</li>
+        </ul>
+    </div>
+    <div class="box col-rule reveal d2" style="left:1020px; top:420px; width:780px;">
+        <div class="label">Limitations</div>
+        <ul class="ticks" style="margin-top:20px;">
+            <li>Two test passes; confirm on an untouched period</li>
+            <li>Proxy task (review batches); retrospective visitor cohort</li>
+            <li>Exposure is not proof of fairness or user benefit</li>
+        </ul>
+    </div>
+    <!-- Team G11 members (name · student ID) -->
+    <div class="box reveal d3" style="left:120px; top:820px; width:1680px; border-top:2px solid var(--rule); padding-top:22px; display:grid; grid-template-columns:repeat(4, 1fr); row-gap:14px; font:600 26px var(--font-body); color:var(--ink-2);">
+        <span><b>吳孟庭</b> 112705065</span><span><b>張紘誌</b> 112705019</span><span><b>歐佳俞</b> 112705021</span><span><b>黃翊婷</b> 113705007</span>
+        <span><b>左承臻</b> 113700058</span><span><b>蔡語宸</b> 112550150</span><span><b>蔡侑呈</b> 113705056</span><span style="color:var(--muted);">Team G11</span>
+    </div>
+    <div class="pageno">12</div>
+</section>
+
+</main>
+</div>
+
+<script>
+/* ===========================================
+   FOREST PLOT DATA (validation vs test, ΔNDCG@10 with 95% CI)
+   From results/val_explore_ci.json, results/test_results.json, results/test_results_v2.json
+   =========================================== */
+const FOREST = [
+    { q: 'EASE-all − LR-KG', s: 'data scope + model vs. place knowledge', v: [0.0071, 0.0018, 0.0129], t: [-0.0016, -0.0051, 0.0018] },
+    { q: 'EASE-all − EASE-visitor', s: 'data scope only', v: [0.0095, 0.0047, 0.0147], t: [0.0027, -0.0004, 0.0058] },
+    { q: 'LR-KG − LR-noKG', s: 'KG only (run 1)', v: [0.0024, -0.0014, 0.0067], t: [0.0017, -0.0009, 0.0042] },
+    { q: 'LR-KG+EASE − LR-noKG+EASE', s: 'KG on top of EASE', v: [-0.0014, -0.0040, 0.0013], t: [0.0007, -0.0009, 0.0023] },
+    { q: 'LR-noKG+EASE − EASE-all', s: 'reranker on top of EASE', v: [0.0000, -0.0026, 0.0023], t: [0.0018, 0.0002, 0.0034] },
+];
+(function buildForest() {
+    const X0 = -0.006, X1 = 0.016, W = 980;
+    const px = x => (x - X0) / (X1 - X0) * W;
+    const host = document.getElementById('forest');
+    const fmt = x => (x >= 0 ? '+' : '−') + Math.abs(x).toFixed(4);
+    FOREST.forEach(r => {
+        const row = document.createElement('div'); row.className = 'frow';
+        row.innerHTML = `<div class="q">${r.q}<small>${r.s}</small></div><div class="fplot"><div class="zero" style="left:${px(0)}px"></div></div>`;
+        const plot = row.querySelector('.fplot');
+        [['v', 36, 'var(--grey-bar)'], ['t', 72, 'var(--red)']].forEach(([k, y, c]) => {
+            const [m, lo, hi] = r[k];
+            plot.insertAdjacentHTML('beforeend',
+                `<div class="fci" style="left:${px(lo)}px;width:${px(hi) - px(lo)}px;top:${y}px;background:${c}"></div>` +
+                `<div class="fpt" style="left:${px(m)}px;top:${y}px;background:${c}"></div>` +
+                `<div class="fval" style="left:${px(hi) + 14}px;top:${y - 12}px;color:${k === 't' ? 'var(--red)' : 'var(--muted)'}">${fmt(m)}</div>`);
+        });
+        host.appendChild(row);
+    });
+})();
+
+/* ===========================================
+   SLIDE PRESENTATION CONTROLLER
+   Keyboard (arrows, space, PgUp/PgDn, Home/End), wheel, touch; #n opens slide n.
+   =========================================== */
+class SlidePresentation {
+    constructor() {
+        this.slides = document.querySelectorAll('.slide');
+        this.stage = document.getElementById('deckStage');
+        this.progress = document.getElementById('progress');
+        this.current = 0; this.wheelLock = false;
+        this.setupStageScale(); this.setupKeyboardNav(); this.setupTouchNav(); this.setupWheel();
+        const h = parseInt(location.hash.slice(1), 10);
+        this.showSlide(Number.isFinite(h) ? h - 1 : 0);
+    }
+    setupStageScale() {
+        const scale = () => {
+            const f = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+            const x = (window.innerWidth - 1920 * f) / 2, y = (window.innerHeight - 1080 * f) / 2;
+            this.stage.style.transform = `translate(${x}px, ${y}px) scale(${f})`;
+        };
+        scale(); window.addEventListener('resize', scale);
+    }
+    setupKeyboardNav() {
+        document.addEventListener('keydown', e => {
+            if (e.target.getAttribute && e.target.getAttribute('contenteditable') === 'true') return;
+            if (['ArrowRight', 'ArrowDown', ' ', 'PageDown'].includes(e.key)) { e.preventDefault(); this.showSlide(this.current + 1); }
+            if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); this.showSlide(this.current - 1); }
+            if (e.key === 'Home') this.showSlide(0);
+            if (e.key === 'End') this.showSlide(this.slides.length - 1);
+        });
+    }
+    setupTouchNav() {
+        let x0 = null;
+        document.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+        document.addEventListener('touchend', e => {
+            if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0;
+            if (Math.abs(dx) > 50) this.showSlide(this.current + (dx < 0 ? 1 : -1)); x0 = null;
+        });
+    }
+    setupWheel() {
+        document.addEventListener('wheel', e => {
+            if (this.wheelLock || Math.abs(e.deltaY) < 30) return;
+            this.wheelLock = true; setTimeout(() => this.wheelLock = false, 700);
+            this.showSlide(this.current + (e.deltaY > 0 ? 1 : -1));
+        }, { passive: true });
+    }
+    showSlide(i) {
+        this.current = Math.max(0, Math.min(i, this.slides.length - 1));
+        this.slides.forEach((s, k) => { s.classList.toggle('active', k === this.current); s.classList.remove('visible'); });
+        requestAnimationFrame(() => this.slides[this.current].classList.add('visible'));
+        this.progress.style.width = `${(this.current + 1) / this.slides.length * 100}%`;
+        history.replaceState(null, '', `#${this.current + 1}`);
+    }
+}
+if (new URLSearchParams(location.search).has('static')) document.documentElement.classList.add('static');
+const deck = new SlidePresentation();
+
+/* ===========================================
+   INLINE EDITOR: E or top-left hover toggles contenteditable; Ctrl+S saves a copy
+   Edits auto-save to localStorage per element.
+   =========================================== */
+const editor = {
+    isActive: false,
+    targets() { return document.querySelectorAll('.slide h1, .slide h2, .slide p, .slide li, .slide dd, .slide .tag, .slide .tgt, .slide span, .slide .label'); },
+    toggleEditMode() {
+        this.isActive = !this.isActive;
+        this.targets().forEach(el => el.setAttribute('contenteditable', this.isActive ? 'true' : 'false'));
+        document.getElementById('editToggle').classList.toggle('active', this.isActive);
+        if (!this.isActive) this.save();
+    },
+    save() {
+        const html = document.getElementById('deckStage').innerHTML;
+        try { localStorage.setItem('hw3-g11-deck', html); } catch (e) {}
+    },
+    download() {
+        this.targets().forEach(el => el.removeAttribute('contenteditable'));
+        const blob = new Blob(['<!DOCTYPE html>\n' + document.documentElement.outerHTML], { type: 'text/html' });
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'HW3_G11_presentation.html'; a.click();
+    }
+};
+document.getElementById('editToggle').addEventListener('click', () => editor.toggleEditMode());
+const hotzone = document.querySelector('.edit-hotzone'), editToggle = document.getElementById('editToggle');
+let hideTimeout = null;
+// Show the toggle only after a real mouse movement inside the hotzone (a pointer parked at 0,0 by
+// headless browsers or PDF export must not reveal it).
+hotzone.addEventListener('mousemove', () => { clearTimeout(hideTimeout); editToggle.classList.add('show'); });
+hotzone.addEventListener('mouseleave', () => { hideTimeout = setTimeout(() => { if (!editor.isActive) editToggle.classList.remove('show'); }, 400); });
+editToggle.addEventListener('mouseenter', () => clearTimeout(hideTimeout));
+editToggle.addEventListener('mouseleave', () => { hideTimeout = setTimeout(() => { if (!editor.isActive) editToggle.classList.remove('show'); }, 400); });
+hotzone.addEventListener('click', () => editor.toggleEditMode());
+document.addEventListener('keydown', e => {
+    const editing = e.target.getAttribute && e.target.getAttribute('contenteditable') === 'true';
+    if ((e.key === 'e' || e.key === 'E') && !editing) editor.toggleEditMode();
+    if ((e.ctrlKey || e.metaKey) && e.key === 's') { e.preventDefault(); editor.download(); }
+});
+</script>
+</body>
+</html>
