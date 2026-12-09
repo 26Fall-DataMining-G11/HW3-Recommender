@@ -63,6 +63,8 @@ cd src
 ../.venv/bin/python 07_val_explore.py       # 9. run-2 design on validation only -> results/selected_v2.json
 ../.venv/bin/python 03b_test_v2.py          # 10. run 2: frozen data-scope design, test scored ONCE (final_test_v2.lock)
 ../.venv/bin/python 08_analysis_v2.py       # 11. run-2 exposure, cases, EASE reason audit, paper/tables/numbers_v2.tex
+../.venv/bin/python 03c_confirm.py          # 12. confirmation: 5,000 never-scored trips, scored ONCE (final_confirm.lock)
+../.venv/bin/python 09_confirm_analysis.py  # 13. confirmation numbers, loss pattern, visitor-rule check -> numbers_v3.tex
 cd ../paper && tectonic main.tex
 ```
 
@@ -72,6 +74,12 @@ was chosen on validation only and frozen, with its comparisons pre-registered, i
 before the test was scored on 2026-12-07; run-1 per-trip outputs were reused, not rescored (an identity check
 in `03b_test_v2.py` rebuilds them from the saved lists). Both test scripts refuse to run while their lock file
 exists, and their outputs are committed, so the analysis steps run without re-scoring the test set.
+**Confirmation pass.** Because run 2 reused the test trips, we committed a plan (`results/confirm_prereg.json`,
+commit e78be8a) before scoring all nine frozen methods once on 5,000 Jul–Dec 2019 trips that no earlier step had
+sampled (no shared trip or user). This pass decides the paper's claims: EASE-all is equivalent to LR-KG within
+±0.005 NDCG@10, wider data improves EASE (+0.0045, Holm p=0.016), and KG features add no significant gain.
+`03c_confirm.py --dry` checks the code on 50 validation trips without touching the sample.
+
 Every step needs `data/processed/`, which step 1 builds from the raw files (see Setup).
 
 ## Leakage controls

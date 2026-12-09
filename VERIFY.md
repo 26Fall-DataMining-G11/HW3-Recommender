@@ -19,12 +19,15 @@ Deadline: E3 upload Mon 2026-12-14 23:59 (no late files). Talk: Tue 2026-12-15, 
 - Run 2: data-scope design chosen on validation only (`src/07_val_explore.py` → `results/selected_v2.json`), reviewed
   for leakage by an independent agent, then the test scored once more on 2026-12-07 (`results/final_test_v2.lock`,
   `src/03b_test_v2.py`). The paper discloses it as an exploratory second pass on a reused test set.
-- Never remove a lock file and never rerun either test script. Any further change is validation-only or reads
+- Confirmation (2026-12-09): plan committed first (`results/confirm_prereg.json`), then all nine methods scored once
+  on 5,000 never-scored test-period trips (`results/final_confirm.lock`, `src/03c_confirm.py`). It decides the claims.
+- Never remove a lock file and never rerun any test script. Any further change is validation-only or reads
   saved outputs, and is labelled post-test.
 - Known defect reported in the paper: the same-group lift (diagonal of `g_lift` in `src/kg.py`) equals 1/P(group).
   Do NOT fix it and rerun the test.
 - Every number in the paper comes from `paper/tables/numbers.tex` (`src/04_analysis.py`, run 1) or
-  `paper/tables/numbers_v2.tex` (`src/08_analysis_v2.py`, run 2). Never type a number by hand.
+  `paper/tables/numbers_v2.tex` (`src/08_analysis_v2.py`, run 2) or `paper/tables/numbers_v3.tex`
+  (`src/09_confirm_analysis.py`, confirmation). Never type a number by hand.
 
 ## 3. Citations
 - [x] 16 entries in `paper/references.bib`; the 13 original ones checked 2026-12-03, the 3 new ones (Steck 2019,
@@ -37,9 +40,10 @@ Deadline: E3 upload Mon 2026-12-14 23:59 (no late files). Talk: Tue 2026-12-15, 
 - [ ] Re-scan after every edit: `pdftotext paper/main.pdf - | grep -niE '\b(score|grade|reviewer|evaluator|rubric|criteria|judge)'`.
 
 ## 5. Page limit
-- [x] Named preprint build (2026-12-08): 6 pages in total; body, Contributions and references all end on page 6.
+- [x] Named preprint build (2026-12-09): body, Contributions and AI statement end on page 6; references are on page 7
+      (the limit is 6 pages excluding references; the Judge reads pages 1-6).
       Chinese names use xeCJK; body fonts are set to TeX Gyre Termes/Heros + Inconsolata to keep the ACL Times look.
-- [ ] Re-check after adding names/contributions: `pdftotext -f 6 -l 6 -layout paper/main.pdf - | grep -n References`.
+- [ ] Re-check after any edit: `pdftotext -f 7 -l 7 -layout paper/main.pdf - | head -3` must start with References.
 
 ## 6. Build commands
 ```bash
