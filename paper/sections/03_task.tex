@@ -22,9 +22,9 @@ Long tail & top 5\% of places get \ntopFivePctShare{} of pre-2019 reviews; \nzer
 
 \textbf{Cleaning and reasons.}
 We keep the earliest review per user--place pair and only places with Hawaii coordinates.
-Requiring 3--50 reviews within 14 days gives query and target places while limiting bulk reviewers; this is a visitor proxy, not residence verification.
-Visitor status uses each user's full review timeline, making this a retrospective benchmark (\S6).
-Positives must be rated $\geq$4 (\nlikeShare{} of reviews are 4--5 stars); \ncrossDropped{} trips crossing split boundaries are dropped.
+Requiring 3--50 reviews within 14 days gives query and target places while limiting bulk reviewers; this is a visitor proxy, not residence verification. Three is the minimum that leaves a held-out place after the first $\lceil n/2\rceil$ (what an app has seen mid-trip; the median 5-place trip gives 3 query and 2 held-out places).
+Visitor status uses each user's full review timeline, making this a retrospective benchmark (\S6): of users whose first 14 days in Jul--Dec 2019 qualify, the rule keeps \nvrKept{}; \nvrDropped{} who review again later (repeat visitors or residents) are excluded, so results describe one-off visitors.
+Positives must be rated $\geq$4 (\nlikeShare{} of reviews are 4--5 stars; a 5-only rule would discard the \nrFourShare{} of 4-star visits a traveller still endorses); \ncrossDropped{} trips crossing split boundaries are dropped.
 
 \textbf{Why set completion.} Consecutive visitor reviews are a median \ngapMedianMin{} minutes apart, and \ngapUnderTen{} of gaps are under 10 minutes.
 Reviews arrive in batches, so review order is not visit order.

@@ -9,7 +9,7 @@ Method & NDCG@10 & Recall@10 & HR@10 & Cov. \\
 \multicolumn{5}{@{}l}{\emph{Baselines}} \\
 MostPop & \nvPopNdcg{} & \nvPopRec{} & \nvPopHr{} & \nvPopCov{} \\
 ALS-MF & \nvAlsNdcg{}$\pm$\nvAlsNdcgSd{} & \nvAlsRec{} & \nvAlsHr{} & \nvAlsCov{} \\
-ItemKNN & \nvKnnNdcg{} & \nvKnnRec{} & \nvKnnHr{} & \textbf{\nvKnnCov{}} \\
+ItemKNN & \nvKnnNdcg{} & \nvKnnRec{} & \nvKnnHr{} & \nvKnnCov{} \\
 LR-noKG & \nvNoKGNdcg{}$\pm$\nvNoKGNdcgSd{} & \nvNoKGRec{} & \nvNoKGHr{} & \nvNoKGCov{} \\
 \midrule
 \multicolumn{5}{@{}l}{\emph{Place knowledge}} \\
@@ -24,13 +24,15 @@ LR-noKG+E & \nvNoKGENdcg{}$\pm$\nvNoKGENdcgSd{} & \nvNoKGERec{} & \textbf{\nvNoK
 LR-KG+E & \textbf{\nvKgENdcg{}}$\pm$\nvKgENdcgSd{} & \textbf{\nvKgERec{}} & \nvKgEHr{} & \nvKgECov{} \\
 \bottomrule
 \end{tabular}
-\caption{Full-catalogue test results on \nnTest{} trips. $\pm$: rounded seed std, absent for deterministic methods; +E denotes +EASE. Bold: numerical best. The second pass reuses the holdout (\S6).}
+\caption{Full-catalogue test results on \nnTest{} trips. $\pm$: seed std, absent for deterministic methods (LR-noKG+E: \nYNoKGESdExact{}); +E denotes +EASE. Bold: numerical best. Runs 1--2 share these trips; the second pass is exploratory (\S6), and Table~\ref{tab:confirm} gives the confirmation pass.}
 \label{tab:main}
 \end{table}
 
+\textbf{Confirmation pass.} On the \nYN{} new trips (Table~\ref{tab:confirm}), EASE-all minus LR-KG is \nYPrimDiff{} [\nYPrimLo{}, \nYPrimHi{}]; its 90\% CI [\nYPrimNinetyLo{}, \nYPrimNinetyHi{}] lies inside $\pm$0.005, so the two are equivalent at that margin. Holm-adjusted secondary tests: wider data improves EASE (EASE-all minus EASE-visitor \nYsScopeDiff{} [\nYsScopeLo{}, \nYsScopeHi{}], $p$=\nYsScopeP{}); a reranker on EASE adds \nYsRerankOnEDiff{} [\nYsRerankOnELo{}, \nYsRerankOnEHi{}] ($p$=\nYsRerankOnEP{}); KG features add \nYsKgOnEDiff{} on EASE ($p$=\nYsKgOnEP{}) and \nYsKgOnLRDiff{} on LR ($p$=\nYsKgOnLRP{}); EASE-all beats ItemKNN by \nYsKnnDiff{} ($p$\nYsKnnP{}). The exposure shift and mid-tail hit rate (\nYMidEAll{} versus \nYMidKg{} over \nYMidN{} targets, \nYsMidDiff{} points [\nYsMidLo{}, \nYsMidHi{}]) both replicate ($p$\nYsTailP{}).
+
 \textbf{Accuracy.} The EASE and two-stage methods cluster between \nvEVisNdcg{} and \nvKgENdcg{} NDCG@10 (Table~\ref{tab:main}). Neither place knowledge nor wider data establishes an accuracy gain over its strongest controlled alternative. In the first pass, LR-KG minus LR-noKG was \nvsNoKGNdcgDiff{} [\nvsNoKGNdcgLo{}, \nvsNoKGNdcgHi{}]. Removing geo, category or attribute features gave \nNoGeoNdcg{}, \nNoCatNdcg{} and \nNoAttrNdcg{} respectively.
 
-\textbf{Pre-registered second-pass comparisons.} NDCG@10 differences with paired 95\% bootstrap CIs are: EASE-all minus LR-KG, \ntOldNdcgDiff{} [\ntOldNdcgLo{}, \ntOldNdcgHi{}]; EASE-all minus EASE-visitor, \ntScopeNdcgDiff{} [\ntScopeNdcgLo{}, \ntScopeNdcgHi{}]; EASE-all minus ItemKNN, \ntKnnNdcgDiff{} [\ntKnnNdcgLo{}, \ntKnnNdcgHi{}]; LR-KG+EASE minus LR-noKG+EASE, \ntKgOnENdcgDiff{} [\ntKgOnENdcgLo{}, \ntKgOnENdcgHi{}]; LR-noKG+EASE minus EASE-all, \ntRerankOnENdcgDiff{} [\ntRerankOnENdcgLo{}, \ntRerankOnENdcgHi{}]. Thus EASE-all improves on ItemKNN (\ntKnnNdcgRel{}), while adding a reranker to EASE gives a smaller gain; the scope and KG intervals include zero.
+\textbf{Exploratory second-pass comparisons.} On the reused trips, paired 95\% CIs were: EASE-all minus LR-KG, \ntOldNdcgDiff{} [\ntOldNdcgLo{}, \ntOldNdcgHi{}]; EASE-all minus EASE-visitor, \ntScopeNdcgDiff{} [\ntScopeNdcgLo{}, \ntScopeNdcgHi{}]; EASE-all minus ItemKNN, \ntKnnNdcgDiff{} [\ntKnnNdcgLo{}, \ntKnnNdcgHi{}]; LR-KG+EASE minus LR-noKG+EASE, \ntKgOnENdcgDiff{} [\ntKgOnENdcgLo{}, \ntKgOnENdcgHi{}]; LR-noKG+EASE minus EASE-all, \ntRerankOnENdcgDiff{} [\ntRerankOnENdcgLo{}, \ntRerankOnENdcgHi{}]. The scope interval included zero here but not on the confirmation trips.
 
 \begin{figure}[t]
 \centering
@@ -39,6 +41,6 @@ LR-KG+E & \textbf{\nvKgENdcg{}}$\pm$\nvKgENdcgSd{} & \textbf{\nvKgERec{}} & \nvK
 \label{fig:slicesv}
 \end{figure}
 
-\textbf{Where each wins.} Figure~\ref{fig:slicesv} shows complementary directions: LR-KG leads EASE-all on off-path queries and neighbour islands (EASE-all minus LR-KG, paired CIs [\nsQLowVLo{}, \nsQLowVHi{}] and [\nsNbrVLo{}, \nsNbrVHi{}]); EASE-all leans higher on popular-query trips and Oahu (CIs include zero). With 8 uncorrected slices, these are directions, not subgroup findings.
+\textbf{Where each wins.} Figure~\ref{fig:slicesv} shows complementary directions: LR-KG leads EASE-all on off-path queries and neighbour islands (EASE-all minus LR-KG, paired CIs [\nsQLowVLo{}, \nsQLowVHi{}] and [\nsNbrVLo{}, \nsNbrVHi{}]); EASE-all leans higher on popular-query trips and Oahu (CIs include zero). With Bonferroni correction for 8 slices the off-path and neighbour-island CIs widen to [\nbLowLo{}, \nbLowHi{}] and [\nbNbrLo{}, \nbNbrHi{}] (\nbExcl{} of 8 exclude zero), but on the confirmation trips \nYSliceExcl{} of 8 corrected CIs exclude zero, so these are not subgroup findings.
 
 \textbf{Why (cases in \S8).} \textbf{R1: Wider evidence.} All-user co-reviews can strengthen weak query--target links or add evidence missing from visitor co-visitation. \textbf{R2: Metadata transfer.} The KG's metadata features can support candidates when co-review evidence is weak. \textbf{R3: Popularity concentration.} Reranker lists favour popular places and can bury retrieved mid-tail candidates; EASE-all spreads exposure more broadly. The cases illustrate these possible explanations for different lists despite similar aggregate accuracy.

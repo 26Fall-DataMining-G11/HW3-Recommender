@@ -1,9 +1,7 @@
 \begin{abstract}
 We complete Hawaii visitors' trips from the first half of their reviewed places, a proxy for remaining visits.
 We compare place knowledge in a logistic reranker (LR-KG) with widening EASE training from visitor trips to all reviews, residents included (EASE-all).
-On \nnTest{} trips, EASE-all and LR-KG do not differ significantly: \nvEAllNdcg{} versus \nvKgNdcg{} NDCG@10.
-Neither wider EASE data nor KG features significantly improve accuracy.
-Yet EASE-all raises rank-weighted exposure to places with at most 200 prior reviews from \nxKgSmall{} to \nxEAllSmall{} (\nxTailDiff{} percentage points; 95\% CI [\nxTailLo{}, \nxTailHi{}]), with coverage \nvEAllCov{} versus \nvKgCov{}.
-It builds in \nvEAllBuild{}\,s on one CPU.
-With visitors defined retrospectively, run 1 motivated a disclosed second, exploratory pass on the reused test set; confirmation requires an untouched sample.
+After an exploratory second pass on a reused test set, we pre-registered a confirmation pass on \nYN{} never-scored test-period trips.
+There, EASE-all matches LR-KG (\nYEAllNdcg{} versus \nYKgNdcg{} NDCG@10; difference \nYPrimDiff{}, 95\% CI [\nYPrimLo{}, \nYPrimHi{}], equivalent within $\pm$0.005), and residents' reviews improve EASE over visitor-only data (\nYsScopeDiff{} [\nYsScopeLo{}, \nYsScopeHi{}], Holm $p$=\nYsScopeP{}); KG features add no significant gain.
+EASE-all raises rank-weighted exposure to places with at most 200 prior reviews from \nYxKg{} to \nYxEAll{} (\nYsTailDiff{} percentage points [\nYsTailLo{}, \nYsTailHi{}]), doubles coverage and builds in \nYEAllFit{}\,s on one CPU, without a KG or reranker.
 \end{abstract}
