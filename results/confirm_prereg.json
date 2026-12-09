@@ -1,0 +1,32 @@
+{
+  "frozen_at": "2026-12-09",
+  "purpose": "Confirmation pass on trips never scored before. Runs 1 and 2 used the same 5,000 test trips, so the run-2 comparisons are exploratory. This pass scores the frozen methods once on 5,000 different Jul-Dec 2019 trips. The results are reported whatever they show.",
+  "why_now": "LLM TA Judge feedback (2026-12-08): all three reviewers asked for confirmation on an untouched sample. Our paper already said that confirmation needs an untouched sample.",
+  "sample": {
+    "pool": "Jul-Dec 2019 visitor trips (period == 'test') with at least one liked held-out place and split == '' (never sampled into train, validation or test)",
+    "size": 5000,
+    "rng": "numpy.random.default_rng(20261209).choice(pool, 5000, replace=False), with the pool sorted by trip index",
+    "checks": "no trip and no user in common with the run-1/2 test trips; trips are not seen before scoring"
+  },
+  "frozen_settings": "results/selected.json (run 1) and results/selected_v2.json (run 2), unchanged. Same history cutoff (2019-01-01), the same training trips and the same seeds. No new tuning.",
+  "methods": ["MostPop", "ItemKNN", "ALS-MF", "LR-noKG", "LR-KG (ours)", "EASE-visitor", "EASE-all (ours)", "LR-noKG+EASE", "LR-KG+EASE"],
+  "primary": {
+    "comparison": ["EASE-all (ours)", "LR-KG (ours)"],
+    "metric": "NDCG@10, paired over trips, seed-averaged per trip",
+    "test": "two-sided paired bootstrap, 1000 resamples, 95% CI",
+    "equivalence": "90% CI inside +/-0.005 NDCG@10 means equivalent within 0.005 (TOST at 5%)"
+  },
+  "secondary_family_holm": [
+    ["EASE-all (ours)", "EASE-visitor"],
+    ["EASE-all (ours)", "ItemKNN"],
+    ["LR-KG+EASE", "LR-noKG+EASE"],
+    ["LR-noKG+EASE", "EASE-all (ours)"],
+    ["LR-KG (ours)", "LR-noKG"],
+    ["exposure share to places with <=200 prior reviews", "EASE-all (ours) minus LR-KG (ours)"],
+    ["hit rate on liked targets with 20-200 prior reviews", "EASE-all (ours) minus LR-KG (ours)"]
+  ],
+  "secondary_correction": "Holm over the seven secondary tests; two-sided bootstrap p-values; NDCG@10 for the method pairs",
+  "slices": "the 8 pre-specified slices of runs 1-2 (query length 2 / 3-4 / 5+, main island Oahu / neighbour, query popularity tertiles with cut points from this sample). EASE-all minus LR-KG with Bonferroni 99.375% CIs (8 tests). Descriptive only.",
+  "timing": "every method fitted and scored in this one process on one machine; build seconds and ms per trip recorded",
+  "lock": "results/final_confirm.lock; the script refuses to run twice"
+}
