@@ -329,18 +329,18 @@ html.static .edit-toggle, html.static .edit-hotzone { display: none !important; 
         <div class="node">Logistic reranker<small>top-10</small></div>
     </div>
     <div class="box reveal d3" style="left:120px; top:850px; width:1680px;">
-        <p class="body">B = −P / diag(P), P = (XᵀX + λI)<sup>−1</sup>, diag(B) = 0. <span class="redtxt">21.2 s to build on one CPU · 0.24 ms per trip · no GPU, no KG.</span></p>
+        <p class="body">B = −P / diag(P), P = (XᵀX + λI)<sup>−1</sup>, diag(B) = 0. <span class="redtxt">24 s to build on one CPU · 0.27 ms per trip · no GPU, no KG.</span></p>
     </div>
     <div class="pageno">06</div>
 </section>
 
 <!-- =========================================================
-     07 SETUP: baselines, metrics, two test passes (disclosure)
+     07 SETUP: baselines, metrics, three test passes (disclosure)
      ========================================================= -->
 <section class="slide" data-title="Setup">
     <div class="grid"></div>
     <div class="chrome"><span class="sec"><b>06</b>Setup</span><span class="deck">Finishing the Trip · G11</span></div>
-    <h2 class="reveal">Same trips, same candidates, <em>two test passes</em></h2>
+    <h2 class="reveal">Same candidates, <em>three test passes</em></h2>
     <div class="box col-rule reveal d1" style="left:120px; top:330px; width:760px;">
         <div class="label">Baselines and why</div>
         <ul class="ticks" style="margin-top:20px;">
@@ -353,8 +353,8 @@ html.static .edit-toggle, html.static .edit-hotzone { display: none !important; 
     <div class="box col-rule red reveal d2" style="left:1020px; top:330px; width:780px;">
         <div class="label" style="color:var(--red);">Disclosure</div>
         <p class="body" style="margin-top:20px;"><b>Run 1</b> (3 Dec): KG design, test scored once. Its null result motivated a new question.</p>
-        <p class="body" style="margin-top:18px;"><b>Run 2</b> (7 Dec): data-scope design chosen on validation only, frozen and pre-registered, test scored once more for 4 new methods.</p>
-        <p class="body" style="margin-top:18px;">Run 2 is an <b>exploratory second pass on a reused test set</b>; an untouched period is needed to confirm it.</p>
+        <p class="body" style="margin-top:18px;"><b>Run 2</b> (7 Dec): data-scope design chosen on validation only, frozen, same test trips scored again (exploratory).</p>
+        <p class="body" style="margin-top:18px;"><b>Confirmation</b> (9 Dec): plan committed first, all 9 methods scored once on <b>5,000 never-scored trips</b>. Run 2 reused the test set, so only this pass decides the claims.</p>
     </div>
     <div class="pageno">07</div>
 </section>
@@ -380,7 +380,7 @@ html.static .edit-toggle, html.static .edit-hotzone { display: none !important; 
         <div class="brow"><span class="nm">LR-noKG+EASE</span><div class="track"><div class="bar grow" style="width:1013px"></div></div><span class="val">0.1013</span></div>
         <div class="brow"><span class="nm">LR-KG+EASE</span><div class="track"><div class="bar grow" style="width:1021px"></div></div><span class="val">0.1021</span></div>
     </div>
-    <p class="note reveal d2" style="position:absolute; left:120px; top:950px; width:1600px;">Test NDCG@10 on 5,000 trips, full ranking of 21,328 places. Every two-stage or EASE method lands in 0.0967–0.1021; all beat ItemKNN by 28–35%.</p>
+    <p class="note reveal d2" style="position:absolute; left:120px; top:950px; width:1600px;">Test NDCG@10 (runs 1–2), full ranking of 21,328 places. On 5,000 new trips: EASE-all 0.0989 vs LR-KG 0.0988, equivalent within ±0.005.</p>
     <div class="pageno">08</div>
 </section>
 
@@ -391,14 +391,15 @@ html.static .edit-toggle, html.static .edit-hotzone { display: none !important; 
 <section class="slide" data-title="Comparisons">
     <div class="grid"></div>
     <div class="chrome"><span class="sec"><b>07</b>Results</span><span class="deck">Finishing the Trip · G11</span></div>
-    <h2 class="reveal">Validation gains <em>did not hold</em> on test</h2>
+    <h2 class="reveal">New trips: <em>wider data</em> helps, the KG does not</h2>
     <div class="forest reveal d1" style="left:120px; top:300px;" id="forest"></div>
-    <div class="reveal d2" style="position:absolute; left:640px; top:870px; display:flex; gap:48px; font:600 24px var(--font-body);">
+    <div class="reveal d2" style="position:absolute; left:520px; top:870px; display:flex; gap:48px; font:600 24px var(--font-body);">
         <span><span style="display:inline-block;width:18px;height:18px;border-radius:50%;background:var(--grey-bar);vertical-align:middle;margin-right:10px;"></span>validation</span>
-        <span><span style="display:inline-block;width:18px;height:18px;border-radius:50%;background:var(--red);vertical-align:middle;margin-right:10px;"></span>test</span>
+        <span><span style="display:inline-block;width:18px;height:18px;border-radius:50%;background:#dda79b;vertical-align:middle;margin-right:10px;"></span>run 2 (reused)</span>
+        <span><span style="display:inline-block;width:18px;height:18px;border-radius:50%;background:var(--red);vertical-align:middle;margin-right:10px;"></span>confirmation</span>
         <span class="note">ΔNDCG@10, 95% paired bootstrap CI</span>
     </div>
-    <p class="note reveal d3" style="position:absolute; left:120px; top:940px; width:1650px;">Only the reranker on top of EASE is a significant (small) gain on test. Same validation trips chose λ, and the test period is 6 months further from the data cutoff.</p>
+    <p class="note reveal d3" style="position:absolute; left:120px; top:940px; width:1650px;">Confirmation (Holm-corrected): residents' reviews +0.0045 and a reranker on EASE +0.0027 are real; KG features are not. Validation gains shrank on new data.</p>
     <div class="pageno">09</div>
 </section>
 
@@ -419,7 +420,7 @@ html.static .edit-toggle, html.static .edit-hotzone { display: none !important; 
     </div>
     <div class="box col-rule red reveal d3" style="left:1280px; top:330px; width:520px;">
         <div class="bignum red">3.1%</div>
-        <p class="body" style="margin-top:14px;">for EASE-all: +2.3 points, CI [+2.1, +2.5]</p>
+        <p class="body" style="margin-top:14px;">for EASE-all: +2.3 points; on new trips again +2.3 [+2.2, +2.5]</p>
     </div>
     <div class="bars reveal d4" style="left:120px; top:680px; width:1580px;">
         <div class="brow kg"><span class="nm">LR-KG</span><div class="track"><div class="bar grow" style="width:135px"></div></div><span class="val">27</span></div>
@@ -449,7 +450,7 @@ html.static .edit-toggle, html.static .edit-hotzone { display: none !important; 
         <p class="who">Big Island: a new restaurant and a cottage listing (0 and 4 prior reviews)</p>
         <div class="tgt">Hilton Waikoloa Village</div>
         <table><tr><td class="k">LR-KG</td><td class="hit">2</td><td class="k">EASE-all</td><td>none</td></tr></table>
-        <p class="why">No co-reviews at all; only place and location knowledge can help. Off-path trips favour the KG.</p>
+        <p class="why">No co-reviews at all; only place and location knowledge can help.</p>
     </div>
     <div class="case reveal d3" style="left:1280px;">
         <div class="tag">R3 · popularity</div>
@@ -458,7 +459,7 @@ html.static .edit-toggle, html.static .edit-hotzone { display: none !important; 
         <table><tr><td class="k">LR-KG</td><td>324</td><td class="k">EASE-all</td><td class="hit">5</td><td class="k">KG+E</td><td>161</td></tr></table>
         <p class="why">12 co-reviewers, none a visitor. Rerankers push mid-tail places off the screen.</p>
     </div>
-    <p class="note reveal d4" style="position:absolute; left:120px; top:950px; width:1650px;">Slices: LR-KG is better on off-path trips and neighbour islands (CIs exclude 0); EASE-all leans better on popular routes and Oahu.</p>
+    <p class="note reveal d4" style="position:absolute; left:120px; top:950px; width:1650px;">EASE-all's misses: famous landmarks (Pearl Harbor: LR-KG #1, EASE-all ≥5000). Run-2 slice leads for the KG did not replicate on new trips.</p>
     <div class="pageno">11</div>
 </section>
 
@@ -468,18 +469,18 @@ html.static .edit-toggle, html.static .edit-hotzone { display: none !important; 
 <section class="slide" data-title="Conclusion">
     <div class="grid"></div>
     <div class="chrome"><span class="sec"><b>09</b>Conclusion</span><span class="deck">Finishing the Trip · G11</span></div>
-    <h2 class="reveal">Neither adds accuracy.<br><em>Wider data</em> changes who is seen.</h2>
+    <h2 class="reveal">Residents' reviews match the KG.<br><em>Wider data</em> changes who is seen.</h2>
     <div class="box col-rule red reveal d1" style="left:120px; top:420px; width:760px;">
         <div class="label" style="color:var(--red);">Advice for a travel app</div>
         <ul class="ticks" style="margin-top:20px;">
-            <li>Prototype EASE-all: no significant accuracy gap, 2× coverage, 4× small-place exposure, simple true reasons, 21 s on a CPU</li>
-            <li>Keep KG signals for sparse, off-path and island-hopping trips</li>
+            <li>Prototype EASE-all: equivalent to LR-KG, 2× coverage, 4× small-place exposure, simple true reasons, 24 s on a CPU</li>
+            <li>Add a popular-landmark fallback; keep KG signals for trips with no co-reviews</li>
         </ul>
     </div>
     <div class="box col-rule reveal d2" style="left:1020px; top:420px; width:780px;">
         <div class="label">Limitations</div>
         <ul class="ticks" style="margin-top:20px;">
-            <li>Two test passes; confirm on an untouched period</li>
+            <li>Run 2 reused the test set; claims rest on the confirmation pass</li>
             <li>Proxy task (review batches); retrospective visitor cohort</li>
             <li>Exposure is not proof of fairness or user benefit</li>
         </ul>
@@ -498,14 +499,14 @@ html.static .edit-toggle, html.static .edit-hotzone { display: none !important; 
 <script>
 /* ===========================================
    FOREST PLOT DATA (validation vs test, ΔNDCG@10 with 95% CI)
-   From results/val_explore_ci.json, results/test_results.json, results/test_results_v2.json
+   From results/val_explore_ci.json, results/test_results.json, results/test_results_v2.json, results/confirm_results.json
    =========================================== */
 const FOREST = [
-    { q: 'EASE-all − LR-KG', s: 'data scope + model vs. place knowledge', v: [0.0071, 0.0018, 0.0129], t: [-0.0016, -0.0051, 0.0018] },
-    { q: 'EASE-all − EASE-visitor', s: 'data scope only', v: [0.0095, 0.0047, 0.0147], t: [0.0027, -0.0004, 0.0058] },
-    { q: 'LR-KG − LR-noKG', s: 'KG only (run 1)', v: [0.0024, -0.0014, 0.0067], t: [0.0017, -0.0009, 0.0042] },
-    { q: 'LR-KG+EASE − LR-noKG+EASE', s: 'KG on top of EASE', v: [-0.0014, -0.0040, 0.0013], t: [0.0007, -0.0009, 0.0023] },
-    { q: 'LR-noKG+EASE − EASE-all', s: 'reranker on top of EASE', v: [0.0000, -0.0026, 0.0023], t: [0.0018, 0.0002, 0.0034] },
+    { q: 'EASE-all − LR-KG', s: 'data scope + model vs. place knowledge', v: [0.0071, 0.0018, 0.0129], t: [-0.0016, -0.0051, 0.0018], c: [0.0001, -0.0035, 0.0036] },
+    { q: 'EASE-all − EASE-visitor', s: 'data scope only', v: [0.0095, 0.0047, 0.0147], t: [0.0027, -0.0004, 0.0058], c: [0.0045, 0.0013, 0.0077] },
+    { q: 'LR-KG − LR-noKG', s: 'KG only (run 1)', v: [0.0024, -0.0014, 0.0067], t: [0.0017, -0.0009, 0.0042], c: [0.0010, -0.0019, 0.0037] },
+    { q: 'LR-KG+EASE − LR-noKG+EASE', s: 'KG on top of EASE', v: [-0.0014, -0.0040, 0.0013], t: [0.0007, -0.0009, 0.0023], c: [0.0012, -0.0004, 0.0029] },
+    { q: 'LR-noKG+EASE − EASE-all', s: 'reranker on top of EASE', v: [0.0000, -0.0026, 0.0023], t: [0.0018, 0.0002, 0.0034], c: [0.0027, 0.0011, 0.0043] },
 ];
 (function buildForest() {
     const X0 = -0.006, X1 = 0.016, W = 980;
@@ -516,12 +517,12 @@ const FOREST = [
         const row = document.createElement('div'); row.className = 'frow';
         row.innerHTML = `<div class="q">${r.q}<small>${r.s}</small></div><div class="fplot"><div class="zero" style="left:${px(0)}px"></div></div>`;
         const plot = row.querySelector('.fplot');
-        [['v', 36, 'var(--grey-bar)'], ['t', 72, 'var(--red)']].forEach(([k, y, c]) => {
+        [['v', 22, 'var(--grey-bar)'], ['t', 52, '#dda79b'], ['c', 82, 'var(--red)']].forEach(([k, y, c]) => {
             const [m, lo, hi] = r[k];
             plot.insertAdjacentHTML('beforeend',
                 `<div class="fci" style="left:${px(lo)}px;width:${px(hi) - px(lo)}px;top:${y}px;background:${c}"></div>` +
                 `<div class="fpt" style="left:${px(m)}px;top:${y}px;background:${c}"></div>` +
-                `<div class="fval" style="left:${px(hi) + 14}px;top:${y - 12}px;color:${k === 't' ? 'var(--red)' : 'var(--muted)'}">${fmt(m)}</div>`);
+                `<div class="fval" style="left:${px(hi) + 14}px;top:${y - 12}px;color:${k === 'c' ? 'var(--red)' : 'var(--muted)'}">${fmt(m)}</div>`);
         });
         host.appendChild(row);
     });
