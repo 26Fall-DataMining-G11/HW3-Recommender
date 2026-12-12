@@ -4,6 +4,7 @@
 \documentclass[11pt]{article}
 % \usepackage[review]{acl}
 \usepackage[preprint]{acl}
+\usepackage{CJKutf8}
 \def\eversion{1}
 \usepackage{times}
 \usepackage{latexsym}
@@ -32,9 +33,14 @@
 \newcommand{\repourl}{https://github.com/26Fall-DataMining-G11/HW3-Recommender}
 \title{Finishing the Trip: Does a Place Knowledge Graph Help Complete\\Hawaii Visitors' Trips Beyond Co-Visitation?}
 \author{Team G11 \\
-\small NAME 1 (ID), NAME 2 (ID), NAME 3 (ID), NAME 4 (ID), \\
-\small NAME 5 (ID), NAME 6 (ID), NAME 7 (ID) \\
-\small \url{\repourl}}
+\begin{CJK}{UTF8}{bsmi}吳孟庭\end{CJK} 112705065,
+\begin{CJK}{UTF8}{bsmi}張紘誌\end{CJK} 112705019,
+\begin{CJK}{UTF8}{bsmi}歐佳俞\end{CJK} 112705021,
+\begin{CJK}{UTF8}{bsmi}黃翊婷\end{CJK} 113705007, \\
+\begin{CJK}{UTF8}{bsmi}左承臻\end{CJK} 113700058,
+\begin{CJK}{UTF8}{bsmi}蔡語宸\end{CJK} 112550150,
+\begin{CJK}{UTF8}{bsmi}蔡侑呈\end{CJK} 113705056 \\
+\url{\repourl}}
 
 \begin{document}
 \maketitle
@@ -301,21 +307,21 @@ Case~\#4 supports R3: a dolphin tour with 68 prior reviews is co-visited with th
 
 \section*{Contributions of Each Member}
 \ifdefined\eversion
-{\small\setlength{\leftmargini}{1em}
+{\setlength{\leftmargini}{1em}
 \begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}\setlength{\topsep}{2pt}
-\item \textbf{MEMBER 1 (ID)}: TASK -- e.g., data download, cleaning and trip definition (\S3); wrote \S3.
-\item \textbf{MEMBER 2 (ID)}: TASK -- e.g., place KG construction and feature design (\S4); wrote \S4.
-\item \textbf{MEMBER 3 (ID)}: TASK -- e.g., baselines (MostPop, ItemKNN, ALS) and validation tuning; wrote \S6.
-\item \textbf{MEMBER 4 (ID)}: TASK -- e.g., two-stage reranker and reason templates (\S5).
-\item \textbf{MEMBER 5 (ID)}: TASK -- e.g., significance tests, slices and Figure 2 (\S7).
-\item \textbf{MEMBER 6 (ID)}: TASK -- e.g., case study, reason audit and error analysis (\S8).
-\item \textbf{MEMBER 7 (ID)}: TASK -- e.g., related work, references check, slides; wrote \S1--\S2, \S9.
+\item \textbf{\begin{CJK}{UTF8}{bsmi}吳孟庭\end{CJK} (112705065)}: [FILL IN: concrete tasks and the sections or figures owned, about one line].
+\item \textbf{\begin{CJK}{UTF8}{bsmi}張紘誌\end{CJK} (112705019)}: [FILL IN: concrete tasks and the sections or figures owned, about one line].
+\item \textbf{\begin{CJK}{UTF8}{bsmi}歐佳俞\end{CJK} (112705021)}: [FILL IN: concrete tasks and the sections or figures owned, about one line].
+\item \textbf{\begin{CJK}{UTF8}{bsmi}黃翊婷\end{CJK} (113705007)}: [FILL IN: concrete tasks and the sections or figures owned, about one line].
+\item \textbf{\begin{CJK}{UTF8}{bsmi}左承臻\end{CJK} (113700058)}: [FILL IN: concrete tasks and the sections or figures owned, about one line].
+\item \textbf{\begin{CJK}{UTF8}{bsmi}蔡語宸\end{CJK} (112550150)}: [FILL IN: concrete tasks and the sections or figures owned, about one line].
+\item \textbf{\begin{CJK}{UTF8}{bsmi}蔡侑呈\end{CJK} (113705056)}: [FILL IN: concrete tasks and the sections or figures owned, about one line].
 \end{itemize}}
 \else
 {\small One bullet per member (7 members) with concrete tasks is given in the named E3 version.}
 \fi
 
-\textbf{AI Usage Statement.} We used Claude (Anthropic; Claude Code) to write the code, run the experiments and draft the text and figures, under the team's direction. The members chose the application and the no-LLM design, approved freezing every design choice on validation before the single test run, checked each reported number against the result files and verified every reference on Crossref; the members are responsible for all results.
+\textbf{AI Usage Statement.} We used Claude (Anthropic; Claude Code) to write code, run experiments and draft text and figures under the team's direction. Members chose the application and the no-LLM design, froze every choice on validation before the single test run, checked each number against the result files and verified every reference; they are responsible for all results.
 
 \bibliography{references}
 

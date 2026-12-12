@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+:root{--ink:#262624;--mute:#6b6a66;--line:#d9d8d3;--knn:#2a78d6;--nokg:#eb6834;--kg:#1baf7a;--als:#8e6bbf;--pop:#9c9b96;--red:#c4362c;--soft:#f6f5f2;--kgsoft:#e3f5ed;--yel:#fff3c4}
+*{box-sizing:border-box} body{margin:0;background:#fff;font-family:Calibri,Carlito,sans-serif;color:var(--ink)}
+.asset{display:inline-block;padding:28px 32px;background:#fff;margin:20px}
+.w-full{width:1500px}.w-wide{width:1200px}.w-half{width:820px}
+h3{margin:0 0 14px;font-size:24px;color:var(--mute);font-weight:600;letter-spacing:.2px}
+table{border-collapse:collapse;width:100%;font-size:25px}
+th{background:var(--ink);color:#fff;text-align:left;padding:10px 14px;font-weight:600}
+td{padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tr.ours td{background:var(--kgsoft);font-weight:700}
+tr.hl td{background:var(--yel)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.c,th.c{text-align:center}
+b.k{color:var(--kg)} b.r{color:var(--red)} b.o{color:var(--nokg)} b.b{color:var(--knn)}
+.small{font-size:19px;color:var(--mute);margin-top:10px}
+.tag{display:inline-block;padding:2px 10px;border-radius:12px;font-size:17px;font-weight:700;color:#fff}
+.ok{background:var(--kg)}.no{background:var(--red)}.warn{background:#d98a00}
+.cards{display:flex;gap:18px}.card{flex:1;border:2px solid var(--line);border-radius:12px;padding:18px 20px;font-size:24px;line-height:1.35}
+.card .t{font-weight:700;font-size:26px;margin-bottom:8px}
+.mono{font-family:"DejaVu Sans Mono",Menlo,monospace;font-size:19px;background:var(--soft);padding:16px 18px;border-radius:10px;line-height:1.55;white-space:pre}
+.big{font-size:64px;font-weight:800;line-height:1}
+.chk{color:var(--kg);font-weight:800}.dash{color:#b5b4ae}
+</style></head><body>
+
+<!-- ============ TABLES ============ -->
+
+<div class="asset w-wide" id="T01_task_card"><h3>Task card (S3)</h3>
+<table>
+<tr><th style="width:190px">Field</th><th>Definition</th></tr>
+<tr><td><b>User</b></td><td>a visitor trip: all of a user's Hawaii reviews within 14 days, 3–50 reviews — <b>97,614</b> trips</td></tr>
+<tr><td><b>Item</b></td><td><b>21,328</b> places with valid Hawaii coordinates</td></tr>
+<tr><td><b>Input</b></td><td>first ⌈n/2⌉ reviewed places of the trip (mean <b>3.5</b>)</td></tr>
+<tr><td><b>Positive</b></td><td>held-out place of the same trip rated <b>≥ 4</b> (mean 2.6 per trip)</td></tr>
+<tr><td><b>Output</b></td><td>ranking of <b>all</b> places; top-10 shown on the phone</td></tr>
+<tr><td><b>Split</b></td><td>by trip start — train Jul–Dec 2018 (6,000) · val Jan–Jun 2019 (2,000) · test Jul–Dec 2019 (5,000)</td></tr>
+<tr><td><b>Data</b></td><td>Google Local Reviews, Hawaii (Li et al., 2022): 3.03M reviews after de-duplication</td></tr>
+</table></div>
+
+<div class="asset w-wide" id="T02_cleaning_why"><h3>Each filter has a reason (S3)</h3>
+<table>
+<tr><th style="width:40%">Step</th><th>Why</th></tr>
+<tr><td>Keep the earliest review per user–place</td><td>a repeated review is not a new visit</td></tr>
+<tr><td>Drop 179 places outside Hawaii</td><td>distance is a feature</td></tr>
+<tr><td>Trip = 3–50 reviews within 14 days</td><td>≥1 query + ≥1 held-out place; 14 days ≈ a vacation, so residents are excluded</td></tr>
+<tr><td>Positive = rating ≥ 4</td><td>85% of reviews are 4–5★; 1–3★ places should not be recommended</td></tr>
+<tr><td>Drop 1,460 trips crossing a split boundary</td><td>no trip in two splits</td></tr>
+<tr><td>Delete <code>avg_rating</code>, <code>num_of_reviews</code>, <code>relative_results</code></td><td>scraped in 2021 → summarise test-period behaviour (leakage)</td></tr>
+</table></div>
+
+<div class="asset w-full" id="T03_related_how_we_use"><h3>Related work — how we use it (S5)</h3>
+<table>
+<tr><th style="width:30%">Work</th><th style="width:33%">What it does</th><th>How we use it</th></tr>
+<tr><td>Item-based CF (Sarwar et al., 2001); session kNN (Ludewig &amp; Jannach, 2018)</td><td>co-occurrence; competitive on short sessions</td><td>strong baseline <b>and</b> our stage-1 retrieval</td></tr>
+<tr><td>Implicit ALS (Hu et al., 2008)</td><td>matrix factorisation for implicit feedback</td><td>baseline: do latent factors beat local co-visitation?</td></tr>
+<tr><td>KGAT (Wang et al., 2019); RippleNet (Wang et al., 2018)</td><td>propagate preferences over an item KG</td><td>they change knowledge <i>and</i> model → we fix the model, change only features</td></tr>
+<tr><td>Geographical influence (Ye et al., 2011)</td><td>distance is a strong POI signal</td><td>our geo features</td></tr>
+<tr><td>Two-stage retrieval (Covington et al., 2016)</td><td>retrieve, then rank</td><td>our pipeline</td></tr>
+<tr><td>Sampled metrics (Krichene &amp; Rendle, 2020)</td><td>1-vs-100 sampling can reverse rankings</td><td>we rank the full 21,328-place catalogue</td></tr>
+</table></div>
+
+<div class="asset w-full" id="T04_gap_matrix"><h3>Research gap (S5) — "—" = not studied in that work</h3>
+<table>
+<tr><th style="width:26%"></th><th class="c">Visitors with one short trip</th><th class="c">Item knowledge / geography</th><th class="c">Knowledge isolated (same model)</th><th class="c">Full-catalogue ranking</th><th class="c">Reasons checked vs raw data</th></tr>
+<tr><td>ItemKNN / session kNN</td><td class="c dash">—</td><td class="c dash">—</td><td class="c dash">—</td><td class="c dash">—</td><td class="c dash">—</td></tr>
+<tr><td>KGAT / RippleNet</td><td class="c dash">—</td><td class="c chk">✓</td><td class="c dash">—</td><td class="c dash">—</td><td class="c dash">—</td></tr>
+<tr><td>Geo POI (Ye 2011)</td><td class="c dash">—</td><td class="c chk">✓</td><td class="c dash">—</td><td class="c dash">—</td><td class="c dash">—</td></tr>
+<tr class="ours"><td>Ours</td><td class="c chk">✓</td><td class="c chk">✓</td><td class="c chk">✓</td><td class="c chk">✓</td><td class="c chk">✓</td></tr>
+</table></div>
+
+<div class="asset w-full" id="T05_features_why"><h3>17 features — why and evidence (S8)</h3>
+<table>
+<tr><th style="width:14%">Group</th><th style="width:27%">Features</th><th style="width:27%">Why we include it</th><th>Evidence (test; LR weights = mean of 5 seeds)</th></tr>
+<tr><td><b class="o">Behaviour (5)</b></td><td>co-visitation (sum, max), popularity (trips, reviews), visitor share</td><td>visitors follow others' routes</td><td>largest weights: cov_sum <b>+0.64</b>, popularity <b>+0.50</b></td></tr>
+<tr><td><b class="k">KG geo</b></td><td>distance, # within 2 km, same island / town, near_pop</td><td>a drive or a ferry is costly</td><td>log-distance <b>−0.54</b>, same island <b>+0.33</b>; −geo: NDCG −0.0014, CI [−0.0009, +0.0037]</td></tr>
+<tr><td><b class="k">KG category</b></td><td>category Jaccard, same group, group lift, category cosine</td><td>beach-goers add another beach</td><td>−category: Recall@10 <b>−0.0031</b>, CI [0.0003, 0.0059] <b>excludes 0</b></td></tr>
+<tr><td><b class="k">KG attribute</b></td><td>MISC attributes, price</td><td>e.g. "Good for kids"</td><td>weights ≈ 0; −attr: no measurable change</td></tr>
+</table>
+<div class="small">LR-noKG = behaviour only (5). Ours = behaviour + 12 KG features. Same pool, model and training trips.</div></div>
+
+<div class="asset w-wide" id="T06_metrics"><h3>Metrics, for one trip u (S9)</h3>
+<table>
+<tr><th style="width:24%">Metric</th><th style="width:40%">Formula</th><th>Why</th></tr>
+<tr><td><b>Recall@10</b></td><td>|T<sub>u</sub> ∩ L<sub>u</sub>| / |T<sub>u</sub>|</td><td>share of liked places on the screen</td></tr>
+<tr><td><b>NDCG@10</b></td><td>Σ<sub>k≤10</sub> 1[L<sub>u</sub>(k) ∈ T<sub>u</sub>] / log<sub>2</sub>(k+1), ÷ ideal</td><td>phone users rarely scroll</td></tr>
+<tr><td><b>HR@10</b></td><td>1[ T<sub>u</sub> ∩ L<sub>u</sub> ≠ ∅ ]</td><td>at least one useful place</td></tr>
+<tr><td><b>Coverage@10</b></td><td>|∪<sub>u</sub> L<sub>u</sub>| / 21,328</td><td>does it only repeat famous places?</td></tr>
+</table>
+<div class="small">T<sub>u</sub> = held-out places of trip u rated ≥ 4 · L<sub>u</sub> = our top-10 · Significance: 5 seeds; paired bootstrap over trips, 1,000 resamples.</div></div>
+
+<div class="asset w-wide" id="T07_main_results"><h3>Test results, 5,000 trips, full ranking of 21,328 places (S10)</h3>
+<table>
+<tr><th>Method</th><th class="num">NDCG@10</th><th class="num">Recall@10</th><th class="num">HR@10</th><th class="num">Cov.</th></tr>
+<tr><td>MostPop</td><td class="num">0.0390</td><td class="num">0.061</td><td class="num">0.141</td><td class="num">0.1%</td></tr>
+<tr><td>ALS-MF</td><td class="num">0.0657 ± 0.0006</td><td class="num">0.092</td><td class="num">0.209</td><td class="num">1.2%</td></tr>
+<tr><td>ItemKNN</td><td class="num">0.0757</td><td class="num">0.104</td><td class="num">0.229</td><td class="num"><b>34.2%</b></td></tr>
+<tr><td>LR-noKG</td><td class="num">0.0993 ± 0.0001</td><td class="num">0.138</td><td class="num">0.289</td><td class="num">7.7%</td></tr>
+<tr class="ours"><td>Ours</td><td class="num">0.1010 ± 0.0002</td><td class="num">0.141 ± 0.001</td><td class="num">0.293</td><td class="num">5.0%</td></tr>
+</table>
+<div class="small">± = std over 5 seeds (deterministic methods have none). Best per column in bold / green row.</div></div>
+
+<div class="asset w-half" id="T08_val_vs_test"><h3>Validation ranking holds on test (S10)</h3>
+<table>
+<tr><th>Method</th><th class="num">NDCG@10 val</th><th class="num">NDCG@10 test</th><th class="c">Rank</th></tr>
+<tr><td>MostPop</td><td class="num">0.0369</td><td class="num">0.0390</td><td class="c">5 → 5</td></tr>
+<tr><td>ALS-MF</td><td class="num">0.0603</td><td class="num">0.0657</td><td class="c">4 → 4</td></tr>
+<tr><td>ItemKNN</td><td class="num">0.0714</td><td class="num">0.0757</td><td class="c">3 → 3</td></tr>
+<tr><td>LR-noKG</td><td class="num">0.0896</td><td class="num">0.0993</td><td class="c">2 → 2</td></tr>
+<tr class="ours"><td>LR-KG</td><td class="num">0.0921</td><td class="num">0.1010</td><td class="c">1 → 1</td></tr>
+</table>
+<div class="small">val: 2,000 trips (all tuning) · test: 5,000 trips, scored once</div></div>
+
+<div class="asset w-full" id="T09_reasons_R1R3"><h3>Why the average effect is small (S12)</h3>
+<div class="cards">
+<div class="card" style="border-color:var(--kg)"><div class="t"><b class="k">R1</b> KG transfers evidence</div>Island, town and distance help when the query has few co-visits.<div class="small">Off-path tertile: 0.0835 vs 0.0793, gap CI [0.0002, 0.0086] — 1 of 8 slices, a direction</div></div>
+<div class="card" style="border-color:var(--knn)"><div class="t"><b class="b">R2</b> Co-visitation already knows geography</div>Island feature penalises island-hoppers.<div class="small">Spearman ρ(co-visit, distance) = <b>−0.46</b>; <b>93%</b> of ItemKNN's top-10 on the main island</div></div>
+<div class="card" style="border-color:var(--nokg)"><div class="t"><b class="o">R3</b> Popularity prior</div>Rerankers push famous places; mid-tail leaves the screen.<div class="small">Median recommended place: <b>1,955</b> vs 613 reviews; mid-tail share <b>23.1% → 1.0%</b></div></div>
+</div></div>
+
+<div class="asset w-full" id="T10_cases"><h3>Case study — rank of the hidden answer (lower is better; ≤10 = hit) (S13)</h3>
+<table>
+<tr><th style="width:10%">#</th><th style="width:27%">Trip so far</th><th style="width:17%">Hidden answer</th><th class="num">KNN</th><th class="num">ALS</th><th class="num">noKG</th><th class="num">KG</th><th>Cause</th></tr>
+<tr><td><span class="tag ok">helps</span> 1</td><td>Kanaloa Octopus Farm, Ocean Rider (Kona, Big Island)</td><td>Kahalu'u Beach Park</td><td class="num">139</td><td class="num">11</td><td class="num">40</td><td class="num"><b class="k">4</b></td><td><b>R1</b> same island / town — but biggest push from the <b class="r">defective</b> group lift</td></tr>
+<tr><td><span class="tag no">hurts</span> 2</td><td>Zippy's, Kono's (Oahu); Papohaku Beach (Molokai)</td><td>Molokai Pizza Cafe</td><td class="num">8</td><td class="num">2893</td><td class="num"><b>9</b></td><td class="num"><b class="r">69</b></td><td><b>R2</b> KG trusts the majority island (Oahu)</td></tr>
+<tr><td><span class="tag warn">differs</span> 3</td><td>Crêperie (Kailua, Oahu), Kahekili Beach (Maui), La Cucina (Honolulu)</td><td>Kailua Beach Park</td><td class="num">398</td><td class="num"><b>1</b></td><td class="num">34</td><td class="num"><b class="k">5</b></td><td><b>R1+R3</b> never co-visited; close to the crêperie and popular</td></tr>
+<tr><td><span class="tag no">KNN wins</span> 4</td><td>Round Table Pizza, Sea Life Park, Wai'anae Harbor (Oahu)</td><td>Dolphins and You tour (68 reviews)</td><td class="num"><b>6</b></td><td class="num">3155</td><td class="num">110</td><td class="num">136</td><td><b>R3</b> famous sights (3k–6k reviews) fill the screen; same for 43 mid-tail targets</td></tr>
+</table></div>
+
+<div class="asset w-half" id="T11_cost"><h3>Cost and reasons (S14)</h3>
+<table>
+<tr><th>Method</th><th class="num">Train (s)</th><th class="num">ms / trip</th><th>Reason available</th></tr>
+<tr><td>ItemKNN</td><td class="num">–</td><td class="num">0.2</td><td>co-visited with X</td></tr>
+<tr><td>ALS-MF</td><td class="num">8</td><td class="num">0.3</td><td>none (latent)</td></tr>
+<tr><td>LR-noKG</td><td class="num">11</td><td class="num">1.3</td><td>popularity, co-visits</td></tr>
+<tr class="ours"><td>LR-KG</td><td class="num">11</td><td class="num">1.3</td><td>+ island, distance, category</td></tr>
+</table>
+<div class="small">KG build: 0.3 s, no LLM, no GPU (one Apple M3 CPU)</div></div>
+
+<div class="asset w-full" id="T12_challenges"><h3>What we found along the way (S15)</h3>
+<table>
+<tr><th style="width:27%">Problem</th><th style="width:27%">How we found it</th><th style="width:30%">What we did</th><th class="c">Status</th></tr>
+<tr><td>Reviews are written in batches</td><td>median gap 2.0 min; 65% &lt; 10 min</td><td>predict the held-out <b>set</b>, not the next place</td><td class="c"><span class="tag ok">resolved</span></td></tr>
+<tr><td>2021 metadata leaks test behaviour</td><td>checked when each field was scraped</td><td>deleted 3 fields before processing</td><td class="c"><span class="tag ok">resolved</span></td></tr>
+<tr><td>Sampled negatives made geo hurt</td><td>val NDCG 0.039 vs 0.092</td><td>train on the whole candidate pool</td><td class="c"><span class="tag ok">resolved</span></td></tr>
+<tr><td>Same-group lift is defective</td><td>reason audit: 13 of 21 false</td><td>reported as is; fix on validation next</td><td class="c"><span class="tag no">not resolved</span></td></tr>
+<tr><td>Popularity prior hides the mid-tail</td><td>pool recall 42% → 73%, NDCG flat</td><td>next: popularity-debiased objective</td><td class="c"><span class="tag no">not resolved</span></td></tr>
+<tr><td>Island-hoppers penalised</td><td>case #2 (9 → 69)</td><td>next: "any query island" feature</td><td class="c"><span class="tag no">not resolved</span></td></tr>
+</table></div>
+
+<div class="asset w-wide" id="T13_answer_rq"><h3>Answer to the research question (S15)</h3>
+<div class="cards">
+<div class="card"><div class="t">Does the KG help?</div>NDCG@10 0.0993 → <b>0.1010</b> (+1.7%)<br>95% CI [−0.0009, +0.0042]<br><b class="r">not significant</b></div>
+<div class="card"><div class="t">For whom?</div>maybe off-the-beaten-path trips (direction only)<br><b class="r">hurts island-hoppers</b></div>
+<div class="card"><div class="t">At what cost?</div>0.3 s build, same 1.3 ms/trip<br>coverage 7.7% → 5.0%<br><b class="k">+ checkable reasons</b></div>
+</div></div>
+
+<div class="asset w-half" id="T14_audit_numbers"><h3>Reason audit, 200 test recommendations (S14)</h3>
+<table>
+<tr><th>Level</th><th class="num">Holds</th><th class="num">Rate</th><th class="num">95% Wilson CI</th></tr>
+<tr><td>Facts</td><td class="num">387 / 400</td><td class="num"><b>96.8%</b></td><td class="num">[94.5%, 98.1%]</td></tr>
+<tr><td>Recommendations (all facts true)</td><td class="num">187 / 200</td><td class="num"><b>93.5%</b></td><td class="num">[89.2%, 96.2%]</td></tr>
+</table>
+<div class="small">Checked against raw data the generator does not use (ZIP codes, raw coordinates, raw trip lists, raw MISC).</div></div>
+
+<!-- ============ DIAGRAMS ============ -->
+
+<div class="asset w-full" id="D01_review_batching"><h3>Schematic (illustrative, not a real user): visit order ≠ review order (S4)</h3>
+<svg width="1430" height="330" viewBox="0 0 1430 330" font-family="Calibri, Carlito" font-size="20">
+ <text x="0" y="40" font-weight="700">Visits</text>
+ <line x1="140" y1="70" x2="1400" y2="70" stroke="#8a8984" stroke-width="2"/>
+ <g font-size="17" fill="#6b6a66"><text x="160" y="100">Day 1</text><text x="380" y="100">Day 2</text><text x="600" y="100">Day 3</text><text x="820" y="100">Day 4</text><text x="1040" y="100">Day 5</text><text x="1260" y="100">Day 6</text></g>
+ <circle cx="190" cy="70" r="14" fill="#2a78d6"/><text x="160" y="45" font-size="18">beach</text>
+ <circle cx="420" cy="70" r="14" fill="#1baf7a"/><text x="385" y="45" font-size="18">farm tour</text>
+ <circle cx="860" cy="70" r="14" fill="#eb6834"/><text x="820" y="45" font-size="18">restaurant</text>
+ <text x="0" y="215" font-weight="700">Reviews</text>
+ <line x1="140" y1="240" x2="1400" y2="240" stroke="#8a8984" stroke-width="2"/>
+ <circle cx="1270" cy="240" r="14" fill="#eb6834"/><circle cx="1300" cy="240" r="14" fill="#2a78d6"/><circle cx="1330" cy="240" r="14" fill="#1baf7a"/>
+ <text x="1215" y="285" font-size="18">Day 6, 21:03–21:09</text>
+ <g stroke="#c4362c" stroke-width="1.5" stroke-dasharray="6 5" fill="none"><path d="M190 84 L1300 226"/><path d="M420 84 L1330 226"/><path d="M860 84 L1270 226"/></g>
+ <text x="300" y="185" fill="#c4362c" font-weight="700">order is scrambled → a "next place" task grades noise</text>
+</svg></div>
+
+<div class="asset w-half" id="D02_big_numbers"><h3>Gaps between a visitor's consecutive reviews (S4)</h3>
+<div class="cards"><div class="card" style="text-align:center"><div class="big">2.0</div><div>minutes, median gap</div></div>
+<div class="card" style="text-align:center"><div class="big">65%</div><div>of gaps under 10 minutes</div></div></div></div>
+
+<div class="asset w-half" id="D03_kg_triples"><h3>One processed place — the answer of case #1 (S6)</h3>
+<div class="mono">(Kahalu'u B.P., located_on,   Big Island)
+(Kahalu'u B.P., in_town,      Kahaluu-Keauhou)
+(Kahalu'u B.P., has_category, tourist attraction)
+(tourist attraction, subtype_of, attraction)
+(Kahalu'u B.P., has_attr,     Good for kids)
+(Kahalu'u B.P., near,         Kona Surf Co. 0.0km)</div>
+<div class="small">7 relations · 166 towns · 1,459 categories → 13 groups · 156 attributes · 227k triples · built in 0.3 s</div></div>
+
+<div class="asset w-half" id="D04_kg_graph"><h3>Place KG around one place (S6)</h3>
+<svg width="760" height="430" viewBox="0 0 760 430" font-family="Calibri, Carlito" font-size="18">
+ <defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8a8984"/></marker></defs>
+ <g stroke="#8a8984" stroke-width="2" marker-end="url(#a)">
+  <line x1="380" y1="215" x2="140" y2="80"/><line x1="380" y1="215" x2="620" y2="80"/><line x1="380" y1="215" x2="110" y2="245"/>
+  <line x1="380" y1="215" x2="640" y2="245"/><line x1="380" y1="215" x2="230" y2="370"/><line x1="380" y1="215" x2="540" y2="370"/>
+  <line x1="640" y1="245" x2="680" y2="330"/></g>
+ <g font-size="15" fill="#6b6a66"><text x="225" y="135">located_on</text><text x="480" y="135">in_town</text><text x="205" y="222">has_attr</text><text x="490" y="222">has_category</text><text x="250" y="300">near 0.0 km</text><text x="465" y="300">near</text><text x="666" y="295">subtype_of</text></g>
+ <rect x="285" y="190" width="190" height="50" rx="25" fill="#1baf7a"/><text x="380" y="222" text-anchor="middle" fill="#fff" font-weight="700">Kahalu'u B.P.</text>
+ <g fill="#e3f5ed" stroke="#1baf7a" stroke-width="2">
+  <rect x="40" y="55" width="200" height="44" rx="8"/><rect x="520" y="55" width="220" height="44" rx="8"/><rect x="10" y="225" width="200" height="44" rx="8"/>
+  <rect x="560" y="225" width="190" height="44" rx="8"/><rect x="120" y="350" width="220" height="44" rx="8"/><rect x="450" y="350" width="190" height="44" rx="8"/><rect x="600" y="320" width="150" height="44" rx="8"/></g>
+ <g text-anchor="middle"><text x="140" y="83">Big Island</text><text x="630" y="83">Kahaluu-Keauhou</text><text x="110" y="253">Good for kids</text>
+  <text x="655" y="253">tourist attr.</text><text x="230" y="378">Kona Surf Co.</text><text x="545" y="378">other places…</text><text x="675" y="348">attraction</text></g>
+</svg></div>
+
+<div class="asset w-full" id="D05_pipeline"><h3>Pipeline — green = where the KG enters; LR-noKG skips it, everything else identical (S8)</h3>
+<svg width="1430" height="330" viewBox="0 0 1430 330" font-family="Calibri, Carlito" font-size="19">
+ <defs><marker id="b" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#262624"/></marker></defs>
+ <text x="0" y="28" font-weight="700" fill="#6b6a66">Built in advance (data before cutoff)</text>
+ <text x="0" y="198" font-weight="700" fill="#6b6a66">At each recommendation</text>
+ <g stroke-width="2">
+  <rect x="0" y="45" width="300" height="80" rx="10" fill="#f6f5f2" stroke="#8a8984"/>
+  <rect x="370" y="45" width="300" height="80" rx="10" fill="#e3f5ed" stroke="#1baf7a"/>
+  <rect x="760" y="45" width="300" height="80" rx="10" fill="#f6f5f2" stroke="#8a8984"/>
+  <rect x="1130" y="45" width="300" height="80" rx="10" fill="#e3f5ed" stroke="#1baf7a"/>
+  <rect x="0" y="215" width="300" height="90" rx="10" fill="#f6f5f2" stroke="#8a8984"/>
+  <rect x="370" y="215" width="300" height="90" rx="10" fill="#f6f5f2" stroke="#8a8984"/>
+  <rect x="760" y="215" width="300" height="90" rx="10" fill="#e3f5ed" stroke="#1baf7a" stroke-width="3"/>
+  <rect x="1130" y="215" width="300" height="90" rx="10" fill="#262624" stroke="#262624"/></g>
+ <g text-anchor="middle">
+  <text x="150" y="80">Metadata</text><text x="150" y="106" font-size="16" fill="#6b6a66">2021 fields removed</text>
+  <text x="520" y="80" font-weight="700">Place KG</text><text x="520" y="106" font-size="16">227k triples · 0.3 s</text>
+  <text x="910" y="80">Reviews &amp; trips &lt; cutoff</text>
+  <text x="1280" y="80">Co-visitation, popularity,</text><text x="1280" y="106">node-level lifts</text>
+  <text x="150" y="255">Query places of the trip</text><text x="150" y="282" font-size="16" fill="#6b6a66">mean 3.5</text>
+  <text x="520" y="255">Stage 1 pool</text><text x="520" y="282" font-size="16" fill="#6b6a66">300 co-visit + 100 popular</text>
+  <text x="910" y="255" font-weight="700">17 features</text><text x="910" y="282" font-size="16">5 behaviour + 12 KG</text>
+  <text x="1280" y="255" fill="#fff" font-weight="700">Stage 2: LR reranker</text><text x="1280" y="282" font-size="16" fill="#fff">top-10 + reasons</text></g>
+ <g stroke="#262624" stroke-width="2.2" fill="none" marker-end="url(#b)">
+  <line x1="300" y1="85" x2="366" y2="85"/><line x1="1060" y1="85" x2="1126" y2="85"/>
+  <line x1="300" y1="260" x2="366" y2="260"/><line x1="670" y1="260" x2="756" y2="260"/><line x1="1060" y1="260" x2="1126" y2="260"/>
+  <path d="M520 125 L520 165 L860 165 L860 211"/><path d="M1280 125 L1280 165 L960 165 L960 211"/></g>
+</svg></div>
+
+<div class="asset w-full" id="D06_split_timeline"><h3>Only what an app could know at recommendation time (S9)</h3>
+<svg width="1430" height="250" viewBox="0 0 1430 250" font-family="Calibri, Carlito" font-size="19">
+ <rect x="0" y="70" width="330" height="60" fill="#d9d8d3"/><rect x="330" y="70" width="330" height="60" fill="#eb6834"/>
+ <rect x="660" y="70" width="330" height="60" fill="#2a78d6"/><rect x="990" y="70" width="330" height="60" fill="#262624"/>
+ <g fill="#fff" text-anchor="middle" font-weight="700"><text x="165" y="107" fill="#262624">features &lt; 2018-07</text><text x="495" y="107">train · Jul–Dec 2018 · 6,000</text>
+  <text x="825" y="107">val · Jan–Jun 2019 · 2,000</text><text x="1155" y="107">test · Jul–Dec 2019 · 5,000</text></g>
+ <line x1="660" y1="40" x2="660" y2="160" stroke="#c4362c" stroke-width="3" stroke-dasharray="7 5"/>
+ <text x="660" y="30" text-anchor="middle" fill="#c4362c" font-weight="700">2019-01-01 cutoff</text>
+ <text x="0" y="190" font-size="18">KG statistics, co-visitation, popularity, ALS: only reviews before the cutoff</text>
+ <text x="660" y="225" font-size="18">all tuning on val</text>
+ <text x="990" y="225" font-size="18" font-weight="700">scored once (lock file)</text>
+</svg></div>
+
+<div class="asset w-half" id="D07_leakage_card"><h3>Finding: leakage in the raw metadata (S6)</h3>
+<div class="card" style="border-color:var(--red)"><div class="t" style="color:var(--red)">Scraped in 2021 → deleted before any processing</div>
+<code>avg_rating</code> · <code>num_of_reviews</code> · <code>relative_results</code><br>They summarise 2019–2021 behaviour, i.e. the test period.</div></div>
+
+<div class="asset" id="D08_phone_mock" style="width:520px"><h3>What the visitor sees (S2) — real reason text, case #1</h3>
+<div style="width:400px;border:12px solid #262624;border-radius:44px;padding:22px 18px;margin:auto;font-size:18px">
+ <div style="font-weight:700;font-size:20px;margin-bottom:6px">Add to your trip</div>
+ <div style="color:#6b6a66;font-size:15px;margin-bottom:12px">You visited: Kanaloa Octopus Farm, Ocean Rider</div>
+ <div style="border-bottom:1px solid #d9d8d3;padding:8px 0;color:#9c9b96">1 · …</div>
+ <div style="border-bottom:1px solid #d9d8d3;padding:8px 0;color:#9c9b96">2 · …</div>
+ <div style="border-bottom:1px solid #d9d8d3;padding:8px 0;color:#9c9b96">3 · …</div>
+ <div style="background:#e3f5ed;border-radius:10px;padding:10px;margin:8px 0"><b>4 · Kahalu'u Beach Park</b>
+  <div style="font-size:15px;margin-top:4px">• popular with visitors (295 trips before 2019)</div>
+  <div style="font-size:15px;color:#c4362c">• trips with attraction places often add attraction places <i>(⚠ from the defective group lift)</i></div></div>
+ <div style="padding:8px 0;color:#9c9b96">5 · …</div>
+</div><div class="small">Top-10 entries other than #4 left blank: only the answer's rank and its reasons are from our results.</div></div>
+
+<div class="asset w-half" id="D09_grouplift_bug"><h3>Why the group lift was wrong (S14)</h3>
+<div class="card" style="border-color:var(--red)">
+lift(g, h) = P(h | g) / P(h)<br><br>
+On the diagonal (g = h), every trip with g "also" contains g:<br>P(g | g) = 1 → lift(g, g) = <b class="r">1 / P(g)</b><br><br>
+It measures how <b>rare</b> a group is, not whether visitors <b>repeat</b> it.</div></div>
+
+</body></html>
