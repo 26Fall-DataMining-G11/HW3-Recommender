@@ -26,6 +26,7 @@
 \renewcommand{\topfraction}{0.95}\renewcommand{\dbltopfraction}{0.95}\renewcommand{\textfraction}{0.05}
 \setcounter{topnumber}{4}\setcounter{dbltopnumber}{2}\setcounter{totalnumber}{5}\renewcommand{\floatpagefraction}{0.9}
 \input{tables/numbers.tex}
+\input{tables/numbers_extra.tex}
 
 \newcommand{\repourl}{https://github.com/26Fall-DataMining-G11/HW3-Recommender}
 \title{Finishing the Trip: Does a Place Knowledge Graph Help Complete\\Hawaii Visitors' Trips Beyond Co-Visitation?}
@@ -37,11 +38,11 @@
 \begin{center}\small Team G11\quad Code, data pointers and results: \url{\repourl}\end{center}
 
 \begin{abstract}
-A visitor halfway through a Hawaii trip must decide which of 21k places to fit into the remaining days, yet has no history beyond the trip itself.
-On Google Local reviews we approximate this decision offline: for \nnTest{} test trips (Jul--Dec 2019) a method sees the first half of the places a visitor reviewed and ranks all \nnPlaces{} places so that the held-out half comes first. As visitors review in batches, this half is a proxy for the rest of the trip, not a record of later visits.
-We structure place metadata into a knowledge graph (island, town, category, attributes, distance) and feed KG features to a two-stage reranker, comparing it with the same reranker without KG features, item co-visitation, ALS and popularity under identical candidates.
-The reranker beats co-visitation by \nvsKnnNdcgRel{} NDCG@10 (\nKgNdcg{} vs.\ \nKnnNdcg{}), but the KG adds only \nvsNoKGNdcgRel{} over the same model without it, a gap whose 95\% CI includes zero.
-Co-visitation already encodes most geography; the KG mostly reorders places co-visitation already found, hurts island-hoppers and narrows catalogue coverage. An audit of 200 recommendations finds \nauRecTrue{} with fully grounded reasons and exposes one defective KG feature.
+A visitor halfway through a Hawaii trip must choose which of 21k places to fit into the remaining days, with no history beyond the trip.
+On Google Local reviews we evaluate this offline: for \nnTest{} test trips (Jul--Dec 2019) a method sees the first half of the places a visitor reviewed and ranks all \nnPlaces{} places so that the held-out half comes first.
+We structure place metadata into a knowledge graph (island, town, category, attributes, distance) and feed KG features to a two-stage reranker, compared with four baselines under identical candidates.
+The reranker beats co-visitation by \nvsKnnNdcgRel{} NDCG@10 (\nKgNdcg{} vs.\ \nKnnNdcg{}), but the KG adds only \nvsNoKGNdcgRel{} over the same model without it, a gap whose 95\% CI includes zero: co-visitation already encodes most geography.
+An audit finds fully grounded reasons for \nauRecTrue{} of 200 recommendations and exposes one defective KG feature.
 \end{abstract}
 
 \section{Introduction}
@@ -57,7 +58,7 @@ The question matters because a KG is cheap to build from metadata and, in princi
 \textbf{Contributions.}
 (1) A trip-completion proxy task on Google Local data, defined to match what review timestamps support, with a leakage-controlled time split, including the removal of metadata fields scraped in 2021 that summarise test-period behaviour (\S3).
 (2) A 227k-triple place KG and a two-stage reranker whose per-feature contributions serve as reasons, compared with four baselines under one candidate set (\S4--\S6).
-(3) Evidence that the KG's average gain is small and not significant, with slices, cases, a validation sensitivity sweep, a reason audit against raw data and an error analysis that explain why (\S7--\S8).
+(3) Evidence that the KG's average gain is small and not significant, with slices, cases, a reason audit against raw data and an error analysis that explain why, plus a post-test validation sweep showing the conclusion is not sensitive to pool size (\S5, \S7--\S8).
 
 \section{Related Work}
 \textbf{Collaborative filtering.} Item-based CF \citep{sarwar2001item} scores items by co-occurrence; for short sessions, nearest-neighbour methods remain competitive with neural models \citep{ludewig2018session,dacrema2019progress}, so we include ItemKNN and ALS \citep{hu2008implicit}, not only popularity.
@@ -224,18 +225,18 @@ LR-noKG & \nNoKGNdcg{}$\pm$\nNoKGNdcgSd{} & \nNoKGRec{}$\pm$\nNoKGRecSd{} & \nNo
 \label{tab:main}
 \end{table}
 
-\textbf{Main results.} Table~\ref{tab:main} shows the test results. Our method has the best accuracy on every metric. Against ItemKNN it gains \nvsKnnNdcgDiff{} NDCG@10 (\nvsKnnNdcgRel{}; 95\% CI [\nvsKnnNdcgLo{}, \nvsKnnNdcgHi{}]) and against ALS \nvsAlsNdcgDiff{} ([\nvsAlsNdcgLo{}, \nvsAlsNdcgHi{}]), so these wins are not luck.
+\textbf{Main results.} Table~\ref{tab:main} shows the test results. Among the five methods, ours is best on every accuracy metric; ItemKNN has the highest coverage. Against ItemKNN it gains \nvsKnnNdcgDiff{} NDCG@10 (\nvsKnnNdcgRel{}; 95\% CI [\nvsKnnNdcgLo{}, \nvsKnnNdcgHi{}]) and against ALS \nvsAlsNdcgDiff{} ([\nvsAlsNdcgLo{}, \nvsAlsNdcgHi{}]), so these wins are not luck.
 \textbf{Does the KG help?} Against LR-noKG, which differs only in the KG features, the gain is \nvsNoKGNdcgDiff{} NDCG@10 (\nvsNoKGNdcgRel{}), with 95\% CI [\nvsNoKGNdcgLo{}, \nvsNoKGNdcgHi{}], and \nvsNoKGRecDiff{} Recall@10 (CI [\nvsNoKGRecLo{}, \nvsNoKGRecHi{}]). Both intervals include zero, so \emph{on average the KG does not significantly improve accuracy}. Most of the gain over ItemKNN comes from a popularity prior learned on top of co-visitation, which LR-noKG has too. Seed std ($\approx$0.0002) is far below the CI widths.
 Among the KG groups, removing categories lowers Recall@10 by \nvsNoCatRecDiff{} (CI [\nvsNoCatRecLo{}, \nvsNoCatRecHi{}], excludes zero), while removing attributes changes nothing measurable (CI [\nvsNoAttrNdcgLo{}, \nvsNoAttrNdcgHi{}] on NDCG). The KG also reduces coverage from \nNoKGCov{} to \nKgCov{}.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{slices.pdf}
-\caption{Test NDCG@10 by pre-specified slice (left: popularity of the trip's query places, in tertiles; middle: number of query places; right: island of most query places). $n$ = trips per slice; error bars are 95\% bootstrap CIs over trips.}
+\caption{Test NDCG@10 by pre-specified slice (left: popularity of the trip's query places, in tertiles; middle: number of query places; right: island of most query places). $n$ = trips per slice; error bars are 95\% bootstrap CIs over trips. NDCG@10 is unitless (0--1).}
 \label{fig:slices}
 \end{figure}
 
-\textbf{Where it wins or loses.} Figure~\ref{fig:slices} breaks the test set into slices fixed before the test run. The KG's gain is largest for trips whose query places are rarely visited (off-the-beaten-path tertile: \nsQLowKg{} vs.\ \nsQLowNoKG{}, CI of the gap [\nsQLowLo{}, \nsQLowHi{}]) and vanishes for trips through famous places (\nsQHighKg{} vs.\ \nsQHighNoKG{}). With 8 slices tested, one CI excluding zero could occur by chance, so we read this as a direction to confirm, not a finding; in Figure~\ref{fig:slices} the CIs of LR-noKG and ours overlap in every slice (only the paired gap CI above is tighter). By target popularity, no method finds targets with fewer than 20 prior reviews (\nTRareN{} targets, hit rate 0), and for mid-popularity targets (20--200 reviews) ItemKNN's hit rate (\nTMidKnn{}) exceeds both rerankers (\nTMidNoKG{}, \nTMidKg{}).
+\textbf{Where it wins or loses.} Figure~\ref{fig:slices} breaks the test set into slices fixed before the test run. The KG's gain is largest for trips whose query places are rarely visited (off-the-beaten-path tertile: \nsQLowKg{} vs.\ \nsQLowNoKG{}, CI of the gap [\nsQLowLo{}, \nsQLowHi{}]) and vanishes for trips through famous places (\nsQHighKg{} vs.\ \nsQHighNoKG{}). With 8 slices tested, one CI excluding zero could occur by chance, so we read this as a direction to confirm, not a finding; in Figure~\ref{fig:slices} the CIs of LR-noKG and ours overlap in every slice (only the paired gap CI above is tighter). By target popularity, no method finds targets with fewer than 20 prior reviews (\nTRareN{} targets, hit rate 0), and for mid-popularity targets (20--200 reviews) ItemKNN's hit rate (\nTMidKnn{}, 95\% Wilson CI [\nTMidKnnLo{}, \nTMidKnnHi{}]) exceeds both rerankers (\nTMidNoKG{} [\nTMidNoKGLo{}, \nTMidNoKGHi{}]; \nTMidKg{} [\nTMidKgLo{}, \nTMidKgHi{}]); the intervals, which treat targets as independent, do not overlap.
 
 \textbf{Why (summary; cases in \S8).}
 \textbf{R1} The KG transfers evidence through island, town and distance relations when the query places have few co-visits, which may help off-the-beaten-path trips.
@@ -286,20 +287,33 @@ Case~\#4 supports R3: a dolphin tour with 68 prior reviews is co-visited with th
 \textbf{Shared pattern.} Over the test set (seed 0) the KG moves a target into the top 10 in \npatInN{} cases and out of it in \npatOutN{}. Both groups look alike: the target is on the query's main island (\npatInIsl{} vs.\ \npatOutIsl{}), is already co-visited with the query (only \npatInCovZero{} of wins have no co-visit) and is popular (median \npatInPop{} vs.\ \npatOutPop{} prior reviews). The KG mostly reorders places co-visitation already found, hence the small average effect; losses come slightly more often from multi-island trips (\npatOutMulti{} vs.\ \npatInMulti{}), as R2 predicts.
 
 \textbf{Error analysis.} Our method hits \nerrHit{} of all test targets. Of the misses, \nerrMissOutPool{} never enter the stage-1 pool, so no reranker could have found them, yet a larger pool does not help either (Table~\ref{tab:pool}: recall \npsEHRec{}, NDCG unchanged), because the reranker's popularity prior keeps the extra, less popular places off the screen; \nerrOtherIsland{} of misses are on an island the query never visited (another leg of an island-hopping trip). Attractions and nature are found 2--3 times as often as restaurants, cafés and beaches, which have many interchangeable substitutes nearby.
-\textbf{Reason audit.} We sampled \nauN{} test recommendations of the frozen model and checked their \nauFacts{} stated facts against raw data the generator does not use (ZIP codes for islands, raw coordinates, raw trip lists, raw MISC; ``trips with X often add Y'' is true if co-occurrence exceeds chance). \nauFactTrue{} facts hold, so \nauRecTrue{} of recommendations have fully grounded reasons. All \nauFalse{} false facts are same-group lifts (\nauLiftFalse{} of \nauLiftN{} group-lift reasons): on the diagonal our group-lift statistic equals $1/P(\text{group})$, measuring rarity, not repeat visits. The audit thus exposed a feature defect; the frozen run is reported as is. \nauTopTwo{} of reasons state exactly the two largest positive contributions; the rest skip one whose fact does not hold.
+\textbf{Reason audit.} We sampled \nauN{} test recommendations of the frozen model and checked their \nauFacts{} stated facts against raw data the generator does not use (ZIP codes for islands, raw coordinates, raw trip lists, raw MISC; ``trips with X often add Y'' is true if co-occurrence exceeds chance). \nauFactTrue{} of the \nauFacts{} facts hold (\nauFactPct{}, 95\% Wilson CI [\nauFactLo{}, \nauFactHi{}]); each false fact lies in a different recommendation, so \nauRecK{} of \nauN{} recommendations (\nauRecTrue{}, CI [\nauRecLo{}, \nauRecHi{}]) have fully grounded reasons. All \nauFalse{} false facts are same-group lifts (\nauLiftFalse{} of \nauLiftN{} group-lift reasons): on the diagonal our group-lift statistic equals $1/P(\text{group})$, measuring rarity, not repeat visits. The audit thus exposed a feature defect; the frozen run is reported as is. \nauTopTwo{} of reasons state exactly the two largest positive contributions; the rest skip one whose fact does not hold.
 \textbf{Is the KG handicapped by CF-only retrieval?} On validation, adding KG retrieval (the 100 most popular places within 5\,km of the query) to the shared pool raises pool recall from \nvdCfPoolRecall{} to \nvdGeoPoolRecall{}, yet NDCG@10 is \nvdGeoPoolKg{} for ours vs.\ \nvdGeoPoolNoKG{} without the KG, the same small gap, so the conclusion is not an artefact of retrieval.
 \textbf{First improvement to try.} Replace the majority-island feature by ``any query island'' to stop penalising island-hoppers, compute the same-group lift as a true repeat-visit lift, and add a popularity-debiased objective so that retrieved mid-tail places can reach the screen.
 
 \section{Conclusion and Limitations}
-\textbf{Answer to the research question.} With the same candidates and model, a place KG raised NDCG@10 from \nNoKGNdcg{} to \nKgNdcg{} (\nvsNoKGNdcgRel{}), a gap whose 95\% CI includes zero; the two-stage reranker itself, with or without the KG, beat co-visitation by about a third. The KG is nearly free (\nbuildKg{}\,s, no LLM) and gives reasons that are fully grounded for \nauRecTrue{} of audited recommendations, but it mostly reorders what co-visitation already found, hurts island-hoppers and lowers coverage from \nNoKGCov{} to \nKgCov{}.
+\textbf{Answer to the research question.} With the same candidates and model, a place KG raised NDCG@10 from \nNoKGNdcg{} to \nKgNdcg{} (\nvsNoKGNdcgRel{}), a gap whose 95\% CI includes zero; the two-stage reranker itself, with or without the KG, beat co-visitation by about a third. The KG is nearly free (\nbuildKg{}\,s, no LLM) and gives reasons that are fully grounded for \nauRecTrue{} of audited recommendations (\nauRecK{}/\nauN{}), but it mostly reorders what co-visitation already found, hurts island-hoppers and lowers coverage from \nNoKGCov{} to \nKgCov{}.
 \textbf{Advice.} Deploy the two-stage reranker; add the KG mainly for its reasons, after fixing the same-group lift. The off-path gain needs a pre-registered test before it can guide deployment. The headroom lies in the popularity prior: retrieving more does not help while the prior keeps mid-tail places off the screen (R3).
 \textbf{Limitations.} (i) Trips are inferred from reviews: unreviewed visits are invisible, and the 14-day rule may admit residents. (ii) COVID-era travel (2020--21) is excluded. (iii) Static attributes were scraped in 2021 and may reflect later changes (a closed place is still a candidate). (iv) Coarse groups come from keyword rules. (v) We tested 8 slices without multiple-comparison correction. (vi) The held-out half is a proxy for the remaining days (\S3); the sweep and audit ran after the test, which was not rescored.
 \textbf{Next experiment.} An island-hopping-aware geo feature, a corrected same-group lift and a popularity-debiased reranker, selected on validation with the same split and candidates.
 
 \section*{Contributions of Each Member}
-{\small Member A--C (IDs): listed with concrete tasks in the named E3 version.}
+\ifdefined\eversion
+{\small\setlength{\leftmargini}{1em}
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}\setlength{\topsep}{2pt}
+\item \textbf{MEMBER 1 (ID)}: TASK -- e.g., data download, cleaning and trip definition (\S3); wrote \S3.
+\item \textbf{MEMBER 2 (ID)}: TASK -- e.g., place KG construction and feature design (\S4); wrote \S4.
+\item \textbf{MEMBER 3 (ID)}: TASK -- e.g., baselines (MostPop, ItemKNN, ALS) and validation tuning; wrote \S6.
+\item \textbf{MEMBER 4 (ID)}: TASK -- e.g., two-stage reranker and reason templates (\S5).
+\item \textbf{MEMBER 5 (ID)}: TASK -- e.g., significance tests, slices and Figure 2 (\S7).
+\item \textbf{MEMBER 6 (ID)}: TASK -- e.g., case study, reason audit and error analysis (\S8).
+\item \textbf{MEMBER 7 (ID)}: TASK -- e.g., related work, references check, slides; wrote \S1--\S2, \S9.
+\end{itemize}}
+\else
+{\small One bullet per member (7 members) with concrete tasks is given in the named E3 version.}
+\fi
 
-\textbf{AI Usage Statement.} Claude (Anthropic, Claude Code) wrote the code, ran the experiments and drafted the text and figures under the team's direction. The team chose the topic and the no-LLM design, approved freezing the design before the single test run, and checked the numbers against the result files; references were verified on Crossref.
+\textbf{AI Usage Statement.} We used Claude (Anthropic; Claude Code) to write the code, run the experiments and draft the text and figures, under the team's direction. The members chose the application and the no-LLM design, approved freezing every design choice on validation before the single test run, checked each reported number against the result files and verified every reference on Crossref; the members are responsible for all results.
 
 \bibliography{references}
 
