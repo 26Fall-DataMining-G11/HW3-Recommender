@@ -181,7 +181,7 @@ All baselines use the same pre-2019 reviews. MostPop counts pre-2019 visitor tri
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lrrrrr@{}}
 \toprule
-Pool (co-visit + popular) & size & recall & noKG & ours & gap \\
+Pool (CF + pop.) & size & recall & noKG & ours & gap \\
 \midrule
 100 + 100 & \npsAHSize{} & \npsAHRec{} & \npsAHNoKG{} & \npsAHKg{} & \npsAHGap{} \\
 \textbf{300 + 100} (used) & \npsCHSize{} & \npsCHRec{} & \npsCHNoKG{} & \npsCHKg{} & \npsCHGap{} \\
@@ -212,7 +212,8 @@ Figure~\ref{fig:pipeline} shows the pipeline.
 \section{Results}
 \begin{table}[t]
 \centering\small
-\setlength{\tabcolsep}{2.5pt}
+\setlength{\tabcolsep}{2pt}
+\resizebox{\columnwidth}{!}{%
 \begin{tabular}{@{}lcccr@{}}
 \toprule
 Method & NDCG@10 & Recall@10 & HR@10 & Cov. \\
@@ -228,7 +229,7 @@ LR-noKG & \nNoKGNdcg{}$\pm$\nNoKGNdcgSd{} & \nNoKGRec{}$\pm$\nNoKGRecSd{} & \nNo
 \quad $-$category & \nNoCatNdcg{} & \nNoCatRec{} & \nNoCatHr{} & \nNoCatCov{} \\
 \quad $-$attr & \nNoAttrNdcg{} & \nNoAttrRec{} & \nNoAttrHr{} & \nNoAttrCov{} \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \caption{Test results on \nnTest{} trips (full ranking of \nnPlaces{} places). $\pm$: std over 5 seeds (deterministic methods have none).}
 \label{tab:main}
 \end{table}
@@ -255,7 +256,7 @@ Among the KG groups, removing categories lowers Recall@10 by \nvsNoCatRecDiff{} 
 \textbf{Cost and interpretability.} (Table~\ref{tab:cost}). The KG costs \nbuildKg{}\,s to build and needs no LLM or GPU. Both rerankers compute the same feature matrix in our implementation (\nKgMs{}\,ms per trip, versus \nKnnMs{}\,ms for ItemKNN), so the KG's inference overhead is unmeasurably small. ItemKNN's only reason is ``visitors to X also went to Y''. The averaged weights show what the model uses: co-visitation (\nwCovsum{}), popularity (\nwLogpopall{}), same island (\nwSameisland{}), distance (\nwLogminkm{} on log-km) and group lift (\nwGrouplift{}) dominate, and attribute features are near zero, matching the ablation.
 \begin{table}[t]
 \centering\small
-\setlength{\tabcolsep}{3pt}
+\setlength{\tabcolsep}{2pt}
 \begin{tabular}{@{}lrrl@{}}
 \toprule
 Method & Train (s) & ms/trip & Reason available \\
@@ -310,12 +311,12 @@ Case~\#4 supports R3: a dolphin tour with 68 prior reviews is co-visited with th
 {\setlength{\leftmargini}{1em}
 \begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}\setlength{\topsep}{2pt}
 \item \textbf{\begin{CJK}{UTF8}{bsmi}吳孟庭\end{CJK} (112705065)}: checked data cleaning and the visitor-trip definition (\S3).
-\item \textbf{\begin{CJK}{UTF8}{bsmi}張紘誌\end{CJK} (112705019)}: checked the baselines and validation tuning (\S6).
+\item \textbf{\begin{CJK}{UTF8}{bsmi}張紘誌\end{CJK} (112705019)}: baselines, validation protocol and tuning checks (\S6).
 \item \textbf{\begin{CJK}{UTF8}{bsmi}歐佳俞\end{CJK} (112705021)}: case study, reason audit and error analysis (\S8); slide figures.
 \item \textbf{\begin{CJK}{UTF8}{bsmi}黃翊婷\end{CJK} (113705007)}: related work and reference verification (\S2).
-\item \textbf{\begin{CJK}{UTF8}{bsmi}左承臻\end{CJK} (113700058)}: KG, reranker and validation protocol (\S4--\S5); Judge-feedback revisions.
+\item \textbf{\begin{CJK}{UTF8}{bsmi}左承臻\end{CJK} (113700058)}: KG and reranker (\S4--\S5).
 \item \textbf{\begin{CJK}{UTF8}{bsmi}蔡語宸\end{CJK} (112550150)}: results, significance tests and slices (\S7); slides and talk.
-\item \textbf{\begin{CJK}{UTF8}{bsmi}蔡侑呈\end{CJK} (113705056)}: README and reproducibility check (re-ran step 1); proofreading.
+\item \textbf{\begin{CJK}{UTF8}{bsmi}蔡侑呈\end{CJK} (113705056)}: README, reproducibility check (re-ran step 1); Judge-feedback proofreading.
 \item \textbf{Workload}: shared roughly equally; \begin{CJK}{UTF8}{bsmi}左承臻\end{CJK}, \begin{CJK}{UTF8}{bsmi}蔡語宸\end{CJK} and \begin{CJK}{UTF8}{bsmi}歐佳俞\end{CJK} did slightly more.
 \end{itemize}}
 \else

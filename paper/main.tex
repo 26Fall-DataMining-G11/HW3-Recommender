@@ -173,7 +173,7 @@ All baselines use the same pre-2019 reviews. MostPop counts pre-2019 visitor tri
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lrrrrr@{}}
 \toprule
-Pool (co-visit + popular) & size & recall & noKG & ours & gap \\
+Pool (CF + pop.) & size & recall & noKG & ours & gap \\
 \midrule
 100 + 100 & \npsAHSize{} & \npsAHRec{} & \npsAHNoKG{} & \npsAHKg{} & \npsAHGap{} \\
 \textbf{300 + 100} (used) & \npsCHSize{} & \npsCHRec{} & \npsCHNoKG{} & \npsCHKg{} & \npsCHGap{} \\
@@ -204,7 +204,8 @@ Figure~\ref{fig:pipeline} shows the pipeline.
 \section{Results}
 \begin{table}[t]
 \centering\small
-\setlength{\tabcolsep}{2.5pt}
+\setlength{\tabcolsep}{2pt}
+\resizebox{\columnwidth}{!}{%
 \begin{tabular}{@{}lcccr@{}}
 \toprule
 Method & NDCG@10 & Recall@10 & HR@10 & Cov. \\
@@ -220,7 +221,7 @@ LR-noKG & \nNoKGNdcg{}$\pm$\nNoKGNdcgSd{} & \nNoKGRec{}$\pm$\nNoKGRecSd{} & \nNo
 \quad $-$category & \nNoCatNdcg{} & \nNoCatRec{} & \nNoCatHr{} & \nNoCatCov{} \\
 \quad $-$attr & \nNoAttrNdcg{} & \nNoAttrRec{} & \nNoAttrHr{} & \nNoAttrCov{} \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \caption{Test results on \nnTest{} trips (full ranking of \nnPlaces{} places). $\pm$: std over 5 seeds (deterministic methods have none).}
 \label{tab:main}
 \end{table}
@@ -247,7 +248,7 @@ Among the KG groups, removing categories lowers Recall@10 by \nvsNoCatRecDiff{} 
 \textbf{Cost and interpretability.} (Table~\ref{tab:cost}). The KG costs \nbuildKg{}\,s to build and needs no LLM or GPU. Both rerankers compute the same feature matrix in our implementation (\nKgMs{}\,ms per trip, versus \nKnnMs{}\,ms for ItemKNN), so the KG's inference overhead is unmeasurably small. ItemKNN's only reason is ``visitors to X also went to Y''. The averaged weights show what the model uses: co-visitation (\nwCovsum{}), popularity (\nwLogpopall{}), same island (\nwSameisland{}), distance (\nwLogminkm{} on log-km) and group lift (\nwGrouplift{}) dominate, and attribute features are near zero, matching the ablation.
 \begin{table}[t]
 \centering\small
-\setlength{\tabcolsep}{3pt}
+\setlength{\tabcolsep}{2pt}
 \begin{tabular}{@{}lrrl@{}}
 \toprule
 Method & Train (s) & ms/trip & Reason available \\
